@@ -138,3 +138,5 @@ html[lang="en"] .list-layout .card{grid-template-columns:minmax(260px,1fr) 156px
 @media(max-width:1000px){html[lang="en"] .list-layout .card{grid-template-columns:minmax(0,1fr) minmax(160px,.4fr) 56px 34px}}
 @media(max-width:720px){html[lang="en"] .filter-menus{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){html[lang="en"] .list-layout .card{grid-template-columns:minmax(0,1fr) 56px 32px}}
+/* The whole overview of a card toggles its details (see cardToToggle in app.js); the opened text is ordinary reading text. */
+.card{cursor:pointer}.card .details-content{cursor:auto}.card .details-content a,.card .details-content button{cursor:pointer}

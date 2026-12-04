@@ -367,6 +367,16 @@ $('#filters').addEventListener('submit',e=>e.preventDefault());$('#filters').add
 $('#restore-defaults').addEventListener('click',()=>{applyDefaults();render()});
 $('#reset').addEventListener('click',clearFilters);$('#empty-reset').addEventListener('click',clearFilters);
 $('#active-filters').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const key=b.dataset.clear;if(key==='q')$('#search').value='';else setFilter(key,filters()[key].filter(v=>v!==b.dataset.value));render()});
+// A click anywhere on a card's overview opens or closes its details, not only the small
+// "details" control. Left alone: links and buttons (they do their own thing), the native
+// summary (the browser toggles it), the opened details text, and a drag that selected text,
+// so a programme name can still be copied.
+function cardToToggle(target,selectedText){
+  if(!target||typeof target.closest!=='function')return null;
+  if(String(selectedText||'').trim())return null;
+  if(target.closest('a,button,summary,input,select,textarea,label,.details-content'))return null;
+  return target.closest('.card');
+}
 $('#cards').addEventListener('click',e=>{
   if(e.target.closest('[data-past-jump]')){const history=$('.timeline-history');history.open=true;history.scrollIntoView({behavior:'smooth',block:'start'});return}
   const share=e.target.closest('[data-share]');
@@ -377,7 +387,10 @@ $('#cards').addEventListener('click',e=>{
     return;
   }
   const echo=e.target.closest('[data-echo]');if(echo){e.preventDefault();const c=document.getElementById(echo.dataset.echo);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('is-flash');setTimeout(()=>c.classList.remove('is-flash'),1800)}return}
-  const b=e.target.closest('[data-save]');if(!b)return;const id=b.dataset.save;
+  const b=e.target.closest('[data-save]');
+  // e.detail>1 is the second click of a double-click: the first one already toggled the card.
+  if(!b){if(e.detail>1)return;const card=cardToToggle(e.target,typeof getSelection==='function'?String(getSelection()):'');const more=card&&card.querySelector('details');if(more)more.open=!more.open;return}
+  const id=b.dataset.save;
   if(saved.includes(id)){saved=saved.filter(x=>x!==id);toast(_t('unsavedToast'))}else{saved.push(id);toast(_t('savedToast'))}persist();
   if(view==='saved')render();else{document.querySelectorAll('[data-save]').forEach(button=>{if(button.dataset.save!==id)return;button.textContent=saved.includes(id)?'★':'☆';button.setAttribute('aria-pressed',String(saved.includes(id)));button.setAttribute('aria-label',(saved.includes(id)?_t('unsave'):_t('save'))+(IS_EN?': ':'：')+data.find(d=>d.id===id).name)});syncSidebar()}
 });
