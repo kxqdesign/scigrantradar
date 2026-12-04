@@ -97,6 +97,22 @@ const PROVINCE_SLUGS = {
   '山东': 'shandong',
   '福建': 'fujian',
   '重庆': 'chongqing',
+  '天津': 'tianjin',
+  '河南': 'henan',
+  '江西': 'jiangxi',
+  '吉林': 'jilin',
+  '云南': 'yunnan',
+  '广西': 'guangxi',
+  '河北': 'hebei',
+  '山西': 'shanxi',
+  '内蒙古': 'neimenggu',
+  '海南': 'hainan',
+  '贵州': 'guizhou',
+  '西藏': 'xizang',
+  '甘肃': 'gansu',
+  '青海': 'qinghai',
+  '宁夏': 'ningxia',
+  '新疆': 'xinjiang',
   '香港': 'hong-kong',
   '澳门': 'macao',
   '台湾': 'taiwan',
@@ -109,6 +125,9 @@ const CITY_SLUGS = {
   '合肥': 'hefei', '西安': 'xian', '武汉': 'wuhan', '成都': 'chengdu',
   '哈尔滨': 'harbin', '长沙': 'changsha', '沈阳': 'shenyang', '大连': 'dalian',
   '济南': 'jinan', '青岛': 'qingdao', '福州': 'fuzhou', '厦门': 'xiamen',
+  '郑州': 'zhengzhou', '南昌': 'nanchang', '长春': 'changchun', '昆明': 'kunming', '南宁': 'nanning',
+  '石家庄': 'shijiazhuang', '太原': 'taiyuan', '呼和浩特': 'huhehaote', '海口': 'haikou', '贵阳': 'guiyang',
+  '拉萨': 'lasa', '兰州': 'lanzhou', '西宁': 'xining', '银川': 'yinchuan', '乌鲁木齐': 'wulumuqi',
 };
 
 const COUNTRY_HUBS = [
@@ -853,8 +872,9 @@ const provinceEntries = Object.keys(AREAS)
 const provincePills = provinceEntries.map(e => [`${e.prov}科研项目`, `/region/${e.slug}/`, e.items.length]);
 
 for (const { prov, slug, items } of provinceEntries) {
-  const isMunicipality = ['北京', '上海', '重庆'].includes(prov);
-  const label = isMunicipality ? `${prov}市` : `${prov}省`;
+  const isMunicipality = ['北京', '上海', '重庆', '天津'].includes(prov);
+  const AUTONOMOUS = { '广西': '广西壮族自治区', '内蒙古': '内蒙古自治区', '宁夏': '宁夏回族自治区', '新疆': '新疆维吾尔自治区', '西藏': '西藏自治区' };
+  const label = isMunicipality ? `${prov}市` : AUTONOMOUS[prov] || `${prov}省`;
   buildHubPage({
     urlPath: `/region/${slug}/`,
     title: `${label}科研基金、人才计划与博士后项目汇总（${items.length}项） | ${SITE_NAME}`,
