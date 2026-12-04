@@ -391,6 +391,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/qinghai-basic-research-natural-science-fund-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/rufford/</loc>
     <lastmod>2026-11-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -1147,6 +1153,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/hebei-health-commission-medical-research-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/heilongjiang-ss-plan-2026/</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -1173,6 +1185,12 @@
   <url>
     <loc>https://scigrantradar.com/grant/hunan-ssf-education-2026/</loc>
     <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/hebei-natural-science-fund-joint-batch2-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1478,6 +1496,12 @@
   </url>
   <url>
     <loc>https://scigrantradar.com/grant/schmidt-science-fellows-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/hebei-tcm-research-projects-2027/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2449,6 +2473,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/hebei-natural-science-fund-special-batch1-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/mpg-research-groups-open-topic/</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -2677,6 +2707,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/region/hebei/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/region/neimenggu/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -2702,6 +2738,12 @@
   </url>
   <url>
     <loc>https://scigrantradar.com/region/gansu/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/region/qinghai/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
