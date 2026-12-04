@@ -7,18 +7,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://scigrantradar.com/grant/cas-daad-joint-doctoral-2027/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://scigrantradar.com/grant/csc-self-financed-2026-2027/</loc>
-    <lastmod>2026-11-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://scigrantradar.com/grant/chongqing-social-coop-2026/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -835,6 +823,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/qinghai-sk-plan-2025/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/anhui-softscience-major-2025/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -901,6 +895,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/xinjiang-nsf-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/xian-nsf-2026/</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -949,6 +949,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/ningxia-think-tank-8th-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/shandong-nsf-2026/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -963,6 +969,12 @@
   <url>
     <loc>https://scigrantradar.com/grant/newton-international-2026/</loc>
     <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/hainan-philosophy-social-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -986,6 +998,12 @@
   </url>
   <url>
     <loc>https://scigrantradar.com/grant/tianjin-sspp-thinktank-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/xizang-zhufeng-talent-2026-batch3/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1099,6 +1117,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/xinjiang-cdc-youth-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/xian-ss-plan-2026/</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -1173,6 +1197,12 @@
   <url>
     <loc>https://scigrantradar.com/grant/wuhan-nsf-nonconsensus-2026/</loc>
     <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/hainan-nsf-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1357,6 +1387,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/gansu-sskl-hss-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/hhwf-research-fellowship-2026/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -1365,6 +1401,12 @@
   <url>
     <loc>https://scigrantradar.com/grant/nerc-independent-research-fellowship-2026/</loc>
     <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/ningxia-talent-startup-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1406,6 +1448,12 @@
   </url>
   <url>
     <loc>https://scigrantradar.com/grant/shenzhen-nsf-key-2026-b1/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/xizang-nsf-2027/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1497,6 +1545,24 @@
   <url>
     <loc>https://scigrantradar.com/grant/astar-sseaf-2026/</loc>
     <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/hebei-social-science-fund-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/neimenggu-sk-lengmen-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/neimenggu-sk-youth-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1633,6 +1699,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/gansu-nsf-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/guizhou-philosophy-social-annual-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/ningxia-sk-plan-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/postdoc-general-80/</loc>
     <lastmod>2026-11-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -1723,6 +1807,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/neimenggu-sk-plan-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/tianjin-sspp-annual-2026/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -1767,6 +1857,18 @@
   <url>
     <loc>https://scigrantradar.com/grant/esa-research-fellowships-2026/</loc>
     <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/shanxi-basic-research-youth-major-key-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/gansu-soft-science-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1969,6 +2071,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/guizhou-basic-research-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/ningxia-soft-science-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/shanghai-superpostdoc-2026/</loc>
     <lastmod>2026-11-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -2024,6 +2138,18 @@
   </url>
   <url>
     <loc>https://scigrantradar.com/grant/beijing-nsf-batch4-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/ningxia-nsf-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/guizhou-decision-science-2026/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2299,6 +2425,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/grant/cas-daad-joint-doctoral-2027/</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/grant/csc-self-financed-2026-2027/</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/grant/cern-research-fellowship/</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -2534,6 +2672,48 @@
   </url>
   <url>
     <loc>https://scigrantradar.com/region/guangxi/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/region/neimenggu/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/region/hainan/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/region/guizhou/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/region/xizang/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/region/gansu/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/region/ningxia/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scigrantradar.com/region/xinjiang/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

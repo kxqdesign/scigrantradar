@@ -1,6 +1,335 @@
 {
   "runs": [
     {
+      "id": "research-2026-12-04-provinces-2",
+      "kind": "research",
+      "date": "2026-12-04",
+      "at": "2026-12-04T17:55:14.000Z",
+      "outcome": "partial",
+      "summary": "补充河北、山西、内蒙古、海南、贵州、西藏、甘肃、青海、宁夏、新疆：按官方通知、政府门户或市级部门转载、高校转发全文逐条核对日期后新增23条（宁夏5条、贵州3条、内蒙古3条、甘肃3条、海南2条、新疆2条、西藏2条、山西1条、河北1条、青海1条）。多数省级部门网站对脚本返回403/412或超时，改用省社科规划办网站、市级科技局转载或高校转发全文核对，均在sourceNote中注明；只见于媒体平台或只有校内截止时间的项目未收录。已截止项目保留最近一轮日期供年度规划，未推断下一轮日期。本次只核对新增记录。",
+      "added": 23,
+      "updated": 0,
+      "checkedIds": [
+        "shanxi-basic-research-youth-major-key-2026",
+        "hebei-social-science-fund-2026",
+        "guizhou-basic-research-2027",
+        "guizhou-decision-science-2026",
+        "guizhou-philosophy-social-annual-2026",
+        "hainan-nsf-2027",
+        "hainan-philosophy-social-2026",
+        "ningxia-nsf-2027",
+        "ningxia-soft-science-2027",
+        "ningxia-sk-plan-2026",
+        "ningxia-think-tank-8th-2026",
+        "ningxia-talent-startup-2026",
+        "neimenggu-sk-plan-2026",
+        "neimenggu-sk-youth-2026",
+        "neimenggu-sk-lengmen-2026",
+        "qinghai-sk-plan-2025",
+        "gansu-nsf-2027",
+        "gansu-soft-science-2027",
+        "gansu-sskl-hss-2026",
+        "xinjiang-nsf-2026",
+        "xinjiang-cdc-youth-2026",
+        "xizang-nsf-2027",
+        "xizang-zhufeng-talent-2026-batch3"
+      ],
+      "checkedSources": [
+        {
+          "url": "https://kyhz.sxdzkj.edu.cn/info/1073/1835.htm",
+          "label": "山西省基础研究计划（自由探索类）青年科学研究重大、重点项目 · 2026 年度 · 山西电子科技学院科研与对外合作部：转发《关于组织申报山西省基础研究计划（自由探索类）2026年度青年科学研究重大、重点项目的通知》",
+          "result": "checked"
+        },
+        {
+          "url": "https://kycj.hebuet.edu.cn/info/1087/5766.htm",
+          "label": "河北省社会科学基金项目 · 2026 年度 · 河北工程技术学院：转发《关于申报2026年度河北省社会科学基金项目的通知》",
+          "result": "checked"
+        },
+        {
+          "url": "https://shkxc.hebtu.edu.cn/a/2026/07/07/CAED9105DC534DE0870D21849C0287D0.html",
+          "label": "河北省社会科学基金项目 · 2026 年度 · 河北师范大学社会科学处：关于申报2026年度河北省社会科学基金项目的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.guizhou.gov.cn/xwzx/tzgg_73876/202608/t20260828_90793391.html",
+          "label": "贵州省基础研究计划（自然科学）· 2027年度（面上、青年基金A/B类等） · 省科技厅2027年度基础研究计划申报指南通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.guizhou.gov.cn/xwzx/tzgg_73876/202609/t20260922_90930567.html",
+          "label": "贵州省决策科学项目 · 2026年度 · 省科技厅2026年决策科学项目申报指南通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.ctbu.edu.cn/info/1333/20727.htm",
+          "label": "贵州省哲学社会科学规划年度课题 · 2026年度 · 重庆工商大学转载：贵州省2026年哲学社会科学规划年度课题申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.zmgrc.gov.cn/show-32049.html",
+          "label": "海南省自然科学基金 · 2027年度（面上、青年、优青、杰青、重点） · 海南自贸港人才工作网转载：省科技厅申报2027年海南省自然科学基金项目的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://hainan.nwafu.edu.cn/docs/2026-03/ff317b18d52041479c4aa526273f8bd9.doc",
+          "label": "海南省自然科学基金 · 2027年度（面上、青年、优青、杰青、重点） · 西北农林科技大学海南研究院转载：2027年海南省自然科学基金项目申报指南",
+          "result": "checked"
+        },
+        {
+          "url": "https://gla-hn.uestc.edu.cn/info/1007/4243.htm",
+          "label": "海南省哲学社会科学规划课题 · 2026年度（年度一般、青年等） · 电子科技大学格拉斯哥海南学院转载：2026年海南省哲学社会科学规划课题申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.nx.gov.cn/kjdt/tzgg/202609/t20260928_5359117.html",
+          "label": "宁夏回族自治区自然科学基金 · 2027年度 · 宁夏科技厅2027年度自然科学基金申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.nx.gov.cn/kjdt/tzgg/202609/t20260920_5349853.html",
+          "label": "宁夏回族自治区科技战略研究专项“软科学”项目 · 2027年 · 宁夏科技厅2027年软科学项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://skghb.nxnews.net/tzgg/202608/t20260804_5096962.html",
+          "label": "宁夏回族自治区哲学社会科学规划项目 · 2026年度 · 宁夏社科规划办2026年度项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://skghb.nxnews.net/tzgg/202602/t20260209_5082235.html",
+          "label": "宁夏新型智库课题 · 第八批 · 宁夏社科规划办第八批智库课题申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.nx.gov.cn/wap/xxdt/tzgg/202605/t20260520_5245640.html",
+          "label": "宁夏全职引进高层次人才科研启动项目（自然科学领域） · 2026 · 宁夏科技厅2026年科技创新团队和高层次人才科研启动项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://nmgskghw.nmgnews.com.cn/system/2026/08/12/030385382.shtml",
+          "label": "内蒙古自治区哲学社会科学规划项目 · 2026年度 · 内蒙古社科规划网2026年度项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://nmgskghw.nmgnews.com.cn/system/2026/07/07/030369718.shtml",
+          "label": "内蒙古自治区哲学社会科学规划项目 · 青年专项课题 2026 · 内蒙古社科规划网青年专项课题申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://nmgskghw.nmgnews.com.cn/system/2026/07/07/030369717.shtml",
+          "label": "内蒙古自治区哲学社会科学规划项目 · 冷门绝学研究专项 2026 · 内蒙古社科规划网冷门绝学专项申报公告",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.qhsklw.cn/system/2025/03/28/030372754.shtml",
+          "label": "青海省哲学社会科学规划项目 · 2025年度 · 青海省社科联2025年度项目申报公告",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jyg.gov.cn/kjj/zfxxgk/fdzdgknr/tzgg/art/2026/art_4483fd41e44f4e2586eb768e99135413.html",
+          "label": "甘肃省自然科学基金（基础研究计划自然科学基金专项）· 2027 年度 · 嘉峪关市科技局转载的甘肃省科技厅通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjj.pingliang.gov.cn/xwdt/tzgg/art/2026/art_98b825cd4aa94a63ba2b4dcbaef00714.html",
+          "label": "甘肃省软科学专项（重点、面上项目）· 2027 年度 · 平凉市科技局转载的甘肃省科技厅通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjc.hxu.edu.cn/info/1186/3785.htm",
+          "label": "甘肃省人文社会科学项目（省社科联）· 2026 年度 · 河西学院科研处转载的省社科联通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.xinjiang.gov.cn/kjt/c100264/202511/b42200cf235441cfa72c9e5e720f535f.shtml",
+          "label": "新疆维吾尔自治区自然科学基金计划 · 2026 年度 · 自治区科技厅：关于做好2026年第二批科技计划项目申报工作的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://amc.yangtzeu.edu.cn/info/1222/1704.htm",
+          "label": "新疆维吾尔自治区自然科学基金计划 · 2026 年度 · 长江大学转载的2026年度自治区科技计划申报指南通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://wjw.xinjiang.gov.cn/hfpc/zhgl3/202603/0b790278fae64c5a87edbee5b3d80834.shtml",
+          "label": "自治区疾病预防控制青年科研项目 · 2026 年度 · 自治区卫健委：关于组织2026年自治区疾病预防控制青年科研项目申报工作的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://sti.xizang.gov.cn/xxgk/fdzdgk/tzgg/202606/t20260605_543975.html",
+          "label": "西藏自治区自然科学基金 · 2027 年度 · 自治区科技厅：关于申报2027年度西藏自治区自然科学基金项目的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://sti.xizang.gov.cn/xxgk/fdzdgk/tzgg/202601/t20260121_519965.html",
+          "label": "“珠峰英才”计划（第三批）珠峰战略人才、科技创新领军人才等 · 2026 · 自治区科技厅：关于开展第三批“珠峰英才”计划申报推荐工作的通知",
+          "result": "checked"
+        }
+      ],
+      "issues": [
+        {
+          "url": "https://kjt.hebei.gov.cn/",
+          "label": "河北省科技厅/教育厅/社科办官网",
+          "message": "官网在本机无法访问，所有记录均取自科学网转载或高校转发的全文，已在 sourceNote 说明；未能核实河北省自然科学基金第一批申报指南PDF中的资助额度与年龄细则。"
+        },
+        {
+          "url": "https://kjt.shanxi.gov.cn/",
+          "label": "山西省科技厅官网",
+          "message": "官网无法访问，记录取自科学网转载及高校转发的全文。"
+        },
+        {
+          "url": "https://kjt.hebei.gov.cn/hebkjt/xwzx15/tzgg35/sttz15/",
+          "label": "河北省自然科学基金第二批、第三批",
+          "message": "第三批为高校联合基金重点项目，须与企业联合申报并由高校先行遴选，不适合个人公开申报，未收录。"
+        },
+        {
+          "url": "https://news.sciencenet.cn/htmlnews/2026/5/564373.shtm",
+          "label": "山西省基础研究计划（自由探索类）自然科学研究和青年科学研究项目 · 2026 年度",
+          "message": "日期仅见于科学网转载（媒体平台），省科技厅原文及高校全文转发均未能访问，未收录。"
+        },
+        {
+          "url": "https://kj.tyut.edu.cn/info/1093/22480.htm",
+          "label": "山西省哲学社会科学规划课题 · 2026 年度",
+          "message": "只找到高校校内截止时间，未见省社科规划办确认的申报日期，未收录。"
+        },
+        {
+          "url": "https://news.sciencenet.cn/htmlnews/2026/1/558710.shtm",
+          "label": "河北省基础研究计划自然科学基金专项项目（第一批：面上、青年科学基金A/B/C/D类、春晖人才）· 2026 年度",
+          "message": "省级申报截止日期仅见于科学网转载（媒体平台），高校转发只给出校内截止，未收录。"
+        },
+        {
+          "url": "https://www.sjzc.edu.cn/columns/cbf99fe3-63cd-495c-b0de-9a6d40737f68/202607/15/ca9b3901-39ac-42af-ac8e-1a9aa1ad2721.html",
+          "label": "河北省高等学校科学研究项目（青年拔尖人才、青年基金等）· 2027 年度",
+          "message": "只找到高校校内截止时间，未见省教育厅确认的申报日期，未收录。"
+        },
+        {
+          "url": "https://dost.hainan.gov.cn/xxgk/xxgkzl/xxgkml/202603/t20260325_4048850.html",
+          "label": "海南省科技厅官网",
+          "message": "官网从本机无法连接，海南记录依据政府人才网及高校转载。"
+        },
+        {
+          "url": "https://scitech.hainanu.edu.cn/info/1069/16403.htm",
+          "label": "2027年度海南省高等学校科学研究项目",
+          "message": "仅有海南大学校内通知，未见省教育厅原文及省级截止日期，未收录。"
+        },
+        {
+          "url": "https://ist.cpu.edu.cn/info/1075/23991.htm",
+          "label": "2027年海南省国际科技合作研发项目",
+          "message": "截止2026-07-10 17:30仅见高校摘要转载，省厅原文不可访问，且牵头单位限海南，未收录。"
+        },
+        {
+          "url": "http://kjt.guizhou.gov.cn/xwzx/tzgg_73876/202608/t20260814_90734077.html",
+          "label": "贵州省科技支撑计划（一般项目）和临床专项2027",
+          "message": "产业方向限企业、临床专项限医院，不适合个人研究者；未收录（系统截止顺延至2026-10-12 18:00）。"
+        },
+        {
+          "url": "https://rst.guizhou.gov.cn/",
+          "label": "贵州/海南省博士后资助",
+          "message": "未找到省级博士后科研资助的官方申报通知，未收录。"
+        },
+        {
+          "url": "https://jyt.guizhou.gov.cn/",
+          "label": "贵州省教育厅科研/社科项目",
+          "message": "未找到2026年度官方申报通知，未收录。"
+        },
+        {
+          "url": "https://www.ctbu.edu.cn/info/1333/20727.htm",
+          "label": "贵州省哲社规划年度课题2026",
+          "message": "省社科规划办原文不可访问，8月31日12:00的系统关闭时间引自高校转载，需人工复核是否为省级时限。"
+        },
+        {
+          "url": "http://kjt.nmg.gov.cn/kjdt/tzgg/202509/t20250929_2797972.html",
+          "label": "内蒙古自然科学基金2026年度",
+          "message": "科技厅官网对本机返回403；仅有高校转发件，官方截止日未核实（转发件写11月10日，另有说法11月18日），deadline留空。2027年度通知未查到。"
+        },
+        {
+          "url": "https://kjt.qinghai.gov.cn/content/show/id/11721",
+          "label": "青海省2027年度省级重点科技计划申报指南",
+          "message": "官网本机无法连接，依据科学网转载全文；软科学等其他项目单位申报，未单独收录。"
+        },
+        {
+          "url": "https://kjt.nx.gov.cn/kjdt/tzgg/",
+          "label": "宁夏重点研发、科技创新团队等",
+          "message": "面向单位或团队的项目，未收录。"
+        },
+        {
+          "url": "https://jyt.nx.gov.cn/xwdt/tzgg/",
+          "label": "宁夏哲学社会科学（教育学）规划项目",
+          "message": "教育厅列表只见2026年拟立项公示（2026-11-06），未找到申报通知原文，未收录。"
+        },
+        {
+          "url": "https://jyt.nmg.gov.cn/",
+          "label": "内蒙古教育科学规划课题",
+          "message": "教育厅官网403，未找到2026年度申报通知，未收录。"
+        },
+        {
+          "url": "https://rst.nmg.gov.cn/",
+          "label": "内蒙古、宁夏、青海博士后省级资助",
+          "message": "人社厅官网无法访问或未找到面向个人的年度申报通知，未收录。"
+        },
+        {
+          "url": "https://kjt.qinghai.gov.cn/",
+          "label": "青海省教育科学规划、青海省社科规划2026年度申报",
+          "message": "相关官网无法访问；省社科联网站只查到2025年度申报公告和2027年选题征集，2026年度申报公告未找到。"
+        },
+        {
+          "url": "https://wjw.nmg.gov.cn/",
+          "label": "三区卫健委联合基金",
+          "message": "未找到面向个人申报的当期通知，未收录。"
+        },
+        {
+          "url": "http://kjc.imnu.edu.cn/info/1035/4242.htm",
+          "label": "内蒙古自治区自然科学基金 · 2026年度",
+          "message": "高校转发给出的是校内截止时间，自治区科技厅确认的申报日期未能核实，未收录。"
+        },
+        {
+          "url": "https://kjt.qinghai.gov.cn/content/show/id/11721",
+          "label": "青海省基础研究计划 · 自然科学基金（2027年度）",
+          "message": "通知全文仅见于科学网转载（媒体平台），省科技厅官网本机无法访问，未找到高校全文转发，未收录。"
+        },
+        {
+          "url": "https://kjt.gansu.gov.cn/",
+          "label": "甘肃省科学技术厅",
+          "message": "网站及附件对脚本访问一律返回412，申报要求/指南附件无法读取；甘肃的科技计划记录改用嘉峪关、平凉市科技局转载的通知全文，资助额度等细节留空。"
+        },
+        {
+          "url": "https://www.nwnu.edu.cn/2026/0314/c7034a270777/page.htm",
+          "label": "甘肃省哲学社会科学规划项目",
+          "message": "省委宣传部通知原文及西北师大、陇南职院等转载页无法访问，仅有第三方站点转载的申报时间；建议人工到省社科规划办或高校社科处页面复核后再确认。"
+        },
+        {
+          "url": "https://kjt.xinjiang.gov.cn/kjt/c100264/202607/e84424c47eae4c1f8799b0a9493fa9d2.shtml",
+          "label": "新疆少数民族科技人才特殊培养计划、天山创新团队计划（2026、2027年度）",
+          "message": "通知只说明指南已发布在需登录的“新疆科技计划管理公共服务平台”，无法读取资格和资助细节，未收录；2027年度自然科学基金指南尚未发现发布。"
+        },
+        {
+          "url": "https://kjt.xinjiang.gov.cn/kjt/c100264/202608/d8df5a3041d04d2a8ca3e52dff981705.shtml",
+          "label": "第五批新疆重点人才计划（科技前沿人才等）",
+          "message": "申报指南在需登录的智慧人才平台，且2025年度前沿人才支持计划面向平台基地和团队，不属个人申请，未收录。"
+        },
+        {
+          "url": "https://www.xjtzb.gov.cn/static/content/gsgg/2026-03-09/1480604291810205696.html",
+          "label": "自治区社科基金合作项目（统战研究专项）",
+          "message": "站点返回420拒绝访问，无法核实；未发现自治区社科规划办/社科联年度项目的可读通知。"
+        },
+        {
+          "url": "https://rst.xinjiang.gov.cn/xjrst/c112727/202609/53ec81a8219244e6a3efa75e77ccaead.shtml",
+          "label": "新疆、甘肃、西藏博士后省级资助",
+          "message": "仅发现新设博士后创新实践基地（单位申报），未找到面向个人的省级博士后资助通知；西藏人社厅、教育厅、社科联站点域名无法解析，甘肃人社厅、教育厅站点返回412。"
+        },
+        {
+          "url": "https://zsb.gszsbksw.com/articles/2721.html",
+          "label": "甘肃省哲学社会科学规划项目 · 2026 年度",
+          "message": "申报日期仅见于第三方网站转载的高校转发，省委宣传部和高校原页面均未能访问，未收录。"
+        },
+        {
+          "url": "https://www.gsmc.edu.cn/info/1058/17824.htm",
+          "label": "甘肃省教育科技创新项目（高校教师创新基金等）· 2027 年度",
+          "message": "高校转发只给出校内截止时间，省教育厅确认的申报截止日期未能核实，未收录。"
+        }
+      ]
+    },
+    {
       "id": "research-2026-12-04-provinces",
       "kind": "research",
       "date": "2026-12-04",
