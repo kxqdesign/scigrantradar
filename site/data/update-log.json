@@ -1,6 +1,435 @@
 {
   "runs": [
     {
+      "id": "research-2026-12-04-provinces",
+      "kind": "research",
+      "date": "2026-12-04",
+      "at": "2026-12-04T14:20:52.000Z",
+      "outcome": "partial",
+      "summary": "补充天津、河南、江西、吉林、云南、广西并充实安徽：按官方通知或高校全文转发逐条核对日期后新增28条（云南6条、天津5条、河南4条、吉林4条、安徽4条、江西3条、广西2条）。多数省级政府网站对脚本返回403或超时，改用省社科联官网、政府门户镜像或高校转发全文核对，均在sourceNote中注明；只见于媒体或商业资讯平台的日期不采用。已截止项目保留最近一轮日期供年度规划，未推断下一轮日期。本次只核对新增记录。",
+      "added": 28,
+      "updated": 0,
+      "checkedIds": [
+        "tianjin-nsf-2026",
+        "tianjin-nsf-joint-2026",
+        "tianjin-sspp-annual-2026",
+        "tianjin-sspp-thinktank-2026",
+        "tianjin-edu-reform-advisory-2026",
+        "henan-nsf-2027",
+        "henan-softscience-2027",
+        "henan-hed-key-research-2027",
+        "henan-zhongyuan-postdoc-2025",
+        "jiangxi-nsf-2026",
+        "jiangxi-management-science-2026",
+        "jiangxi-social-science-fund-2026",
+        "jilin-nsf-2027",
+        "jilin-mid-young-talent-2027",
+        "jilin-young-talent-cultivation-2027",
+        "jilin-sci-tech-strategy-research-2027",
+        "yunnan-basic-research-2027",
+        "yunnan-soft-science-2026",
+        "yunnan-sk-planning-2026",
+        "yunnan-sk-education-2026",
+        "yunnan-sk-science-popularization-2026",
+        "yunnan-edu-science-planning-2026",
+        "guangxi-sk-annual-2026",
+        "guangxi-postdoc-funding-2026",
+        "anhui-edu-science-2026",
+        "anhui-college-social-major-2026",
+        "anhui-softscience-major-2025",
+        "anhui-tcm-innovation-2026"
+      ],
+      "checkedSources": [
+        {
+          "url": "https://keyan.tjutcm.edu.cn/info/1007/2319.htm",
+          "label": "天津市自然科学基金项目 · 2026年度 · 天津中医药大学科研处转载的征集通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.tiangong.edu.cn/2026/0429/c8679a114491/page.htm",
+          "label": "天津市自然科学基金项目 · 2026年度 · 天津工业大学科研院转载的申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.tiangong.edu.cn/2026/0828/c8679a116945/page.htm",
+          "label": "天津市自然科学基金联合基金项目 · 2026年度 · 天津工业大学科研院转载的申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.tjskw.org.cn/tzgg/system/2026/07/28/030016889.shtml",
+          "label": "天津市哲学社会科学规划年度项目 · 2026年度 · 天津市社会科学界联合会：2026年天津市哲学社会科学规划年度项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.tjskw.org.cn/tzgg/system/2026/02/12/030016370.shtml",
+          "label": "天津市哲学社会科学规划智库项目（市级调研课题专项）· 2026年度 · 天津市社会科学界联合会：天津市哲学社会科学规划2026年度智库项目（市级调研课题专项）申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjc.tjcu.edu.cn/info/1012/1326.htm",
+          "label": "天津市教育高质量发展综合改革重点项目（咨政专项）· 2026年度 · 天津商业大学科研处转载的申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.hactcm.edu.cn/info/1024/437414.htm",
+          "label": "河南省自然科学基金项目 · 2027年度 · 河南中医药大学科学技术处转载的申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://xcoss.henan.gov.cn/typtfile/20260903/8b1aea0951ea47d88206a6c61bf10643.doc",
+          "label": "河南省自然科学基金项目 · 2027年度 · 河南省科技厅：2027年度省自然科学基金项目申请指南（附件）",
+          "result": "checked"
+        },
+        {
+          "url": "https://kyc.haust.edu.cn/info/1059/14383.htm",
+          "label": "河南省自然科学基金项目 · 2027年度 · 河南科技大学科技处转载：关于组织申报2027年度省自然科学基金项目的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://xcoss.henan.gov.cn/typtfile/20261021/25377605af504bc49cea2a4133cc8960.pdf",
+          "label": "河南省软科学研究计划项目 · 2027年度 · 河南省科技厅：2027年度河南省软科学研究计划受理项目清单",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.xxmu.edu.cn/info/1697/27556.htm",
+          "label": "河南省软科学研究计划项目 · 2027年度 · 河南医药大学科技发展部转载：关于组织申报2027年度省软科学研究计划项目的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://hactcm.edu.cn/info/1024/430484.htm",
+          "label": "河南省高等学校重点科研项目计划 · 2027年度 · 河南中医药大学科学技术处转载：关于组织申报2027年度河南省高等学校重点科研项目计划的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://rs.henau.edu.cn/info/1040/2805.htm",
+          "label": "中原英才计划——中原青年拔尖人才（青年博士后）· 2025年度 · 河南农业大学人事处转载的申报推荐通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://rsc.zzuli.edu.cn/2025/0909/c21810a338102/page.htm",
+          "label": "中原英才计划——中原青年拔尖人才（青年博士后）· 2025年度 · 郑州轻工业大学人事处转载的申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jju.edu.cn/info/1044/91813.htm",
+          "label": "江西省自然科学基金项目 · 2026 年度 · 九江学院科研处转发通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jju.edu.cn/info/1044/91810.htm",
+          "label": "江西省管理科学项目（专题项目、榜单项目）· 2026 年度 · 九江学院科研处转发：关于发布2026年度江西省管理科学项目申报指南的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://spe.ncu.edu.cn/docs/2026-04/7d97834997f346858d586a383580447f.pdf",
+          "label": "江西省社会科学“十五五”（2026年）基金项目 · 南昌大学社科处转发：关于开展江西省社会科学“十五五”（2026年）基金项目申报工作的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.jl.gov.cn/xwzx/tzgg/202608/P020261010617192999181.doc",
+          "label": "吉林省自然科学基金（青年科学基金、自由探索类联合基金、基础学科战略布局项目）· 2027 年度 · 吉林省科技发展计划2027年度项目申报指南（通知附件）",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.jl.gov.cn/xwzx/tzgg/202608/t20260804_3677812.html",
+          "label": "吉林省自然科学基金（青年科学基金、自由探索类联合基金、基础学科战略布局项目）· 2027 年度 · 吉林省科学技术厅：关于发布《吉林省科技发展计划2027年度项目申报指南》的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.yn.gov.cn/xwdt/tzgg/202607/t20260717_3207278.html",
+          "label": "云南省基础研究计划 · 2027年度项目（重大/重点/面上/青年） · 云南省科技厅：关于延长基础研究计划项目截止申报日期的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.yn.gov.cn/xwdt/tzgg/202605/t20260529_3200247.html",
+          "label": "云南省基础研究计划 · 2027年度项目（重大/重点/面上/青年） · 云南省科技厅：2027年云南省基础研究计划项目申报指南通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.yn.gov.cn/xwdt/tzgg/202606/t20260608_3200253.html",
+          "label": "云南省科技厅软科学研究项目 · 2026年度 · 云南省科技厅：2026年度软科学研究项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.hsd.ynu.edu.cn/info/1046/3891.htm",
+          "label": "云南省哲学社会科学规划项目 · 2026年度年度项目 · 云南大学社科处：2026年云南省社科规划年度项目申报通知（转述省委宣传部通知）",
+          "result": "checked"
+        },
+        {
+          "url": "https://kyc.ynart.edu.cn/info/1010/3112.htm",
+          "label": "云南省哲学社会科学规划项目 · 2026年度年度项目 · 云南艺术学院科技处：2026年云南省社科规划项目申报说明",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.hsd.ynu.edu.cn/info/1046/3901.htm",
+          "label": "云南省哲学社会科学规划项目 · 2026年度教育学项目 · 云南大学社科处：2026年度云南省社科规划教育学项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.ynufe.edu.cn/info/1291/256172.htm",
+          "label": "云南省哲学社会科学规划项目 · 2026年度教育学项目 · 云南财经大学科技处：2026年度云南省社科规划教育学项目申报通知（转述教育厅办公室通知）",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.ynufe.edu.cn/info/1291/271782.htm",
+          "label": "云南省哲学社会科学规划项目 · 2026年度科普项目 · 云南财经大学科技处：2026年云南省社科规划科普项目申报通知（转述省社科联通知）",
+          "result": "checked"
+        },
+        {
+          "url": "https://jyt.yn.gov.cn/zfxxgk/fdzdgknr/gsgg/202607/t20260724_3698610.html",
+          "label": "云南省教育科学规划课题 · 2026年度 · 云南省教育厅：2026年度云南省教育科学规划课题申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://gxskjj.myclub2.com/content/index/3a220f06-b2e5-5f9c-a694-e195dac3c6f5",
+          "label": "广西哲学社会科学研究年度课题 · 2026年度 · 广西哲学社会科学研究课题创新服务管理平台：2026年度年度课题申报公告",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.gxmu.edu.cn/xwgk/wwtz/P020260105425168841668.pdf",
+          "label": "广西博士后研究人员资助 · 2026年度 · 2026年度自治区博士后研究人员资助申报指南（广西医科大学转载）",
+          "result": "checked"
+        },
+        {
+          "url": "https://kyc.aqnu.edu.cn/info/1064/52910.htm",
+          "label": "安徽省教育科学研究项目 · 2026 年度 · 安庆师范大学科研处转发通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.ahjzu.edu.cn/_upload/article/files/6c/c7/dd8fdb8a4c8db900dd04fd09c8cd/dd2824c5-ad74-49c7-8cf4-921cbfdf83a3.pdf",
+          "label": "安徽省教育科学研究项目 · 2026 年度 · 安徽省教育厅皖教秘〔2026〕30号通知（安徽建筑大学官网PDF副本）",
+          "result": "checked"
+        },
+        {
+          "url": "https://kyc.aqnu.edu.cn/info/1064/54730.htm",
+          "label": "安徽省高校哲学社会科学重大应用课题研究项目 · 2026 年度 · 省委教育工委、省教育厅通知全文（安庆师范大学科研处转发）",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.tlu.edu.cn/2026/0810/c4138a131996/page.htm",
+          "label": "安徽省高校哲学社会科学重大应用课题研究项目 · 2026 年度 · 铜陵学院科研处转发通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.ahjd.gov.cn/OpennessContent/show/3565821.html",
+          "label": "安徽省科技创新战略与软科学研究专项重大项目 · 2025 年度 · 省科技厅皖科战略秘〔2025〕136号通知（旌德县人民政府网站转载）",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.chzu.edu.cn/2025/0523/c13617a324105/page.htm",
+          "label": "安徽省科技创新战略与软科学研究专项重大项目 · 2025 年度 · 滁州学院科研处转发通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.laey.net/uploadfiles/2026/07/202607270922522252.pdf",
+          "label": "安徽省中医药传承创新科研项目 · 2026–2027 年度 · 皖中医药函〔2026〕45号通知全文（六安市第二人民医院网站转载）",
+          "result": "checked"
+        }
+      ],
+      "issues": [
+        {
+          "url": "https://kxjs.tj.gov.cn/ZWGK4143/TZGG2079/",
+          "label": "天津市科技局官网",
+          "message": "官网及各通知页对脚本返回403，天津科技类记录均依据高校科研部门转载的通知；原通知链接已列入来源但无法自动核验。"
+        },
+        {
+          "url": "https://kjt.henan.gov.cn/kjjh/sbzn/",
+          "label": "河南省科技厅、教育厅、人社厅官网",
+          "message": "官网对脚本返回403，河南记录依据高校转载及省科技厅文件服务器的附件；截止日期无法与省厅原文直接对照。"
+        },
+        {
+          "url": "https://kxjs.tj.gov.cn/ZWGK4143/TZGG2079/202510/t20251016_7155696.html",
+          "label": "天津市海外来津博士后科研专项（2026）",
+          "message": "仅见官网标题，未找到可访问的通知全文或高校转载，未收录。"
+        },
+        {
+          "url": "https://kjc.tjcu.edu.cn/info/1012/1266.htm",
+          "label": "天津市教委科研计划项目（2026）",
+          "message": "仅找到天津商业大学的校内申报通知（校内截止10月15日），未载明教委统一截止日期，未收录。"
+        },
+        {
+          "url": "https://www.tiangong.edu.cn/2026/0828/c8679a116919/pagem.htm",
+          "label": "天津市教委社会科学重大项目（2026）",
+          "message": "仅有天津工业大学校内截止（9月21日），无教委统一截止日期，且以学院为单位申报，未收录。"
+        },
+        {
+          "url": "https://www.ebiotrade.com/newsf/2026-7/20260711090351151.htm",
+          "label": "天津市科技发展战略研究计划（软科学）2026",
+          "message": "只找到2026年7月征集指南建议的通知，未找到正式申报通知，未收录。"
+        },
+        {
+          "url": "https://www.tjskw.org.cn/tzgg/system/2026/03/16/030016491.shtml",
+          "label": "天津市社科规划新时代伟大成就实践教学研究专项（2026，截止5月8日）",
+          "message": "仅面向高校思政课教师且资助5000元，范围较窄，未收录；如需可补充。"
+        },
+        {
+          "url": "https://finance.sina.cn/tech/2026-09-05/detail-iniqtwvw0469276.d.html",
+          "label": "第三批天津市青年科技人才培养项目（天津市科协，2026年9月）",
+          "message": "只有新闻站转载（系统开放9月10日至15日，经推荐单位申报），无官方或高校可访问页面，未收录。"
+        },
+        {
+          "url": "https://hrss.henan.gov.cn/2025/09-10/3210627.html",
+          "label": "河南省中原青年拔尖人才（青年博士后）2026年度",
+          "message": "未找到2026年度通知，收录的是2025年度最近一轮。"
+        },
+        {
+          "url": "https://zzkjj.zhengzhou.gov.cn/",
+          "label": "郑州市科技局",
+          "message": "站点无法访问（域名不解析），未找到郑州市本级的科研项目通知。"
+        },
+        {
+          "url": "https://xcoss.henan.gov.cn/typtfile/20260306/61f2b1b7ca7b406982f6cad1d785c447.pdf",
+          "label": "河南省自然科学基金2026年度",
+          "message": "只找到2027年度通知；2026年度申报通知和指南的日期未能核实，未另建记录。"
+        },
+        {
+          "url": "https://www.htu.edu.cn/skc/2026/0727/c7171a401481/page.htm",
+          "label": "河南省哲学社会科学规划项目 · 2026年度",
+          "message": "只读到高校校内截止日期，省级截止时间未核实，未收录。"
+        },
+        {
+          "url": "https://www5.zzu.edu.cn/ss/info/1018/3167.htm",
+          "label": "河南省教育科学“十五五”规划一般课题 · 2026年度",
+          "message": "各高校转载给出的平台截止日期不一致（3月31日、4月2日、4月5日），无法确认，未收录。"
+        },
+        {
+          "url": "https://www.htu.edu.cn/skc/2026/0131/c7171a372753/page.htm",
+          "label": "河南省高等学校人文社会科学研究一般项目 · 2027年度",
+          "message": "只读到高校校内截止日期，省级截止时间未核实，未收录。"
+        },
+        {
+          "url": "https://kjt.jiangxi.gov.cn/",
+          "label": "江西省科学技术厅官网",
+          "message": "本机多次访问均无响应，江西基金通知改用科学网转载（标注来源为江西省科技厅）和高校科研处转发文件核实；申报指南须登录省系统查看，资助强度未能核实。"
+        },
+        {
+          "url": "http://www.jxskw.gov.cn",
+          "label": "江西省社科联/社科规划办官网",
+          "message": "无法访问；江西省社科基金依据南昌大学转发通知收录。"
+        },
+        {
+          "url": "https://yjs.cust.edu.cn/docs/2026-06/13f1826388634806a61cd5f80c2c51a3.pdf",
+          "label": "吉林省教育厅2027年度科学研究项目（吉教科〔2026〕7号）",
+          "message": "仅找到高校转载的PDF，脚本无法读取，教育厅官网也无对应公告页，未能核实截止日期，未收录。"
+        },
+        {
+          "url": "https://hrss.jl.gov.cn/",
+          "label": "吉林省人社厅/博士后资助",
+          "message": "未找到2026年度吉林省博士后资助的官方通知，未收录。"
+        },
+        {
+          "url": "https://kjt.jl.gov.cn/xwzx/tzgg/",
+          "label": "吉林省社科基金、江西博士后省级资助、江西教育厅课题",
+          "message": "吉林省社科联、规划办站点，江西省人社厅、教育厅站点均无法访问，也未找到可核验的转载全文，均未收录。"
+        },
+        {
+          "url": "https://news.sciencenet.cn/htmlnews/2026/8/569453.shtm",
+          "label": "江西省自然科学基金联合基金项目（南昌、赣南苏区、抚州、气象）· 2026 年度",
+          "message": "只找到媒体转载，江西省科技厅官网无法访问，未收录。"
+        },
+        {
+          "url": "http://www.ynxc.gov.cn/html/2026/ggzslm_1106/3041460.html",
+          "label": "云南省社科规划“党的二十届五中全会精神研究专项”（上线待开放）",
+          "message": "2026-12-04本机早些时候读到该通知（中共云南省委宣传部，2026-11-06发布）：系统2026年12月7日9时至12月11日17时开放，设重点5万/一般3万/青年2万元，青年男性1991年12月6日后出生、女性1986年12月6日后出生。但云南宣传网随后无法访问，检查器无法取得原文，也未找到高校转载件，故未收录；站点恢复后建议作为 upcoming 记录补入（opensOn 2026-12-07，deadline 2026-12-11 17:00）。"
+        },
+        {
+          "url": "https://www.ynxc.gov.cn/html/2025/shengjixiangmushenbao_1016/3030164.html",
+          "label": "云南省社科规划年度项目省委宣传部原通知",
+          "message": "原通知无法访问；年度项目记录依据云南大学、云南艺术学院转述内容。"
+        },
+        {
+          "url": "http://www.hsd.ynu.edu.cn/info/1046/3884.htm",
+          "label": "云南省教育厅科学研究基金项目（教师类）2026年度",
+          "message": "仅找到云南大学转述通知（校内截止2025-11-19），未找到教育厅原通知及省级截止日期，未收录。"
+        },
+        {
+          "url": "https://kjt.yn.gov.cn/xwdt/tzgg/",
+          "label": "云南省“兴滇英才”青年人才 / 云南省博士后资助",
+          "message": "云南省科技厅、教育厅、人社厅（hrss.yn.gov.cn）站点中未找到可核实的2026年度个人申报通知，未收录。"
+        },
+        {
+          "url": "http://kjt.gxzf.gov.cn/",
+          "label": "广西壮族自治区科学技术厅官网",
+          "message": "站点从本机连接超时，广西自然科学基金记录依据科策云转载和高校转发通知。"
+        },
+        {
+          "url": "https://www.gxmu.edu.cn/xwgk/wwtz/P020260126442158269757.pdf",
+          "label": "广西自然科学基金2027年度各类别额度与年龄条件",
+          "message": "2027年广西科技计划申报指南第二版全文未能取得，面上/青年/重点各类别额度未收录。"
+        },
+        {
+          "url": "http://www.gxskl.org.cn/",
+          "label": "广西社科联官网",
+          "message": "站点已暂停运行；改以广西哲学社会科学研究课题创新服务管理平台公告作为来源。"
+        },
+        {
+          "url": "https://www.guet.edu.cn/gdkyc/2026/0629/c626a156773/page.htm",
+          "label": "广西社科年度课题申报时间",
+          "message": "桂林电子科技大学转载版写7月29日18时截止，省办平台公告为8月10日18时；为校内截止差异，以省办公告为准。"
+        },
+        {
+          "url": "https://www.gxmu.edu.cn/xwgk/wwtz/P020260105425168841668.pdf",
+          "label": "自治区教育厅广西高校中青年教师科研基础能力提升项目",
+          "message": "未找到2026或2027年度申报通知；有信息称2025年起不再单独组织申报，未收录。"
+        },
+        {
+          "url": "https://www.keceyun.com/policy/newsdetail/686617.html",
+          "label": "广西自然科学基金（“夯基”行动计划基金类项目） · 2027年度",
+          "message": "广西科技厅官网无法访问；省级截止时间只见于商业资讯平台转载，高校转发仅含校内截止，未收录。"
+        },
+        {
+          "url": "https://jyt.ah.gov.cn/",
+          "label": "安徽省教育厅 / 高校科研计划项目（自然科学、人文社科）",
+          "message": "教育厅官网及科技厅、人社厅官网对本机访问返回403；未检索到可核实的2025–2026年度“高校科学研究项目”（自然科学研究重点/青年项目）申报通知，未收录。"
+        },
+        {
+          "url": "https://www.ichuanghui.org/10854.html",
+          "label": "安徽省博士后生活资助 2026",
+          "message": "仅见项目申报网站转载（个人申请截止2026年5月21日），无官方或高校转载件，未收录。"
+        },
+        {
+          "url": "https://www.hfyy.cn/upload/cn/file/2026-01/1768878671162.pdf",
+          "label": "安徽省卫生健康科技项目 2025年度（皖卫传〔2025〕215号）",
+          "message": "医院转载PDF仅可提取指南附件，通知正文中的申报时间无法逐字核验，未收录。"
+        },
+        {
+          "url": "https://kyy.hfut.edu.cn/2026/0313/c3310a317793/page.htm",
+          "label": "合肥市自然科学（概念验证）基金",
+          "message": "仅见指南建议征集通知，无申报通知，且面向成果转化，未收录；未发现合肥市级面向个人的青年自然科学基金。"
+        },
+        {
+          "url": "https://news.sciencenet.cn/htmlnews/2026/8/569850.shtm",
+          "label": "安徽省高校中青年教师培养行动项目 2026（皖教工委函〔2026〕32号）",
+          "message": "只找到拟入选公示，未检索到申报通知，申报时间无法核实，未收录。"
+        },
+        {
+          "url": "https://www.ahpu.edu.cn/11266/list.htm",
+          "label": "安徽省科技创新战略与软科学研究专项 2026年度",
+          "message": "未检索到2026年度通知，收录的是2025年度重大项目一轮。"
+        },
+        {
+          "url": "http://www.ahskj.org.cn/ktyj/cxkt/202512/t20251208_8961718.html",
+          "label": "安徽省社会科学创新发展研究课题 · 2025 年度",
+          "message": "省社科联通知为图片扫描件，省级截止时间未能读取，未收录。"
+        },
+        {
+          "url": "https://jjxy.hfut.edu.cn/2026/0908/c10405a323151/page.htm",
+          "label": "安徽省哲学社会科学创新工程 · 优秀青年项目及创新团队项目 2026",
+          "message": "只读到高校校内截止日期，省级日期未核实，未收录。"
+        },
+        {
+          "url": "https://www.hf.cas.cn/rjc/gzdt/tzgg/202604/t20260427_8191636.html",
+          "label": "安徽省博士后研究人员科研项目资助 · 2026 年度",
+          "message": "省级个人申请截止日期只见于商业资讯平台转载，未能在官方或高校原文核对，未收录。"
+        },
+        {
+          "url": "https://news.sciencenet.cn/htmlnews/2026/7/567776.shtm",
+          "label": "安徽省博士后独立科研工作者（独立PI）培育项目 · 2026 年度",
+          "message": "只找到媒体转载，未找到官方原文或高校全文转发，未收录。"
+        }
+      ]
+    },
+    {
       "id": "research-2026-12-04-xiamen-fuzhou",
       "kind": "research",
       "date": "2026-12-04",
