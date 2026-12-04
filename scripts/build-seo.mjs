@@ -112,7 +112,9 @@ const COUNTRY_HUBS = [
   { key: '德国', slug: 'germany', name: '德国科研基金与博士后项目', en: 'Germany Grants & Fellowships', desc: '洪堡基金会、DFG、DAAD 等德国科研资助、青年团队及博士后奖学金目录。' },
   { key: '欧洲', slug: 'europe', name: '欧洲（含欧盟与欧陆各国）科研项目', en: 'Europe & EU Research Funding', desc: '欧盟 MSCA、ERC、EMBO 及瑞士、荷兰、法国、丹麦、瑞典等欧洲国家科研与博士后资助汇总。' },
   { key: '新加坡', slug: 'singapore', name: '新加坡科研基金与博士后项目', en: 'Singapore Research Grants & Fellowships', desc: '新加坡 NRF、A*STAR、MOE 等科研基金、青年学者与博士后机会汇总。' },
-  { key: '其他', slug: 'other', name: '日本、多国及其他境外科研项目', en: 'Japan & Multinational Research Funding', desc: '日本 JSPS、HFSP、Rufford 及跨国/多目的地科研基金与博士后奖学金汇总。' },
+  { key: '美国', slug: 'us', name: '美国科研基金与博士后项目', en: 'United States Grants & Fellowships', desc: '美国 NSF、Sloan、Damon Runyon、LSRF 等科研基金、青年学者与博士后项目汇总。' },
+  { key: '日本', slug: 'japan', name: '日本科研基金与博士后项目', en: 'Japan Grants & Fellowships', desc: '日本 JSPS、JST、RIKEN 等科研基金、博士后与访问研究项目汇总。' },
+  { key: '其他', slug: 'other', name: '多国及其他境外科研项目', en: 'Multinational & Other Research Funding', desc: '加拿大、澳大利亚等地及 HFSP、Rufford 等跨国/多目的地科研基金与博士后奖学金汇总。' },
 ];
 
 const AUDIENCE_HUBS = [
@@ -894,7 +896,7 @@ for (const [city, cityOnly] of cityGroups.entries()) {
 
 // 2d. Destination Country Hubs
 const countryPills = COUNTRY_HUBS.map(c => [
-  c.key === '其他' ? '日本与多国' : c.key,
+  c.key === '其他' ? '多国及其他' : c.key,
   `/country/${c.slug}/`,
   overseasRecords.filter(d => countryTab(d) === c.key).length,
 ]);
@@ -912,9 +914,9 @@ for (const hub of COUNTRY_HUBS) {
     currentNav: '/overseas/',
     relatedPills: countryPills,
     priority: '0.85',
-    altLangPath: hub.slug === 'other' ? '/en/country/apac-global/' : `/en/country/${hub.slug}/`,
+    altLangPath: ['other', 'us', 'japan'].includes(hub.slug) ? '/en/country/apac-global/' : `/en/country/${hub.slug}/`,
   });
-  hubLinks.countries.push([hub.key === '其他' ? '日本与多国' : hub.key, `/country/${hub.slug}/`, items.length]);
+  hubLinks.countries.push([hub.key === '其他' ? '多国及其他' : hub.key, `/country/${hub.slug}/`, items.length]);
 }
 
 // 2e. Audience Hubs
