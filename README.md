@@ -60,7 +60,7 @@ npm run validate
 
 ## English
 
-SciGrant Radar is a free, public directory of research funding, early-career, postdoctoral and exchange opportunities. The interface is currently in Chinese.
+SciGrant Radar is a free, public directory of research funding, early-career, postdoctoral and exchange opportunities. Both a full Chinese edition (`/`) and a curated international English edition (`/en/`) are available.
 
 The data is refreshed weekly: an automated collector reads official sources and opens a pull request following [docs/update-guide.md](docs/update-guide.md); automated checks validate it; the maintainer reviews and merges, which publishes the site. Nothing is published without review.
 

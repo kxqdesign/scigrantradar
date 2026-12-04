@@ -1,5 +1,6 @@
 const supportButton = document.getElementById('author-support-button');
 const supportDialog = document.getElementById('author-support-dialog');
+if (supportButton && supportDialog) {
 const dialogClover = supportButton.querySelector('.support-clover').cloneNode(true);
 supportDialog.querySelector('h2').prepend(dialogClover);
 let supportOpening = false;
@@ -24,3 +25,4 @@ supportDialog.addEventListener('click', event => {
   const box = supportDialog.getBoundingClientRect();
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) supportDialog.close();
 });
+}

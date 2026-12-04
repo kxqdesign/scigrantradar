@@ -11,13 +11,13 @@
   sidebar.classList.toggle('is-menu-open',opened);
   document.body.classList.toggle('mobile-menu-open',opened);
   toggle.setAttribute('aria-expanded',String(opened));
-  toggle.setAttribute('aria-label',opened?'关闭菜单':'打开菜单');
+  toggle.setAttribute('aria-label',opened?(typeof t==='function'?t('closeNav'):'关闭菜单'):(typeof t==='function'?t('openNav'):'打开菜单'));
   backdrop.hidden=!opened;
   panel.inert=mobile.matches&&!opened;
   page.inert=opened;
   document.getElementById('back-to-top').inert=opened;
   if(opened){
-   sidebar.setAttribute('role','dialog');sidebar.setAttribute('aria-modal','true');sidebar.setAttribute('aria-label','导航菜单');
+   sidebar.setAttribute('role','dialog');sidebar.setAttribute('aria-modal','true');sidebar.setAttribute('aria-label',typeof t==='function'?t('navMenuAria'):'导航菜单');
    (panel.querySelector('.nav-link.active')||toggle).focus({preventScroll:true});
   }else{
    sidebar.removeAttribute('role');sidebar.removeAttribute('aria-modal');sidebar.removeAttribute('aria-label');
