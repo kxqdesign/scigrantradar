@@ -60,3 +60,77 @@ function renderTimeline(rows,today,lang){
     (undated.length?'<div id="timeline-undated">'+undatedGroups.map(g=>'<section class="timeline-undated"><h3>'+g.label+'<span>'+itemCountLabel(g.items.length)+'</span></h3><div class="timeline-undated-grid">'+g.items.map(d=>card(d)).join('')+'</div></section>').join('')+'</div>':'')+
     (past.length?'<details class="timeline-history" open><summary>'+(en?'Past dates':'已过日期')+' <span>'+nodeCountLabel(past.length)+'</span></summary>'+months(past,'history-')+'</details>':'');
 }
+
+// Year-planning view. Each programme appears once, at the month of its latest round's date. A past round's dates are
+// shown as history for planning, never as next year's date: the record still says what the official notice confirmed.
+const RHYTHM_MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function programmeKey(id){return String(id).replace(/-20\d\d(?:-20\d\d)?(?=-|$)/g,'')}
+// "建议提前 2–3 个月" → 3; "建议提前 6–8 周" → 2. Without a stated lead time, two months.
+function leadMonths(prep){
+  const m=String(prep||'').match(/(\d+)\s*(?:[–-]\s*(\d+))?\s*(周|个月|weeks?|months?)/i);
+  if(!m)return 2;
+  const n=Number(m[2]||m[1]);
+  return /周|week/i.test(m[3])?Math.max(1,Math.ceil(n/4.3)):Math.max(1,n);
+}
+function rhythmItems(rows,today){
+  const dateOf=d=>d.closing||d.opening;
+  const live=d=>['open','upcoming'].includes(d.status)&&dateOf(d)>=today;
+  // A round still ahead wins (the nearest one); otherwise the most recent past round.
+  const better=(a,b)=>live(a)!==live(b)?live(a):live(a)?dateOf(a)<dateOf(b):dateOf(a)>dateOf(b);
+  const pick=new Map(),undated=[];
+  for(const d of rows){
+    if(!dateOf(d)){undated.push(d);continue}
+    const k=programmeKey(d.id),prev=pick.get(k);
+    if(!prev||better(d,prev))pick.set(k,d);
+  }
+  const current=Number(today.slice(5,7));
+  const items=[...pick.values()].map(d=>{
+    const date=dateOf(d),month=Number(date.slice(5,7)),confirmed=live(d);
+    const ahead=(month-current+12)%12,lead=leadMonths(d.prep);
+    // Worth starting now: the month falls within the lead time, and this month's date has not already passed.
+    const prepare=ahead>0?ahead<=lead:confirmed;
+    return {d,date,kind:d.closing?'closing':'opening',month,ahead,confirmed,lead,prepare};
+  });
+  return {items,undated};
+}
+function rhythmDateText(it,today,en){
+  const d=it.d,md=date=>en?_enMonths[Number(date.slice(5,7))-1]+' '+Number(date.slice(8,10)):Number(date.slice(5,7))+'/'+Number(date.slice(8,10));
+  if(it.confirmed){
+    const close=d.closing?(en?'closes '+dayLabel(d.closing,today,'en'):dayLabel(d.closing,today)+' 截止'):'';
+    const open=d.opening&&d.opening>=today?(en?'opens '+dayLabel(d.opening,today,'en'):dayLabel(d.opening,today)+' 开放'):'';
+    const text=[open,close].filter(Boolean).join(en?', ':' · ');
+    return en?'Confirmed: '+text:'本轮已公布：'+text;
+  }
+  const year=it.date.slice(0,4),both=d.opening&&d.closing;
+  const span=both?md(d.opening)+' – '+md(d.closing):md(it.date);
+  const verb=both?(en?'window':'开放'):it.kind==='closing'?(en?'closed':'截止'):(en?'opened':'开放');
+  return en?'Last round '+verb+' '+span+' ('+year+' round, for planning)':'往年 '+span+' '+verb+'（参考 '+year+' 轮）';
+}
+function renderRhythm(rows,today,lang){
+  const en=_lang(lang)==='en',{items,undated}=rhythmItems(rows,today),current=Number(today.slice(5,7));
+  const href=d=>(en?'/en':'')+'/grant/'+encodeURIComponent(d.id)+'/';
+  const typeOf=d=>typeof TYPE!=='undefined'&&TYPE[d.category]?TYPE[d.category][0]:'fund';
+  const typeName=d=>typeof _cat==='function'?_cat(d.category):d.category;
+  const order=(a,b)=>a.date.slice(5).localeCompare(b.date.slice(5))||a.d.name.localeCompare(b.d.name,en?'en':'zh-CN');
+  const yearOrder=Array.from({length:12},(_,i)=>(current-1+i)%12+1);
+  const item=it=>'<li class="rhythm-item'+(it.confirmed?' is-confirmed':'')+'" data-type="'+safeText(typeOf(it.d))+'">'+
+    '<a href="'+href(it.d)+'">'+safeText(it.d.name)+'</a>'+
+    '<span class="rhythm-meta"><span class="rhythm-type">'+safeText(typeName(it.d))+'</span>'+safeText(rhythmDateText(it,today,en))+'</span>'+
+    (it.prepare?'<span class="rhythm-prepare">'+(en?'Start preparing now':'建议现在开始准备')+(it.d.prep?' · '+safeText(it.d.prep):'')+'</span>':'')+'</li>';
+  const prepare=items.filter(it=>it.prepare).sort((a,b)=>a.ahead-b.ahead||order(a,b));
+  const months=yearOrder.map((m,i)=>{
+    const list=items.filter(it=>it.month===m).sort(order);
+    const when=i===0?(en?'This month':'本月'):(en?'in '+i+(i===1?' month':' months'):i+' 个月后');
+    const count=en?list.length+(list.length===1?' programme':' programmes'):list.length+' 项';
+    return '<section class="rhythm-month'+(i===0?' is-current':'')+'" id="rhythm-'+m+'"><h3>'+(en?RHYTHM_MONTHS_EN[m-1]:m+'月')+'<span>'+when+' · '+count+'</span></h3>'+
+      (list.length?'<ul class="rhythm-list">'+list.map(item).join('')+'</ul>':'<p class="rhythm-empty">'+(en?'No dated rounds under the current filters.':'当前筛选下这个月没有轮次。')+'</p>')+'</section>';
+  }).join('');
+  const jump=yearOrder.map(m=>{const n=items.filter(it=>it.month===m).length;return '<a href="#rhythm-'+m+'"'+(n?'':' class="is-empty"')+'>'+(en?_enMonths[m-1]:m+'月')+'<span>'+n+'</span></a>'}).join('');
+  return '<div class="rhythm-intro"><p>'+(en
+      ?'Each programme appears once, in the month of its latest round. Past rounds are shown for planning only: they are not next year’s dates, which are added once the official notice is published.'
+      :'每个项目只出现一次，放在最近一轮所在的月份。已截止项目显示的是往年日期，仅供提前规划，不代表下一轮日期；新一轮以官方通知为准，公布后再更新。')+'</p>'+
+    '<nav class="rhythm-jump" aria-label="'+(en?'Jump to month':'跳转到月份')+'">'+jump+'</nav></div>'+
+    (prepare.length?'<section class="rhythm-now"><h3>'+(en?'Start preparing now':'现在该准备的')+'<span>'+(en?prepare.length+' within their usual lead time':prepare.length+' 项已进入建议准备期')+'</span></h3><ul class="rhythm-list">'+prepare.map(item).join('')+'</ul></section>':'')+
+    '<div class="rhythm-year">'+months+'</div>'+
+    (undated.length?'<p class="rhythm-undated">'+(en?undated.length+' more without a fixed or verified date: see the list layout.':'另有 '+undated.length+' 项没有固定或已核实的日期，可在列表中查看。')+'</p>':'');
+}
