@@ -23,3 +23,5 @@
 }
 @keyframes nav-reveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.sidebar.is-menu-open .sidebar-panel{animation:none}.nav-chevron{transition:none}}
+/* Quieter navigation text: the items read as wayfinding, not headings. */
+.sidebar .nav-link{font-size:14px}.sidebar .subnav button{font-size:13px}.sidebar .nav-count{font-size:12px}

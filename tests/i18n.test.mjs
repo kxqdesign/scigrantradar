@@ -100,7 +100,7 @@ test('English interactive radar loads curated English records and draws every de
   assert.ok(cardsIn(lookup('#cards').innerHTML) > 0);
   assert.match(lookup('#result-count').textContent, new RegExp('· ' + enIds.length + ' opportunities$'));
 
-  const destViews = ['uk', 'germany', 'europe', 'singapore', 'apac-global'];
+  const destViews = ['uk', 'germany', 'europe', 'singapore', 'north-america', 'apac-global'];
   let totalByDest = 0;
   for (const view of ['all', ...destViews]) {
     for (const layout of ['timeline', 'list', 'cards']) {
@@ -168,6 +168,7 @@ test('English grant detail pages, hubs, mutual hreflang, and GEO feeds have no s
     'en/country/germany/index.html',
     'en/country/europe/index.html',
     'en/country/singapore/index.html',
+    'en/country/north-america/index.html',
     'en/country/apac-global/index.html',
     'en/category/postdoc/index.html',
     'en/audience/postdoc/index.html',
