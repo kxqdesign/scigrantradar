@@ -2324,5 +2324,327 @@
     "sourceLabels": [
       "Volkswagen Foundation · Circularity of Critical Metals"
     ]
+  },
+  "nsf-grfp-2026": {
+    "name": "NSF Graduate Research Fellowship Program (GRFP) · 2026 competition",
+    "org": "U.S. National Science Foundation (NSF)",
+    "fields": "STEM fields · Graduate study at a U.S. institution",
+    "dateLabel": "Oct 19–23, 2026 (staggered by field)",
+    "timeNote": "Per NSF 26-526, applications close at 8:00 p.m. Eastern Time, staggered by field: Life Sciences Oct 19; CISE, Materials Research, Psychology and Social Sciences Oct 20; Engineering Oct 22; Chemistry, Geosciences, Mathematical Sciences, Physics and Astronomy Oct 23; reference letters Oct 16. The deadline field shows the last date.",
+    "summary": "NSF's flagship fellowship for research-based master's and doctoral students in STEM, supporting three years of study at an accredited non-profit U.S. institution.",
+    "eligibility": "Must be a U.S. citizen, national or permanent resident; senior undergraduates, bachelor holders not yet enrolled in graduate study, or first-year graduate students (under one academic year completed); one application per competition.",
+    "support": "$37,000 annual stipend plus a $16,000 cost-of-education allowance to the institution; three years of support within a five-year period.",
+    "prep": "Start 2–3 months ahead",
+    "next": "This round has closed; watch for the next NSF solicitation, usually due in the autumn.",
+    "geographyNote": "Study must be at an accredited non-profit U.S. institution; open only to U.S. citizens, nationals and permanent residents.",
+    "sourceLabels": [
+      "NSF GRFP Official Program Page",
+      "NSF 26-526 Solicitation"
+    ]
+  },
+  "nsf-career-2027": {
+    "name": "NSF Faculty Early Career Development Program (CAREER) · 2027",
+    "org": "U.S. National Science Foundation (NSF)",
+    "fields": "Science, engineering and education fields supported by NSF",
+    "dateLabel": "Due Jul 28, 2027 (fourth Wednesday in July)",
+    "timeNote": "NSF's program page lists the next full-proposal deadline as July 28, 2027, by 5 p.m. submitting organization's local time.",
+    "summary": "NSF's flagship five-year award for early-career faculty, integrating research and education.",
+    "eligibility": "Hold a doctorate and at least a 50% tenure-track (or equivalent) assistant professor position at a U.S. institution or non-profit research organization; untenured; no prior CAREER award; one proposal per competition and at most three attempts. No citizenship requirement (only PECASE nomination requires U.S. status).",
+    "support": "Five years, expected to total at least $400,000 ($500,000 for BIO, ENG and OPP), including indirect costs.",
+    "prep": "Start 3–6 months ahead",
+    "next": "Confirm tenure-track status and your institution's internal deadline, then submit through the institution via Research.gov or Grants.gov.",
+    "geographyNote": "Requires a tenure-track post at a U.S. institution or non-profit research organization; no nationality limit, but you must already hold that position.",
+    "sourceLabels": [
+      "NSF CAREER Official Program Page",
+      "NSF 22-586 Solicitation"
+    ]
+  },
+  "nsf-prfb-2026": {
+    "name": "NSF Postdoctoral Research Fellowships in Biology (PRFB) · 2026",
+    "org": "U.S. National Science Foundation (NSF)",
+    "fields": "Biological sciences · Intersection of AI and biology",
+    "dateLabel": "Closed Sep 29, 2026 (next round Sep 28, 2027)",
+    "timeNote": "NSF 26-504 lists full-proposal deadlines of September 29, 2026 and September 28, 2027, by 5 p.m. submitting organization's local time.",
+    "summary": "NSF Biological Sciences' independent fellowship for early postdocs; this round focuses on the intersection of artificial intelligence and biological sciences.",
+    "eligibility": "Must be a U.S. citizen, national or permanent resident; doctorate completed before the fellowship starts; no more than 15 months in doctoral-level positions; at most two applications; a sponsoring scientist and host institution (U.S. or international) must be identified at submission.",
+    "support": "24 months at $110,000 per year ($85,000 stipend plus $25,000 research and training allowance), $220,000 in total.",
+    "prep": "Start 3 months ahead",
+    "next": "This round has closed; the next deadline is Sep 28, 2027, so secure a sponsoring scientist first.",
+    "geographyNote": "Open only to U.S. citizens, nationals and permanent residents; the host institution may be in the U.S. or abroad.",
+    "sourceLabels": [
+      "NSF 26-504 Solicitation",
+      "NSF PRFB Official Program Page"
+    ]
+  },
+  "lsrf-postdoctoral-2026": {
+    "name": "Life Sciences Research Foundation (LSRF) Postdoctoral Fellowships · 2026",
+    "org": "Life Sciences Research Foundation (LSRF)",
+    "fields": "Life sciences · Postdoctoral research in a host laboratory",
+    "dateLabel": "Closed Oct 1, 2026 (letters Nov 1)",
+    "timeNote": "Applications closed at 8:00 PM Eastern Time on October 1, 2026; supervisor and reference letters were due at 8:00 PM Eastern Time on November 1, 2026.",
+    "summary": "LSRF postdoctoral fellowships in the life sciences, open to international applicants and funded by multiple sponsors.",
+    "eligibility": "PhD (or MD/DVM, whichever is later) received within 5 years of October 1, 2026; postdoctoral work starting between August 1, 2025 and July 31, 2027; applicants in an HHMI Investigator's lab were excluded this round; one LSRF awardee per lab at a time.",
+    "support": "Three-year award covering stipend and research costs; see the official Award Details page for amounts.",
+    "prep": "Start 2–3 months ahead",
+    "next": "This round has closed; secure a host laboratory before the next round opens.",
+    "geographyNote": "U.S. citizens may work in any country; non-U.S. citizens must work in a U.S. laboratory, so the programme is mainly for work in the U.S.",
+    "sourceLabels": [
+      "LSRF Application Guidelines",
+      "LSRF Official Website"
+    ]
+  },
+  "hhwf-research-fellowship-2026": {
+    "name": "Helen Hay Whitney Foundation Postdoctoral Research Fellowship · 2026",
+    "org": "Helen Hay Whitney Foundation (HHWF)",
+    "fields": "Basic biomedical sciences · Postdoctoral training in an academic laboratory",
+    "dateLabel": "Opened Apr 24 · Closed Jun 15, 2026",
+    "timeNote": "The online application opened at 5:00pm EST on April 24, 2026 and closed at 5:00pm EST on June 15, 2026; interviewees were told on November 16; fellowships start from April 1 and must be activated by September 1, 2027.",
+    "summary": "Three-year fellowship for early postdoctoral research training in all basic biomedical sciences.",
+    "eligibility": "PhD within the past two years or MD (MD-PhD) within four; no more than one year in the current postdoctoral lab; training must be in an academic setting.",
+    "support": "Three years: $73,000 / $75,000 / $77,000 stipend, plus $1,500 per year research allowance and dependent child allowance.",
+    "prep": "Start 2 months ahead",
+    "next": "This round has closed; check the Foundation's Important Dates page for the next round.",
+    "geographyNote": "U.S. citizens may work in the U.S., Canada or abroad; foreign citizens may apply only for research in U.S. laboratories and need the appropriate visa.",
+    "sourceLabels": [
+      "HHWF Important Dates",
+      "HHWF Research Fellowship Page"
+    ]
+  },
+  "damon-runyon-fellowship-2026": {
+    "name": "Damon Runyon Fellowship Award · 2026",
+    "org": "Damon Runyon Cancer Research Foundation",
+    "fields": "Basic and translational cancer research",
+    "dateLabel": "Closed Aug 14, 2026",
+    "timeNote": "The official guidelines state applications were due by 4:00 pm Eastern Time on August 14, 2026 via ProposalCentral.",
+    "summary": "Four-year fellowship supporting early-career postdoctoral researchers in cancer research.",
+    "eligibility": "Doctoral degree typically obtained no more than 18 months before the deadline (see the official guidelines); current holders of a postdoctoral fellowship are ineligible; research must be at a university, hospital or research institution.",
+    "support": "Four-year stipend of $70,000 / $72,000 / $74,000 / $76,000, plus a $2,000 annual expense allowance.",
+    "prep": "Start 2–3 months ahead",
+    "next": "This round has closed; watch the official guidelines page for the next deadline.",
+    "geographyNote": "U.S. citizens may work abroad if the project offers training hard to find in the U.S.; non-U.S. citizens may apply only to work at a U.S.-based institution.",
+    "sourceLabels": [
+      "Damon Runyon Application Guidelines"
+    ]
+  },
+  "sloan-research-fellowships-2027": {
+    "name": "Sloan Research Fellowships · 2027",
+    "org": "Alfred P. Sloan Foundation",
+    "fields": "Chemistry, computer science, Earth system science, economics, mathematics, neuroscience, physics",
+    "dateLabel": "Nominations closed Sep 15, 2026",
+    "timeNote": "The official page states the nomination period for the 2027 fellowships closed on September 15, 2026; candidates must be nominated by a department head or senior researcher and cannot apply directly.",
+    "summary": "Sloan Foundation's two-year research fellowship for early-career faculty, by nomination only.",
+    "eligibility": "PhD or equivalent; faculty at a U.S. or Canadian degree-granting institution; tenure-track but untenured; regular teaching obligation; up to three nominees per department per field.",
+    "support": "$75,000 paid as a single lump sum over two years, usable for research expenses (no indirect costs).",
+    "prep": "Nomination needs department support; contact your department head months ahead",
+    "next": "Nominations for this round have closed; watch the official page for the next nomination period.",
+    "geographyNote": "Candidates must hold a post at a U.S. or Canadian institution and be nominated by it; individual applications are not accepted.",
+    "sourceLabels": [
+      "Sloan Research Fellowships Official Page"
+    ]
+  },
+  "schmidt-science-fellows-2027": {
+    "name": "Schmidt Science Fellows · 2027 cohort",
+    "org": "Schmidt Sciences in partnership with the Rhodes Trust",
+    "fields": "Natural sciences, engineering, mathematics and computing · Interdisciplinary postdoctoral research",
+    "dateLabel": "Opened May 19 · Closed Jul 13, 2026",
+    "timeNote": "Candidates must first be nominated by their PhD-awarding institution (nominations due May 15, 2026); full applications closed July 13, 2026; cohort announced in March 2027, with placements expected to start in July or October 2027.",
+    "summary": "Supports scientists completing a PhD to pivot into a new discipline through an interdisciplinary postdoctoral placement, with leadership training.",
+    "eligibility": "Nominated by a PhD-awarding institution that is a nominating partner; PhD in natural sciences, engineering, mathematics or computing completed between May 1, 2026 and June 30, 2027; clinical MD-PhD tracks and social/political science or economics PhDs are typically not eligible.",
+    "support": "A postdoctoral research placement plus community, mentorship and leadership programmes; see the official site for funding terms.",
+    "prep": "Start 3–4 months ahead",
+    "next": "This round has closed; contact your institution's nominations office early for the next cohort.",
+    "geographyNote": "Placements are at leading institutions worldwide; applicants must come from a nominating partner institution, and no nationality limit is stated.",
+    "sourceLabels": [
+      "Schmidt Science Fellows How to Apply",
+      "Schmidt Science Fellows Who Can Apply"
+    ]
+  },
+  "cpra-2026": {
+    "name": "Canada Postdoctoral Research Award (CPRA) · 2026",
+    "org": "Canada's tri-agency (CIHR, NSERC, SSHRC)",
+    "fields": "All disciplines (apply to CIHR, NSERC or SSHRC by field)",
+    "dateLabel": "Closing from Sep 10, 2026 (by agency)",
+    "timeNote": "SSHRC closed September 10, 2026 at 8:00 p.m. Eastern; the NSERC page lists October 17 and CIHR September 16 (no year shown on those pages, so confirm with each agency); CIHR and SSHRC host institutions may set earlier internal deadlines. The deadline field uses the SSHRC date, which states the year.",
+    "summary": "Unified postdoctoral award from the three federal agencies, replacing the Banting Postdoctoral Fellowships and the agency-specific postdoctoral fellowships.",
+    "eligibility": "Hold or expect to hold a doctoral or health-professional degree completed no earlier than three years before September 1 of the application year; no tenured or tenure-track post; non-Canadians must be enrolled in, graduated from or doing a postdoc at a Canadian institution (about 20% of awards go to international applicants); at most three applications in a lifetime.",
+    "support": "$70,000 CAD per year for 24 months.",
+    "prep": "Start 3 months ahead and check host-institution internal deadlines",
+    "next": "This round has closed; check the relevant agency page for the next competition.",
+    "geographyNote": "Research must be at an eligible Canadian institution; about 30% of awards can be held abroad, but only by Canadian citizens, permanent residents or protected persons who earned their doctorate at a Canadian institution.",
+    "sourceLabels": [
+      "NSERC CPRA Program Page",
+      "SSHRC CPRA Program Page"
+    ]
+  },
+  "simons-dissertation-fellowship-math-2027": {
+    "name": "Simons Dissertation Fellowship in Mathematics · 2027",
+    "org": "Simons Foundation",
+    "fields": "Mathematics",
+    "dateLabel": "Opened Nov 1, 2026 · Due Feb 25, 2027",
+    "timeNote": "Applications opened November 1, 2026 and close at 12:00 noon Eastern time on February 25, 2027.",
+    "summary": "Dissertation support for U.S. mathematics PhD students in their fourth and fifth years, to focus on completing the thesis.",
+    "eligibility": "Full-time PhD student in a PhD-granting mathematics department at a U.S. institution, applying in the third year of a five-year programme; no citizenship requirement.",
+    "support": "$38,400 in total, including 20% indirect costs, covering September 1, 2027 to August 31, 2029 (fourth and fifth years).",
+    "prep": "Start 6–8 weeks ahead",
+    "next": "Check your programme timeline and departmental requirements, then submit through the foundation's system before the deadline.",
+    "geographyNote": "Only for PhD students in U.S. mathematics PhD programmes; no citizenship restriction.",
+    "sourceLabels": [
+      "Simons Dissertation Fellowship in Mathematics 2027 Call"
+    ]
+  },
+  "arc-decra-2027": {
+    "name": "Discovery Early Career Researcher Award (DECRA) · DE27",
+    "org": "Australian Research Council (ARC)",
+    "fields": "All disciplines within ARC remit",
+    "dateLabel": "DE27 round closed with the ARC on Mar 11, 2026",
+    "timeNote": "Internal university deadlines are earlier (UQ: Feb 11, 2026). The next round has not been announced.",
+    "summary": "Three-year DECRA research positions with project funding for early-career researchers working at eligible Australian organisations.",
+    "eligibility": "PhD awarded on or after Mar 1, 2021 at the closing date (extendable for allowable career interruptions); apply through an eligible Australian administering organisation with host support. No nationality restriction, but the work is done in Australia.",
+    "support": "Normally up to about 200 three-year awards a year, including up to AUD 50,000 per year in project funds.",
+    "prep": "Recommended 3–4 months, including internal review",
+    "next": "Before the next round opens, line up an Australian host organisation and supporter, and check PhD-year and career-interruption rules.",
+    "geographyNote": "Research is carried out in Australia and applications go through an eligible Australian administering organisation; no nationality requirement, but an Australian host is needed.",
+    "sourceNote": "The funder's website could not be reliably accessed; dates and rules follow the University of Queensland Research Office page summarising the funder's notice. Confirm against the funder's own site before applying.",
+    "sourceLabels": [
+      "ARC Scheme Calendar",
+      "UQ Research Office: DECRA 2027 key dates"
+    ]
+  },
+  "arc-future-fellowships-2027": {
+    "name": "Future Fellowships · FT27",
+    "org": "Australian Research Council (ARC)",
+    "fields": "All disciplines within ARC remit",
+    "dateLabel": "FT27 round closed with the ARC on Nov 6, 2026",
+    "timeNote": "Internal university deadlines are earlier (UQ: Oct 12, 2026). The next round has not been announced.",
+    "summary": "Four-year Future Fellowships for mid-career researchers undertaking research in Australia.",
+    "eligibility": "PhD awarded between Mar 1, 2012 and Mar 1, 2022 at the closing date (extendable for allowable career interruptions); apply through an eligible Australian organisation that will host the fellow. No nationality restriction.",
+    "support": "Normally a four-year fellowship plus up to AUD 60,000 per year in additional non-salary funding.",
+    "prep": "Recommended 3–4 months, including internal review",
+    "next": "If your PhD year still fits, contact Australian host organisations early and watch for the next call.",
+    "geographyNote": "Research is carried out in Australia and applications go through an eligible Australian organisation; no nationality requirement, but an Australian host is needed.",
+    "sourceNote": "The funder's website could not be reliably accessed; dates and rules follow the University of Queensland Research Office page summarising the funder's notice. Confirm against the funder's own site before applying.",
+    "sourceLabels": [
+      "ARC Scheme Calendar",
+      "UQ Research Office: Future Fellowships 2027 key dates"
+    ]
+  },
+  "nhmrc-investigator-grants-2027": {
+    "name": "Investigator Grants · 2027 round (funding from 2028)",
+    "org": "National Health and Medical Research Council (NHMRC)",
+    "fields": "Health and medical research",
+    "dateLabel": "2027 round closed Jul 29, 2026, 17:00 AEST",
+    "timeNote": "Round for funding commencing in 2028; internal university deadlines are earlier (UQ: Jul 1, 2026); outcomes expected Mar 2027. The next round has not been announced.",
+    "summary": "Consolidated five-year individual funding (salary plus research support package) for health and medical researchers, in Emerging Leadership and Leadership categories.",
+    "eligibility": "Apply through an eligible Australian administering organisation; Emerging Leadership applicants must be within 10 years of their PhD (extendable for career disruptions). No nationality restriction, but the research is done at an Australian institution.",
+    "support": "Five-year consolidated package including salary (if required) and a research support package; amounts vary by category.",
+    "prep": "Recommended 3–4 months",
+    "next": "If targeting the next round, contact an Australian host and check PhD-year eligibility.",
+    "geographyNote": "Research is carried out in Australia; applications go through an eligible Australian administering organisation; no nationality requirement.",
+    "sourceNote": "The NHMRC website could not be reliably accessed; dates and rules follow the University of Queensland Research Office page summarising the funder's notice. Confirm against the funder's own site before applying.",
+    "sourceLabels": [
+      "NHMRC Investigator Grants (official)",
+      "UQ Research Office: Investigator Grants 2027 key dates"
+    ]
+  },
+  "riken-spdr-2027": {
+    "name": "RIKEN Special Postdoctoral Researcher (SPDR) Program · FY2027",
+    "org": "RIKEN",
+    "fields": "Mathematical sciences · Physics · Chemistry · Biology · Medical science · Engineering",
+    "dateLabel": "FY2027 call closed Apr 9, 2026, 5 pm JST",
+    "timeNote": "Basic-information registration closed Apr 2, 2026, 5 pm JST; application documents and reference letters were due Apr 9, 2026, 5 pm JST. The next call has not been announced.",
+    "summary": "Three-year postdoctoral positions at RIKEN with freedom to pursue self-chosen research and discretionary research funds.",
+    "eligibility": "PhD awarded on or after Jan 1, 2021 (or expected by hire; extendable for research lapses); consult a RIKEN host lab head first; prior SPDR/FPR participants are ineligible. Japanese and non-Japanese applicants may apply.",
+    "support": "Three-year contract; monthly salary JPY 550,000 (social insurance and taxes included) plus commuting and housing allowances and discretionary research funds; around 70 openings.",
+    "prep": "Recommended 3–4 months",
+    "next": "Before the next call, contact a target RIKEN lab head and prepare the research proposal and reference letters.",
+    "geographyNote": "Work is done in the RIKEN host laboratory in Japan; open to Japanese and non-Japanese applicants.",
+    "sourceLabels": [
+      "RIKEN SPDR programme page",
+      "RIKEN FY2027 SPDR call"
+    ]
+  },
+  "jsps-research-fellowships-young-scientists-fy2027": {
+    "name": "JSPS Research Fellowships for Young Scientists (DC/PD) · FY2027",
+    "org": "Japan Society for the Promotion of Science (JSPS)",
+    "fields": "Humanities · Social sciences · Natural sciences",
+    "dateLabel": "FY2027 DC/PD call closed Jun 3, 2026, 5 pm JST (submission from applying organisation to JSPS)",
+    "timeNote": "This is the date by which the applying organisation submits to JSPS; internal deadlines are earlier. The RPD category closed May 11, 2026. The next call has not been announced.",
+    "summary": "Core JSPS programme letting doctoral students (DC) and postdocs (PD) in Japan pursue self-chosen research at an independently chosen host institution.",
+    "eligibility": "DC: enrolled in a doctoral course in Japan. PD: within 5 years of PhD and a citizen or permanent resident of Japan (check official notes). Applicants must secure their own Japanese host researcher and institution.",
+    "support": "DC JPY 200,000–230,000 per month; PD JPY 362,000 per month; fellows may also apply for JSPS Fellow KAKENHI funding.",
+    "prep": "3+ months",
+    "next": "Non-citizens without Japanese permanent residence should look at the JSPS Postdoctoral Fellowships for Research in Japan instead.",
+    "geographyNote": "Research is done at a host institution in Japan; the PD category is limited to Japanese citizens and permanent residents.",
+    "sourceLabels": [
+      "JSPS Research Fellowships for Young Scientists"
+    ]
+  },
+  "jsps-postdoc-short-term-pe-2027-round2": {
+    "name": "JSPS Postdoctoral Fellowships for Research in Japan (Short-term, PE) · FY2027 Round 2",
+    "org": "Japan Society for the Promotion of Science (JSPS)",
+    "fields": "Humanities · Social sciences · Natural sciences",
+    "dateLabel": "Round 2 host-institution deadline: Feb 1, 2027, 5 pm JST",
+    "timeNote": "The deadline is for the Japanese host institution to submit to JSPS. Round 3 closes Jun 4, 2027; Round 1 closed Sep 25, 2026. Check the official schedule.",
+    "summary": "Short-term (1–12 months) collaborative research visits to Japan for PhD students and postdocs from Europe and North America, applied for by a Japanese host institution.",
+    "eligibility": "Citizen or permanent resident of the US, Canada, EU countries, UK, Switzerland, Norway or Russia (or at least three years of continuous research there); PhD within six years or expected within two years; those holding a Japanese residence card at the deadline are ineligible.",
+    "support": "Round-trip airfare, maintenance allowance and insurance (amounts per official guidelines).",
+    "prep": "Recommended 8–12 weeks, plus Japanese host internal review",
+    "next": "Contact a Japanese host institution to confirm its internal deadline and willingness to invite you.",
+    "geographyNote": "Research is done at a Japanese university or institute and submitted by the Japanese host; candidates must come from the eligible countries listed.",
+    "sourceLabels": [
+      "JSPS Short-term (PE) application schedule",
+      "JSPS Short-term (PE) programme page"
+    ]
+  },
+  "jsps-invitational-long-term-2027": {
+    "name": "JSPS Invitational Fellowships for Research in Japan · Long-term FY2027",
+    "org": "Japan Society for the Promotion of Science (JSPS)",
+    "fields": "Humanities · Social sciences · Natural sciences",
+    "dateLabel": "FY2027 Long-term round closed Aug 28, 2026, 5 pm JST (host institution to JSPS)",
+    "timeNote": "Long-term recruitment is held once a year; the next call has not been announced. Internal university deadlines are earlier.",
+    "summary": "Invites outstanding overseas researchers to Japan for 2–10 months of collaborative research, applied for by the Japanese host researcher through their institution.",
+    "eligibility": "Candidates: citizens or permanent residents of countries with diplomatic relations with Japan, holding a full-time professor-equivalent (or assistant-professor-equivalent) research position abroad, or a PhD of 6+ years with continuous research. Hosts: full-time researchers at KAKENHI-eligible institutions.",
+    "support": "Economy round-trip airfare, JPY 387,600 per month maintenance allowance and overseas travel insurance; hosts may apply for up to JPY 150,000 research support.",
+    "prep": "Recommended 8–12 weeks, plus Japanese host internal review",
+    "next": "Contact a Japanese host to confirm the internal deadline and visit dates.",
+    "geographyNote": "Research is done at an eligible Japanese university or research institution; applied for by the Japanese host researcher.",
+    "sourceLabels": [
+      "JSPS Invitational Fellowships application schedule",
+      "JSPS Invitational Fellowships programme page"
+    ]
+  },
+  "jst-presto-2026": {
+    "name": "JST PRESTO (Strategic Basic Research Programs) · FY2026 Call",
+    "org": "Japan Science and Technology Agency (JST)",
+    "fields": "Basic research in strategic objective areas (information, materials, life sciences, environment, etc.)",
+    "dateLabel": "FY2026 call closed May 26, 2026, 12:00 noon JST (new Exposome area: Jun 2, 2026)",
+    "timeNote": "PRESTO and ACT-X closed May 26, 2026 at noon; only the new Exposome PRESTO area and CREST closed Jun 2, 2026. Research starts around Oct 1, 2026. The next call has not been announced.",
+    "summary": "Individual-type strategic basic research for young researchers, selected and networked by area research supervisors.",
+    "eligibility": "Submit via e-Rad and complete the research-integrity programme; e-Rad has limited English support, so non-Japanese speakers are advised to have a Japanese associate apply on their behalf. Applicants normally need an affiliation with a research institution in Japan (check the guideline).",
+    "support": "Up to 3 years 6 months; around JPY 30–40 million total per project.",
+    "prep": "3+ months",
+    "next": "Before the next call, choose a target research area, line up a Japanese host institution and complete the research-integrity programme.",
+    "geographyNote": "Research is done at a research institution in Japan and submitted through e-Rad; check the official guideline for affiliation requirements.",
+    "sourceLabels": [
+      "JST Strategic Basic Research call page",
+      "JST PRESTO programme page"
+    ]
+  },
+  "jst-act-x-2026": {
+    "name": "JST ACT-X (Strategic Basic Research Programs) · FY2026 Call",
+    "org": "Japan Science and Technology Agency (JST)",
+    "fields": "Basic research in strategic objective areas (information, materials, life sciences, environment, etc.)",
+    "dateLabel": "FY2026 call closed May 26, 2026, 12:00 noon JST",
+    "timeNote": "Research starts around Oct 1, 2026. The next call has not been announced.",
+    "summary": "Small individual-type grants for young researchers (including graduate students) with unique ideas, helping them become independent researchers.",
+    "eligibility": "Fewer than 8 years since doctorate (or fewer than 13 years since bachelor's degree, excluding maternity/parental leave); submit via e-Rad (Japanese associates recommended for non-Japanese speakers); applicants normally need a research affiliation in Japan.",
+    "support": "Up to 2 years 6 months; around JPY 4.5–6.0 million total per project (additional funds in the acceleration phase).",
+    "prep": "2–3 months",
+    "next": "Before the next call, choose a target research area, line up a Japanese host institution and complete the research-integrity programme.",
+    "geographyNote": "Research is done at a research institution in Japan and submitted through e-Rad; check the official guideline for affiliation requirements.",
+    "sourceLabels": [
+      "JST Strategic Basic Research call page",
+      "JST ACT-X programme page"
+    ]
   }
 }

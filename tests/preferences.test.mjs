@@ -80,15 +80,16 @@ test('the overseas page offers a fixed row of country tabs, and 其他 for the r
   const sample = [at('新加坡'), at('英国'), at('英国'), at('英国'), at('日本'), at('日本'), at('瑞士'), at('多国'), at('多国'), { jurisdiction: {} }];
   // A European country without its own tab is listed under 欧洲.
   assert.equal(context.countryTab(at('瑞士')), '欧洲');
-  assert.equal(context.countryTab(at('日本')), '其他');
+  assert.equal(context.countryTab(at('日本')), '日本');
+  assert.equal(context.countryTab(at('加拿大')), '其他');
   assert.equal(context.scopeLabel({ scope: 'overseas', jurisdiction: { country: '瑞士' } }), '境外 · 瑞士');
   assert.equal(context.scopeLabel({ scope: 'overseas', jurisdiction: { country: '多国' } }), '境外');
   const tabs = JSON.parse(JSON.stringify(context.countryTabs(sample)));
   // Fixed order, only tabs that have records; 德国 is absent from this sample.
-  assert.deepEqual(tabs, ['英国', '欧洲', '新加坡']);
+  assert.deepEqual(tabs, ['英国', '欧洲', '新加坡', '日本']);
   const count = tab => sample.filter(d => context.inCountry(d, tab, tabs)).length;
-  assert.deepEqual([count(''), count('英国'), count('欧洲'), count('新加坡'), count('其他')], [10, 3, 1, 1, 5]);
-  assert.deepEqual(JSON.parse(JSON.stringify(context.countryTabs(rows))), ['英国', '德国', '欧洲', '新加坡']);
+  assert.deepEqual([count(''), count('英国'), count('欧洲'), count('新加坡'), count('日本'), count('其他')], [10, 3, 1, 1, 2, 3]);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.countryTabs(rows))), ['英国', '德国', '欧洲', '新加坡', '美国', '日本']);
   const overseas = rows.filter(d => d.scope === 'overseas');
   assert(overseas.every(d => d.jurisdiction.country));
   const live = context.countryTabs(overseas);

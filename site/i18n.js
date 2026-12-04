@@ -68,7 +68,7 @@ const EN_LABELS = {
     '台湾': 'Taiwan',
     '中国': 'China',
     '多国': 'Global',
-    '其他': 'Japan & Global',
+    '其他': 'Other & Global',
   },
 };
 
