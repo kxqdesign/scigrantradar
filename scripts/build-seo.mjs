@@ -914,7 +914,7 @@ for (const hub of COUNTRY_HUBS) {
     currentNav: '/overseas/',
     relatedPills: countryPills,
     priority: '0.85',
-    altLangPath: ['other', 'us', 'japan'].includes(hub.slug) ? '/en/country/apac-global/' : `/en/country/${hub.slug}/`,
+    altLangPath: hub.slug === 'other' ? '/en/country/apac-global/' : ['us', 'japan'].includes(hub.slug) ? '' : `/en/country/${hub.slug}/`,
   });
   hubLinks.countries.push([hub.key === '其他' ? '多国及其他' : hub.key, `/country/${hub.slug}/`, items.length]);
 }
