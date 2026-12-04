@@ -22,4 +22,20 @@
 .timeline-history .timeline-date time,.timeline-history .node-line{color:var(--muted)}.card.is-flash{border-color:#ad673f;box-shadow:0 0 0 2px #c38b5d30}
 @media(max-width:640px){.timeline-echo{padding:0 0 4px}}
 /* Phones: month jumps on one swipeable row, so the first opportunity sits higher. */
+/* Year planner: one row per programme under the month of its latest round; past rounds read as history. */
+.cards.year-layout{display:block}
+.rhythm-intro{padding:14px 0 6px}.rhythm-intro p{margin:0 0 12px;font-size:14px;line-height:1.7;color:var(--muted);max-width:760px}
+.rhythm-jump{display:flex;flex-wrap:wrap;gap:6px}.rhythm-jump a{display:inline-flex;align-items:baseline;gap:5px;font-size:14px;color:var(--teal);text-decoration:none;border:1px solid #cedbd0;border-radius:5px;background:#fff;padding:5px 10px}.rhythm-jump a span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.rhythm-jump a:hover{background:#e8f0e6}.rhythm-jump a.is-empty{color:#9aa8a2;border-color:#e2e8e0}
+.rhythm-now{margin:16px 0 8px;padding:14px 16px;background:#f1f7f5;border:1px solid #d3e5de;border-radius:8px}.rhythm-now h3{color:var(--teal)}
+.rhythm-month,.rhythm-now{scroll-margin-top:20px}.rhythm-month{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line)}.rhythm-month.is-current h3{color:var(--teal)}
+.rhythm-month h3,.rhythm-now h3{font-size:20px;margin:0 0 10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-weight:600}.rhythm-month h3>span,.rhythm-now h3>span{font-size:14px;font-weight:400;color:var(--muted)}
+.rhythm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.rhythm-item{--type-accent:#8aa78f;display:grid;gap:4px;align-content:start;padding:10px 12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--type-accent);border-radius:6px;font-size:14px;line-height:1.55}
+.rhythm-item[data-type=talent]{--type-accent:#a082bc}.rhythm-item[data-type=postdoc]{--type-accent:#72a58b}.rhythm-item[data-type=exchange]{--type-accent:#6da8b6}.rhythm-item[data-type=international]{--type-accent:#899fc0}.rhythm-item[data-type=expert]{--type-accent:#be8da2}.rhythm-item[data-type=call]{--type-accent:#b5a25d}
+.rhythm-item a{font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}.rhythm-item a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.rhythm-meta{color:var(--muted)}.rhythm-type{display:inline-block;margin-right:8px;padding:0 6px;border-radius:4px;background:#eef2ec;color:#4c6658;font-size:13px}
+.rhythm-item.is-confirmed .rhythm-meta{color:var(--teal);font-weight:500}
+.rhythm-prepare{justify-self:start;font-size:13px;color:#286c7b;background:#e6f1f4;padding:1px 7px;border-radius:4px}
+.rhythm-empty{margin:0;font-size:14px;color:#9aa8a2}.rhythm-undated{margin:24px 0 0;padding:12px 14px;font-size:14px;color:var(--muted);background:#edf1e9;border-radius:6px}
+@media(max-width:640px){.rhythm-list{grid-template-columns:1fr}.rhythm-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.rhythm-jump::-webkit-scrollbar{display:none}.rhythm-jump a{flex:0 0 auto}.rhythm-now{padding:12px}}
 @media(max-width:640px){.timeline-toolbar{padding:8px 0}.timeline-toolbar>span{display:none}.timeline-toolbar nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;min-width:0;width:100%;scrollbar-width:none;padding-bottom:2px}.timeline-toolbar nav::-webkit-scrollbar{display:none}.timeline-toolbar a,.timeline-toolbar button{flex:0 0 auto}}

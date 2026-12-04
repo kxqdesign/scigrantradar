@@ -52,7 +52,7 @@ function normalizePreferences(value){
   if(p.coverage.includes('national'))local.push('hmt');
   p.level=PREFERENCE_VALUES.level.filter(v=>p.coverage.includes(v)||local.includes(v));
   p.scopeVersion=2;
-  p.layout=['timeline','list','cards'].includes(value.layout)?value.layout:'timeline';
+  p.layout=['timeline','list','cards','year'].includes(value.layout)?value.layout:'timeline';
   return p;
 }
 function areaLabel(area){return area?.province?(area.city?area.province+' · '+area.city:area.province):'未设置地区'}

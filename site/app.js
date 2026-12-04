@@ -19,7 +19,7 @@ let today=shanghaiToday(),stored=[],data=[],saved=[],checks={},preferences=null,
 function normalizeEnPreferences(value){
   if(!value||typeof value!=='object')return null;
   const regions=Array.isArray(value.regions)?EN_REGIONS.filter(r=>value.regions.includes(r)):[...EN_REGIONS];
-  const p={regions,layout:['timeline','list','cards'].includes(value.layout)?value.layout:'timeline'};
+  const p={regions,layout:['timeline','list','cards','year'].includes(value.layout)?value.layout:'timeline'};
   for(const key of ['discipline','category','audience','status'])p[key]=preferenceValues(key,value[key]);
   return p;
 }
@@ -135,7 +135,7 @@ function syncControls(f,base){
   document.querySelectorAll('[data-filter-count]').forEach(el=>{const key=el.dataset.filterCount;el.textContent=base.filter(d=>matches(d,{...f,[key]:[el.dataset.value]})).length});
   $('#active-filters').hidden=!chips.length;$('#active-filters').innerHTML=chips.map(([key,value,label,display])=>'<button type="button" data-clear="'+key+'" data-value="'+esc(value)+'" aria-label="'+esc(_t('removeFilter',label))+'">'+esc(display)+'<span aria-hidden="true">×</span></button>').join('');
   document.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===layout)));
-  $('#cards').classList.toggle('list-layout',layout!=='cards');$('#cards').classList.toggle('timeline-layout',layout==='timeline');$('#sort').closest('label').hidden=layout==='timeline';
+  $('#cards').classList.toggle('list-layout',!['cards','year'].includes(layout));$('#cards').classList.toggle('timeline-layout',layout==='timeline');$('#cards').classList.toggle('year-layout',layout==='year');$('#sort').closest('label').hidden=['timeline','year'].includes(layout);
 }
 function titles(){
   if(IS_EN){
@@ -189,7 +189,7 @@ function render(){
   rows.sort((a,b)=>(sort==='category'?_cat(a.category).localeCompare(_cat(b.category),IS_EN?'en':'zh-CN'):0)||PRIORITY[a.status]-PRIORITY[b.status]||(a.nextDate||'9999').localeCompare(b.nextDate||'9999'));
   const expanded=new Set(Array.from(document.querySelectorAll('.card details[open]')).map(el=>el.closest('.card').id));
   const historyOpen=$('.timeline-history')?.open;
-  $('#cards').innerHTML=rows.length?(layout==='timeline'?renderTimeline(rows,today):groupCards(rows)):'';
+  $('#cards').innerHTML=rows.length?(layout==='timeline'?renderTimeline(rows,today):layout==='year'?renderRhythm(rows,today):groupCards(rows)):'';
   if(historyOpen!==undefined&&$('.timeline-history'))$('.timeline-history').open=historyOpen;
   expanded.forEach(id=>{const el=document.getElementById(id);if(el)el.querySelector('details').open=true});
   const [heading,description]=titles();$('#view-heading').textContent=heading;$('#view-description').textContent=description;
@@ -285,7 +285,7 @@ function readPreferencesForm(){
 }
 function updatePreferencePreview(){
   if(IS_EN){
-    const p=readPreferencesForm(),layoutNames={timeline:'Timeline',list:'List',cards:'Cards'};
+    const p=readPreferencesForm(),layoutNames={timeline:'Timeline',list:'List',cards:'Cards',year:'Year planner'};
     Object.entries(FILTERS).forEach(([key,spec])=>{
       const menu=document.querySelector('[data-pref-menu="'+key+'"]'),labels=new Map(spec.options());
       if(!menu)return;
@@ -301,7 +301,7 @@ function updatePreferencePreview(){
     $('#preference-preview-count').textContent=!p.regions.length?_t('prefSelectAtLeastOne'):!data.length?_t('prefLoading'):count?_t('prefMatches',count):_t('prefNoMatches');
     return;
   }
-  const p=readPreferencesForm(),layoutNames={timeline:'时间线',list:'列表',cards:'卡片'};
+  const p=readPreferencesForm(),layoutNames={timeline:'时间线',list:'列表',cards:'卡片',year:'年度节奏'};
   Object.entries(FILTERS).filter(([key])=>key!=='level').forEach(([key,spec])=>{
     const menu=document.querySelector('[data-pref-menu="'+key+'"]'),labels=new Map(spec.options());
     menu.querySelector('.filter-value').textContent=!p[key].length?spec.all:p[key].length===1?labels.get(p[key][0]):'已选 '+p[key].length+' 项';
