@@ -14,10 +14,12 @@ const types = {
 };
 
 http.createServer((request, response) => {
-  const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+  const parsed = new URL(request.url, 'http://localhost');
+  const pathname = decodeURIComponent(parsed.pathname);
   let file = path.join(root, pathname.endsWith('/') ? pathname + 'index.html' : pathname);
   if (file.startsWith(root) && fs.existsSync(file) && fs.statSync(file).isDirectory()) {
-    file = path.join(file, 'index.html');
+    response.writeHead(301, { Location: pathname + '/' + parsed.search }).end();
+    return;
   }
   if (!file.startsWith(root) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
     response.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');

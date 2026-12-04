@@ -10,9 +10,25 @@ import { pathToFileURL } from 'node:url';
 
 export const RECORDS_PATH = 'site/data/opportunities.json';
 export const LOG_PATH = 'site/data/update-log.json';
+export const EN_I18N_PATH = 'site/data/i18n/en.json';
 export const MAX_RUNS = 104;
 
 const REQUIRED_TEXT = ['name', 'org', 'category', 'fields', 'dateLabel', 'summary', 'eligibility', 'support', 'prep', 'next'];
+const REQUIRED_I18N_TEXT = ['name', 'org', 'fields', 'dateLabel', 'summary', 'eligibility', 'support', 'prep', 'next'];
+const OPTIONAL_I18N_TEXT = ['timeNote', 'geographyNote', 'sourceNote'];
+const CJK_RE = /[\u4e00-\u9fff]/;
+// China-only bilateral or Chinese-portal-only overseas records intentionally omitted from the English edition.
+const EN_EXCLUDED_OVERSEAS = new Set([
+  'daad-research-grants-germany',
+  'daad-kc-wong-postdoc',
+  'helmholtz-ocpc-postdoc-2026',
+  'daad-research-stays-architecture-arts',
+  'cas-daad-joint-doctoral-2027',
+  'swiss-government-excellence-2027',
+  'sg-nrf-most-flagship-5',
+  'astar-cas-joint-call-2025',
+  'royal-society-international-exchanges-2026',
+]);
 const STATUSES = ['open', 'upcoming', 'closed', 'verify'];
 const SCOPES = ['national', 'province', 'city', 'joint', 'hmt', 'overseas'];
 const HMT = ['香港', '澳门', '台湾'];
@@ -130,7 +146,45 @@ export function validateRun(run, today) {
   return errors;
 }
 
-export function validate({ records, log, baseRecords = null, baseLog = null, today = todayInShanghai() }) {
+export function validateTranslations({ records, translations, lang = 'en' }) {
+  const errors = [];
+  if (!isObject(translations)) return [`[i18n:shape] ${lang} 翻译文件必须是一个按 ID 索引的对象`];
+  const byId = new Map((Array.isArray(records) ? records : []).filter(isObject).map(d => [d.id, d]));
+
+  for (const [id, tr] of Object.entries(translations)) {
+    const fail = (code, message) => errors.push(`[i18n:${code}] ${lang}/${id}：${message}`);
+    const record = byId.get(id);
+    if (!record) { fail('unknown-id', '在 opportunities.json 中找不到对应记录'); continue; }
+    if (!isObject(tr)) { fail('shape', '翻译词条必须是一个对象'); continue; }
+    for (const key of REQUIRED_I18N_TEXT) {
+      if (!isText(tr[key])) fail('text', `缺少必填字段 ${key}，或内容过长`);
+      else if (lang === 'en' && CJK_RE.test(tr[key])) fail('untranslated', `字段 ${key} 包含未翻译的中文字符`);
+    }
+    for (const key of OPTIONAL_I18N_TEXT) {
+      if (tr[key] !== undefined) {
+        if (!isText(tr[key])) fail('text', `可选字段 ${key} 必须为非空字符串且长度合理`);
+        else if (lang === 'en' && CJK_RE.test(tr[key])) fail('untranslated', `字段 ${key} 包含未翻译的中文字符`);
+      }
+    }
+    if (tr.sourceLabels !== undefined) {
+      if (!Array.isArray(tr.sourceLabels) || tr.sourceLabels.length !== (record.sources?.length || 0) || tr.sourceLabels.some(s => !isText(s, 500))) {
+        fail('source-labels', `sourceLabels 必须是长度等于 sources（${record.sources?.length || 0}）的非空字符串数组`);
+      } else if (lang === 'en' && tr.sourceLabels.some(s => CJK_RE.test(s))) {
+        fail('untranslated', 'sourceLabels 包含未翻译的中文字符');
+      }
+    }
+    if (JSON.stringify(tr).length > 32000) fail('size', '单条翻译记录过大');
+  }
+
+  for (const record of byId.values()) {
+    if (record.scope === 'overseas' && !EN_EXCLUDED_OVERSEAS.has(record.id) && !Object.hasOwn(translations, record.id)) {
+      errors.push(`[i18n:missing-overseas] ${lang}/${record.id}：国际项目缺少 ${lang} 翻译词条`);
+    }
+  }
+  return errors;
+}
+
+export function validate({ records, log, baseRecords = null, baseLog = null, enTranslations = null, today = todayInShanghai() }) {
   const errors = [];
   if (!Array.isArray(records)) return ['[records:shape] 机会数据必须是一个数组'];
   if (!isObject(log) || !Array.isArray(log.runs)) return ['[log:shape] 更新记录必须是 {"runs": [...]} 的形式'];
@@ -166,6 +220,7 @@ export function validate({ records, log, baseRecords = null, baseLog = null, tod
   }
 
   if (Array.isArray(baseRecords)) errors.push(...compareWithBase({ records, runs, baseRecords, baseRuns: Array.isArray(baseLog?.runs) ? baseLog.runs : [] }));
+  if (enTranslations !== null) errors.push(...validateTranslations({ records, translations: enTranslations, lang: 'en' }));
   return errors;
 }
 
@@ -228,8 +283,12 @@ function main(argv) {
   const base = baseIndex === -1 ? null : argv[baseIndex + 1];
   if (baseIndex !== -1 && !base) { console.error('用法：node scripts/validate.mjs [--base <git 引用>]'); return 2; }
 
-  let records, log;
-  try { records = readJson(RECORDS_PATH); log = readJson(LOG_PATH); }
+  let records, log, enTranslations = null;
+  try {
+    records = readJson(RECORDS_PATH);
+    log = readJson(LOG_PATH);
+    if (fs.existsSync(EN_I18N_PATH)) enTranslations = readJson(EN_I18N_PATH);
+  }
   catch (error) { console.error(`[files:unreadable] 数据文件无法读取或不是合法的 JSON：${error.message}`); return 1; }
 
   let baseRecords = null, baseLog = null;
@@ -240,13 +299,14 @@ function main(argv) {
     baseLog = readJsonAt(base, LOG_PATH);
   }
 
-  const errors = validate({ records, log, baseRecords, baseLog });
+  const errors = validate({ records, log, baseRecords, baseLog, enTranslations });
   if (errors.length) {
     for (const error of errors) console.error(error);
     console.error(`\n校验未通过：${errors.length} 个问题。`);
     return 1;
   }
-  console.log(`校验通过：${records.length} 条记录，${log.runs.length} 条运行记录` + (baseRecords ? `，已与 ${base} 比较。` : '。'));
+  const enNote = enTranslations ? `，${Object.keys(enTranslations).length} 条英文翻译` : '';
+  console.log(`校验通过：${records.length} 条记录，${log.runs.length} 条运行记录${enNote}` + (baseRecords ? `，已与 ${base} 比较。` : '。'));
   return 0;
 }
 

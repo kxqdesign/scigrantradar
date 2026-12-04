@@ -1,50 +1,117 @@
 'use strict';
+const IS_EN=typeof SITE_LANG!=='undefined'&&SITE_LANG==='en';
 const KEY='china-research-radar-v1';
-const STATUS={open:'开放中',upcoming:'待开放',verify:'待核实',closed:'已截止'};
-const DISCIPLINE={natural:'自然科学',social:'社会科学（含人文）'};
-const REGION={'国内':'中国','国际':'境外'};
-const LEVEL={national:'全国性',hmt:'港澳台',province:'省级 / 直辖市',city:'市级',joint:'跨地区联合',overseas:'境外'};
+const EN_PREFS_KEY='scigrantradar-en-prefs-v1';
+const EN_REGIONS=['uk','germany','europe','singapore','apac-global'];
+const EN_REGION_LABELS={uk:'United Kingdom',germany:'Germany',europe:'Europe & EU',singapore:'Singapore','apac-global':'Asia-Pacific & Global'};
+const DEFAULT_EN_PREFERENCES={regions:[...EN_REGIONS],discipline:[],category:[],audience:[],status:[],layout:'timeline'};
+const STATUS={open:IS_EN?'Open':'开放中',upcoming:IS_EN?'Upcoming':'待开放',verify:IS_EN?'To Verify':'待核实',closed:IS_EN?'Closed':'已截止'};
+const DISCIPLINE={natural:IS_EN?'Natural Sciences & Engineering':'自然科学',social:IS_EN?'Social Sciences & Humanities':'社会科学（含人文）'};
+const REGION={'国内':IS_EN?'China':'中国','国际':IS_EN?'International':'境外'};
+const LEVEL={national:IS_EN?'China National':'全国性',hmt:IS_EN?'HK, Macao & Taiwan':'港澳台',province:IS_EN?'Provincial / Municipal':'省级 / 直辖市',city:IS_EN?'City-level':'市级',joint:IS_EN?'Cross-regional':'跨地区联合',overseas:IS_EN?'International':'境外'};
 // Each type's colour key and its icon in the sprite at the top of index.html.
 const TYPE={'科研基金':['fund','fund'],'青年人才':['talent','talent'],'博士后':['postdoc','postdoc'],'交流合作':['exchange','out'],'国际资助':['international','international'],'专家机会':['expert','expert'],'指南征集':['call','call']};
 const glyph=name=>'<svg class="glyph" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
 const PRIORITY={open:0,upcoming:1,verify:2,closed:3};
 const HINT_KEY='scigrantradar-setup-hint-dismissed';
 let hintDismissed=false;try{hintDismissed=localStorage.getItem(HINT_KEY)==='1'}catch{}
-let today=shanghaiToday(),stored=[],data=[],saved=[],checks={},preferences=null,layout='timeline',timer,view='national',previousView='national',explore={province:'',city:''},country='';
+let today=shanghaiToday(),stored=[],data=[],saved=[],checks={},preferences=null,enPreferences=null,layout='timeline',timer,view='national',previousView='national',explore={province:'',city:''},country='';
+function normalizeEnPreferences(value){
+  if(!value||typeof value!=='object')return null;
+  const regions=Array.isArray(value.regions)?EN_REGIONS.filter(r=>value.regions.includes(r)):[...EN_REGIONS];
+  const p={regions,layout:['timeline','list','cards'].includes(value.layout)?value.layout:'timeline'};
+  for(const key of ['discipline','category','audience','status'])p[key]=preferenceValues(key,value[key]);
+  return p;
+}
 try{const state=JSON.parse(localStorage.getItem(KEY)||'{}');saved=Array.isArray(state.saved)?state.saved.filter(id=>typeof id==='string'):[];checks=state.checks&&typeof state.checks==='object'?state.checks:{};preferences=normalizePreferences(state.preferences)}catch{}
-if(preferences){view='home';layout=preferences.layout}
+try{enPreferences=normalizeEnPreferences(JSON.parse(localStorage.getItem(EN_PREFS_KEY)||'null'))}catch{}
+if(IS_EN){view=enPreferences?'home':'all';previousView=view;if(enPreferences)layout=enPreferences.layout}
+else if(preferences){view='home';layout=preferences.layout}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const _t=(k,...a)=>typeof t==='function'?t(k,...a):k;
+const _cat=c=>IS_EN&&typeof labelCategory==='function'?labelCategory(c,'en'):c;
+const _aud=a=>IS_EN&&typeof labelAudience==='function'?labelAudience(a,'en'):a;
+const _scope=d=>IS_EN&&typeof labelScope==='function'?labelScope(d,'en'):scopeLabel(d);
+const _phase=p=>IS_EN&&typeof labelPhase==='function'?labelPhase(p,'en'):PHASE[p];
 // Phases depend on the date, so a page left open past midnight is rescheduled from the stored records.
 function reschedule(){today=shanghaiToday();data=stored.map(d=>withSchedule(d,today))}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({saved,checks,preferences,preferencesVersion:4}))}catch{toast('浏览器无法保存，当前选择仅在本次访问保留。')}}
+function persist(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify({saved,checks,preferences,preferencesVersion:4}));
+    if(IS_EN&&enPreferences)localStorage.setItem(EN_PREFS_KEY,JSON.stringify(enPreferences));
+  }catch{toast(_t('storageWarning'))}
+}
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('visible'),2500)}
 
-function card(d,line){return `<article class="card${line===undefined?'':' is-node'}" data-type="${(TYPE[d.category]||['fund'])[0]}" id="${esc(d.id)}" data-opportunity="${esc(d.id)}"><div class="card-top"><div class="card-labels"><span class="tag type-tag">${glyph((TYPE[d.category]||['fund','fund'])[1])}${esc(d.category)}</span><span class="tag region">${esc(scopeLabel(d))}${d.id.startsWith('csc-')?' · 赴国外':d.id==='yssp-2027'?' · 国际合作':''}</span><span class="tag discipline">${d.disciplines.map(v=>DISCIPLINE[v]).join(' / ')}</span></div><button class="save-button" data-save="${esc(d.id)}" aria-label="${saved.includes(d.id)?'取消收藏':'收藏'}：${esc(d.name)}" aria-pressed="${saved.includes(d.id)}">${saved.includes(d.id)?'★':'☆'}</button></div><div class="card-title"><h5>${esc(d.name)}</h5><p class="org">${esc(d.org)}<span class="scope-label">${esc(scopeLabel(d))}</span><span class="timeline-only timeline-context">${esc(scopeLabel(d))} · ${d.disciplines.map(v=>DISCIPLINE[v]).join(" / ")}</span></p>${line?`<p class="node-line">${line}</p>`:''}</div><p class="card-summary">${esc(d.summary)}</p><div class="card-meta">${d.audience.map(a=>`<span>${esc(a)}</span>`).join('')}</div><div class="status-row phase-${d.phase}"><span class="status-badge status-${d.phase}">${PHASE[d.phase]}</span><span class="date-text">${statusLine(d,today)}</span></div><p class="prep-row">准备时间（建议） · <strong>${esc(d.prep)}</strong></p><details><summary aria-label="查看详情：${esc(d.name)}"><span class="card-summary-label">查看资格、资助与官方来源</span><span class="list-only">详情</span></summary><div class="details-content"><p class="list-summary">${esc(d.summary)}</p><dl><dt class="list-only">职业阶段</dt><dd class="list-only">${d.audience.map(esc).join(" · ")}</dd><dt class="list-only">准备时间（建议）</dt><dd class="list-only">${esc(d.prep)}</dd><dt>适合领域</dt><dd>${esc(d.fields)}</dd><dt>地域要求</dt><dd>${esc(d.geographyNote||"以项目指南与依托单位要求为准。")}</dd><dt>资格与限制</dt><dd>${esc(d.eligibility)}</dd><dt>资助 / 参与形式</dt><dd>${esc(d.support)}</dd><dt>日期与状态说明</dt><dd>${esc(d.timeNote)}</dd><dt>下一步</dt><dd>${esc(d.next)}</dd></dl><div class="sources">${d.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ${glyph('out')}<span class="sr-only">（新标签页）</span></a>`).join('')}</div><p class="share-row"><button type="button" class="text-button" data-share="${esc(d.id)}">分享这条机会</button><a class="grant-detail-link" href="${grantPath(d.id)}">查看独立详情页 →</a></p>${d.sourceNote?`<p class="verified">来源说明：${esc(d.sourceNote)}</p>`:""}<p class="verified">资料核验：${esc(d.verified)} · 原始指南优先</p></div></details></article>`}
-const FILTERS={
-  discipline:{label:'学科',all:'全部学科',options:()=>Object.entries(DISCIPLINE)},
-  level:{label:'机会范围',all:'全部范围',options:()=>Object.entries(LEVEL)},
-  category:{label:'机会类型',all:'全部类型',options:()=>Object.keys(TYPE).map(v=>[v,v])},
-  audience:{label:'职业阶段',all:'全部阶段',options:()=>PREFERENCE_VALUES.audience.map(v=>[v,v])},
-  status:{label:'申报状态',all:'全部状态',options:()=>Object.entries(STATUS)}
+function card(d,line){
+  const scopeText=_scope(d)+(IS_EN?'':(d.id.startsWith('csc-')?' · 赴国外':d.id==='yssp-2027'?' · 国际合作':''));
+  const discText=d.disciplines.map(v=>DISCIPLINE[v]).join(' / ');
+  const isSaved=saved.includes(d.id);
+  const saveAria=(isSaved?_t('unsave'):_t('save'))+(IS_EN?': ':'：')+d.name;
+  return `<article class="card${line===undefined?'':' is-node'}" data-type="${(TYPE[d.category]||['fund'])[0]}" id="${esc(d.id)}" data-opportunity="${esc(d.id)}"><div class="card-top"><div class="card-labels"><span class="tag type-tag">${glyph((TYPE[d.category]||['fund','fund'])[1])}${esc(_cat(d.category))}</span><span class="tag region">${esc(scopeText)}</span><span class="tag discipline">${esc(discText)}</span></div><button class="save-button" data-save="${esc(d.id)}" aria-label="${esc(saveAria)}" aria-pressed="${isSaved}">${isSaved?'★':'☆'}</button></div><div class="card-title"><h5>${esc(d.name)}</h5><p class="org">${esc(d.org)}<span class="scope-label">${esc(_scope(d))}</span><span class="timeline-only timeline-context">${esc(_scope(d))} · ${esc(discText)}</span></p>${line?`<p class="node-line">${line}</p>`:''}</div><p class="card-summary">${esc(d.summary)}</p><div class="card-meta">${d.audience.map(a=>`<span>${esc(_aud(a))}</span>`).join('')}</div><div class="status-row phase-${d.phase}"><span class="status-badge status-${d.phase}">${esc(_phase(d.phase))}</span><span class="date-text">${statusLine(d,today)}</span></div><p class="prep-row">${esc(_t('prepRowPrefix'))}<strong>${esc(d.prep)}</strong></p><details><summary aria-label="${esc(_t('viewDetailsAria',d.name))}"><span class="card-summary-label">${esc(_t('cardSummaryLabel'))}</span><span class="list-only">${esc(_t('detailsShort'))}</span></summary><div class="details-content"><p class="list-summary">${esc(d.summary)}</p><dl><dt class="list-only">${esc(_t('dtAudience'))}</dt><dd class="list-only">${d.audience.map(a=>esc(_aud(a))).join(' · ')}</dd><dt class="list-only">${esc(_t('dtPrep'))}</dt><dd class="list-only">${esc(d.prep)}</dd><dt>${esc(_t('dtFields'))}</dt><dd>${esc(d.fields)}</dd><dt>${esc(_t('dtGeography'))}</dt><dd>${esc(d.geographyNote||_t('dtGeographyFallback'))}</dd><dt>${esc(_t('dtEligibility'))}</dt><dd>${esc(d.eligibility)}</dd><dt>${esc(_t('dtSupport'))}</dt><dd>${esc(d.support)}</dd><dt>${esc(_t('dtTimeNote'))}</dt><dd>${esc(d.timeNote||d.dateLabel)}</dd><dt>${esc(_t('dtNext'))}</dt><dd>${esc(d.next)}</dd></dl><div class="sources">${d.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ${glyph('out')}<span class="sr-only">${esc(_t('newTabSr'))}</span></a>`).join('')}</div><p class="share-row"><button type="button" class="text-button" data-share="${esc(d.id)}">${esc(_t('shareButton'))}</button><a class="grant-detail-link" href="${grantPath(d.id)}">${esc(_t('detailLink'))}</a></p>${d.sourceNote?`<p class="verified">${esc(_t('sourceNotePrefix')+d.sourceNote)}</p>`:''}<p class="verified">${esc(_t('verifiedRow',d.verified))}</p></div></details></article>`;
+}
+const ALL_FILTERS={
+  discipline:{label:IS_EN?'Discipline':'学科',all:IS_EN?'All disciplines':'全部学科',options:()=>Object.entries(DISCIPLINE)},
+  level:{label:IS_EN?'Scope':'机会范围',all:IS_EN?'All scopes':'全部范围',options:()=>Object.entries(LEVEL)},
+  category:{label:IS_EN?'Type':'机会类型',all:IS_EN?'All types':'全部类型',options:()=>Object.keys(TYPE).map(v=>[v,_cat(v)])},
+  audience:{label:IS_EN?'Career stage':'职业阶段',all:IS_EN?'All stages':'全部阶段',options:()=>PREFERENCE_VALUES.audience.map(v=>[v,_aud(v)])},
+  status:{label:IS_EN?'Status':'申报状态',all:IS_EN?'All statuses':'全部状态',options:()=>Object.entries(STATUS)}
 };
-function filters(){return {q:$('#search').value.trim().toLowerCase(),...Object.fromEntries(Object.keys(FILTERS).map(key=>[key,Array.from(document.querySelectorAll('input[data-filter="'+key+'"]:checked')).map(el=>el.value)]))}}
+const FILTERS=IS_EN?Object.fromEntries(Object.entries(ALL_FILTERS).filter(([k])=>k!=='level')):ALL_FILTERS;
+function filters(){return {q:$('#search').value.trim().toLowerCase(),level:[],...Object.fromEntries(Object.keys(FILTERS).map(key=>[key,Array.from(document.querySelectorAll('input[data-filter="'+key+'"]:checked')).map(el=>el.value)]))}}
 function setFilter(key,values){document.querySelectorAll('input[data-filter="'+key+'"]').forEach(el=>el.checked=values.includes(el.value))}
 function filterMenuMarkup(key,spec,pref=false){
   const prefix=pref?'pref':'filter',attribute=pref?'data-pref-filter':'data-filter';
-  return '<details class="filter-menu" '+(pref?'data-pref-menu':'data-menu')+'="'+key+'"><summary><span class="filter-name">'+spec.label+'</span><span class="filter-value">'+spec.all+'</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="filter-popover"><div class="filter-popover-heading"><strong>'+spec.label+' · 多选</strong><button type="button" '+(pref?'data-pref-reset':'data-filter-reset')+'="'+key+'" aria-label="清除'+(pref?'默认':'')+spec.label+'筛选">不限</button></div><div class="filter-options" role="group" aria-label="'+(pref?'默认':'')+spec.label+'选项">'+spec.options().map(([value,label],i)=>'<label for="'+prefix+'-'+key+'-'+i+'"><input id="'+prefix+'-'+key+'-'+i+'" type="checkbox" '+attribute+'="'+key+'" value="'+esc(value)+'"><span>'+esc(label)+'</span>'+(!pref?'<span class="option-count" data-filter-count="'+key+'" data-value="'+esc(value)+'" aria-hidden="true"></span>':'')+'</label>').join('')+'</div></div></details>';
+  return '<details class="filter-menu" '+(pref?'data-pref-menu':'data-menu')+'="'+key+'"><summary><span class="filter-name">'+esc(spec.label)+'</span><span class="filter-value">'+esc(spec.all)+'</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="filter-popover"><div class="filter-popover-heading"><strong>'+esc(_t('multiSelect',spec.label))+'</strong><button type="button" '+(pref?'data-pref-reset':'data-filter-reset')+'="'+key+'" aria-label="'+esc(_t('clearFacet',pref,spec.label))+'">'+esc(_t('any'))+'</button></div><div class="filter-options" role="group" aria-label="'+esc(_t('filterOptionsAria',pref,spec.label))+'">'+spec.options().map(([value,label],i)=>'<label for="'+prefix+'-'+key+'-'+i+'"><input id="'+prefix+'-'+key+'-'+i+'" type="checkbox" '+attribute+'="'+key+'" value="'+esc(value)+'"><span>'+esc(label)+'</span>'+(!pref?'<span class="option-count" data-filter-count="'+key+'" data-value="'+esc(value)+'" aria-hidden="true"></span>':'')+'</label>').join('')+'</div></div></details>';
 }
 function buildFilterMenus(){
   const previous=filters();
   $('#filter-menus').innerHTML=Object.entries(FILTERS).map(([key,spec])=>filterMenuMarkup(key,spec)).join('');
-  Object.keys(FILTERS).forEach(key=>setFilter(key,previous[key]));
+  Object.keys(FILTERS).forEach(key=>setFilter(key,previous[key]||[]));
 }
 function sourceLabel(p){const scope=p.level||[];return !scope.length?'国内与境外':scope.every(v=>v==='overseas')?'境外':scope.includes('overseas')?'国内与境外':'国内'}
-function disciplineLabel(p){return p.discipline.length===1?DISCIPLINE[p.discipline[0]]:'全部学科'}
-function usingDefaults(f){return !f.q&&Object.keys(FILTERS).every(key=>JSON.stringify([...f[key]].sort())===JSON.stringify([...(preferences||DEFAULT_PREFERENCES)[key]].sort()))}
-function scopeRows(target=view){return data.filter(d=>inView(d,target,preferences,explore)&&(target!=='saved'||saved.includes(d.id)))}
-function applyDefaults(){const p=preferences||DEFAULT_PREFERENCES;$('#filters').reset();$('#sort').value='priority';Object.keys(FILTERS).forEach(key=>setFilter(key,p[key]));layout=p.layout}
+function disciplineLabel(p){return p.discipline.length===1?DISCIPLINE[p.discipline[0]]:_t('allDisciplines')}
+function activePrefs(){return IS_EN?enPreferences:preferences}
+function defaultPrefs(){return IS_EN?DEFAULT_EN_PREFERENCES:DEFAULT_PREFERENCES}
+function usingDefaults(f){
+  const p=activePrefs()||defaultPrefs();
+  return !f.q&&Object.keys(FILTERS).every(key=>JSON.stringify([...(f[key]||[])].sort())===JSON.stringify([...(p[key]||[])].sort()));
+}
+function enInView(d,target,prefs){
+  if(target==='saved')return true;
+  if(target==='all')return true;
+  if(EN_REGIONS.includes(target))return enDestKey(d)===target;
+  if(target==='home'){
+    if(!prefs||!prefs.regions.length)return false;
+    return prefs.regions.includes(enDestKey(d));
+  }
+  return true;
+}
+function scopeRows(target=view){
+  if(IS_EN)return data.filter(d=>enInView(d,target,enPreferences)&&(target!=='saved'||saved.includes(d.id)));
+  return data.filter(d=>inView(d,target,preferences,explore)&&(target!=='saved'||saved.includes(d.id)));
+}
+function applyDefaults(){
+  const p=activePrefs()||defaultPrefs();
+  $('#filters').reset();$('#sort').value='priority';
+  Object.keys(FILTERS).forEach(key=>setFilter(key,p[key]||[]));
+  layout=p.layout;
+}
 function syncSidebar(){
+  if(IS_EN){
+    const regs=enPreferences?enPreferences.regions:[];
+    $('#home-location-label').textContent=enPreferences?(regs.length===EN_REGIONS.length?'All destinations':regs.map(r=>EN_REGION_LABELS[r]).join(' · ')||'None'):_t('unsetArea');
+    $('#edit-preferences').textContent=enPreferences?_t('change'):_t('setup');
+    $('#home-preference-summary').textContent=enPreferences?(disciplineLabel(enPreferences)+(enPreferences.audience.length?' · '+enPreferences.audience.map(_aud).join(', '):'')):_t('unsetPrompt');
+    document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+    document.querySelectorAll('[data-count]').forEach(el=>{
+      const target=el.dataset.count,current=filters(),f=target==='home'?(view==='home'?current:enPreferences||{}):current;
+      el.textContent=!enPreferences&&target==='home'?'—':scopeRows(target).filter(d=>matches(d,f)).length;
+    });
+    $('#saved-count').textContent=saved.filter(id=>data.some(d=>d.id===id)).length;
+    return;
+  }
   $('#home-location-label').textContent=preferences?areaLabel(preferences):'尚未设置';
   $('#edit-preferences').textContent=preferences?'更改':'设置';
   $('#home-preference-summary').textContent=preferences?disciplineLabel(preferences)+' · '+sourceLabel(preferences):'设置你的关注方向';
@@ -53,22 +120,38 @@ function syncSidebar(){
   $('#saved-count').textContent=saved.filter(id=>data.some(d=>d.id===id)).length;
 }
 function syncControls(f,base){
-  const chips=f.q?[['q',f.q,'搜索：'+f.q,f.q]]:[];
+  const sep=IS_EN?', ':'、';
+  const chips=f.q?[['q',f.q,_t('searchChip',f.q),f.q]]:[];
   Object.entries(FILTERS).forEach(([key,spec])=>{
     const labels=new Map(spec.options());
-    const selected=f[key],menu=document.querySelector('[data-menu="'+key+'"]');
-    const text=!selected.length?spec.all:selected.length===1?labels.get(selected[0]):'已选 '+selected.length+' 项';
+    const selected=f[key]||[],menu=document.querySelector('[data-menu="'+key+'"]');
+    if(!menu)return;
+    const text=!selected.length?spec.all:selected.length===1?labels.get(selected[0]):_t('selectedCount',selected.length);
     menu.querySelector('.filter-value').textContent=text;
-    menu.querySelector('summary').title=selected.map(v=>labels.get(v)).join('、')||spec.all;
+    menu.querySelector('summary').title=selected.map(v=>labels.get(v)).join(sep)||spec.all;
     menu.classList.toggle('has-selection',selected.length>0);
-    selected.forEach(value=>chips.push([key,value,spec.label+'：'+labels.get(value),labels.get(value)]));
+    selected.forEach(value=>chips.push([key,value,spec.label+(IS_EN?': ':'：')+labels.get(value),labels.get(value)]));
   });
   document.querySelectorAll('[data-filter-count]').forEach(el=>{const key=el.dataset.filterCount;el.textContent=base.filter(d=>matches(d,{...f,[key]:[el.dataset.value]})).length});
-  $('#active-filters').hidden=!chips.length;$('#active-filters').innerHTML=chips.map(([key,value,label,display])=>'<button type="button" data-clear="'+key+'" data-value="'+esc(value)+'" aria-label="移除筛选：'+esc(label)+'">'+esc(display)+'<span aria-hidden="true">×</span></button>').join('');
+  $('#active-filters').hidden=!chips.length;$('#active-filters').innerHTML=chips.map(([key,value,label,display])=>'<button type="button" data-clear="'+key+'" data-value="'+esc(value)+'" aria-label="'+esc(_t('removeFilter',label))+'">'+esc(display)+'<span aria-hidden="true">×</span></button>').join('');
   document.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===layout)));
   $('#cards').classList.toggle('list-layout',layout!=='cards');$('#cards').classList.toggle('timeline-layout',layout==='timeline');$('#sort').closest('label').hidden=layout==='timeline';
 }
 function titles(){
+  if(IS_EN){
+    if(view==='home'){
+      const p=enPreferences||DEFAULT_EN_PREFERENCES,f=filters();
+      const regs=p.regions.length===EN_REGIONS.length?'All destinations':p.regions.map(r=>EN_REGION_LABELS[r]).join(' + ');
+      return ['For You',[regs,f.discipline.length===1?DISCIPLINE[f.discipline[0]]:'All disciplines'].filter(Boolean).join(' · ')];
+    }
+    if(view==='all')return ['International Research Grants & Fellowships','Weekly-verified research grants, postdoctoral fellowships & exchange calls across the UK, Europe, Singapore & Asia-Pacific'];
+    if(view==='uk')return ['United Kingdom Grants & Fellowships','Royal Society, UKRI, Wellcome, Leverhulme, British Academy & UK medical academy calls'];
+    if(view==='germany')return ['Germany Grants & Fellowships','Humboldt Foundation, DFG, Max Planck, Helmholtz, Fraunhofer, Leibniz & DLR-DAAD calls'];
+    if(view==='europe')return ['Europe & EU Research Funding','ERC, MSCA, EMBO, EMBL, CERN, ESA & national European research council programmes'];
+    if(view==='singapore')return ['Singapore Grants & Fellowships','National Research Foundation (NRF), A*STAR & MOE research grants and fellowships'];
+    if(view==='apac-global')return ['Asia-Pacific & Global Fellowships','Japan (JSPS), Hong Kong (HKPFS, RGC), Taiwan (Academia Sinica), HFSP, Branco Weiss & global calls'];
+    return ['Saved Opportunities','Your bookmarked opportunities across all destinations'];
+  }
   if(view==='home'){
     const p=preferences||DEFAULT_PREFERENCES,f=filters();
     const area=sourceLabel(f)==='境外'?'':p.province?areaLabel(p):'全国性';
@@ -83,42 +166,53 @@ function titles(){
 }
 function renderDates(rows){
   const next=nextDates(rows,today);
-  const other=e=>e.kind==='closing'?countdown(e.date,today,'closing'):e.d.closing?closeLabel(e.d,today):e.d.capped?'满额即止':'';
+  const other=e=>e.kind==='closing'?countdown(e.date,today,'closing'):e.d.closing?closeLabel(e.d,today):e.d.capped?(IS_EN?'Closes when full':'满额即止'):'';
   $('.next-dates').hidden=!next.length;
-  $('#date-cards').innerHTML=next.map(e=>'<a class="date-card" href="#'+esc(e.d.id)+'" data-jump="'+esc(e.d.id)+'"><time datetime="'+e.date+'"><strong>'+e.date.slice(5).replace('-',' / ')+'</strong><span>'+e.date.slice(0,4)+'</span></time><div><h3>'+esc(e.d.name)+'</h3><small><span>'+[e.kind==='opening'?'开放':'截止',esc(other(e))].filter(Boolean).join(' · ')+'</span> <span>· '+esc(e.d.category)+'</span></small></div><span class="date-arrow" aria-hidden="true">'+glyph('out')+'</span></a>').join('');
+  $('#date-cards').innerHTML=next.map(e=>'<a class="date-card" href="#'+esc(e.d.id)+'" data-jump="'+esc(e.d.id)+'"><time datetime="'+e.date+'"><strong>'+(IS_EN?EN_MONTHS_SHORT[Number(e.date.slice(5,7))-1]+' '+Number(e.date.slice(8,10)):e.date.slice(5).replace('-',' / '))+'</strong><span>'+e.date.slice(0,4)+'</span></time><div><h3>'+esc(e.d.name)+'</h3><small><span>'+[e.kind==='opening'?_t('dateKindOpening'):_t('dateKindClosing'),esc(other(e))].filter(Boolean).join(' · ')+'</span> <span>· '+esc(_cat(e.d.category))+'</span></small></div><span class="date-arrow" aria-hidden="true">'+glyph('out')+'</span></a>').join('');
 }
 function render(){
   if(today!==shanghaiToday())reschedule();
   syncSidebar();document.body.dataset.mode=view;
   $('#preferences-page').hidden=view!=='settings';$('#browse-page').hidden=view==='settings';
   if(view==='settings')return;
-  const base=scopeRows(),f=filters(),sort=$('#sort').value,overseas=view==='overseas',tabs=overseas?countryTabs(base):[];
-  if(!overseas||country&&country!=='其他'&&!tabs.includes(country))country='';
-  const rows=base.filter(d=>matches(d,f)&&inCountry(d,country,tabs));
-  renderCountryRow(base.filter(d=>matches(d,f)),tabs,overseas);
-  rows.sort((a,b)=>(sort==='category'?a.category.localeCompare(b.category,'zh-CN'):0)||PRIORITY[a.status]-PRIORITY[b.status]||(a.nextDate||'9999').localeCompare(b.nextDate||'9999'));
+  const base=scopeRows(),f=filters(),sort=$('#sort').value;
+  let rows;
+  if(IS_EN){
+    $('#country-row').hidden=true;$('#filter-toggle').hidden=false;
+    rows=base.filter(d=>matches(d,f));
+  }else{
+    const overseas=view==='overseas',tabs=overseas?countryTabs(base):[];
+    if(!overseas||country&&country!=='其他'&&!tabs.includes(country))country='';
+    rows=base.filter(d=>matches(d,f)&&inCountry(d,country,tabs));
+    renderCountryRow(base.filter(d=>matches(d,f)),tabs,overseas);
+  }
+  rows.sort((a,b)=>(sort==='category'?_cat(a.category).localeCompare(_cat(b.category),IS_EN?'en':'zh-CN'):0)||PRIORITY[a.status]-PRIORITY[b.status]||(a.nextDate||'9999').localeCompare(b.nextDate||'9999'));
   const expanded=new Set(Array.from(document.querySelectorAll('.card details[open]')).map(el=>el.closest('.card').id));
   const historyOpen=$('.timeline-history')?.open;
   $('#cards').innerHTML=rows.length?(layout==='timeline'?renderTimeline(rows,today):groupCards(rows)):'';
   if(historyOpen!==undefined&&$('.timeline-history'))$('.timeline-history').open=historyOpen;
   expanded.forEach(id=>{const el=document.getElementById(id);if(el)el.querySelector('details').open=true});
   const [heading,description]=titles();$('#view-heading').textContent=heading;$('#view-description').textContent=description;
-  $('#list-title').textContent='机会库';$('#result-count').textContent=heading+' · '+rows.length+' 项';
+  $('#list-title').textContent=IS_EN?'Opportunity Directory':'机会库';$('#result-count').textContent=_t('resultCount',heading,rows.length);
   $('#empty').hidden=rows.length>0||!data.length;
-  $('#explore-panel').hidden=view!=='explore';$('#explore-set-home').disabled=!explore.province;
-  $('#location-prompt').hidden=!(view==='local'&&!preferences?.province);
-  $('#setup-hint').hidden=!!preferences||hintDismissed||view==='local';
-  $('#scope-context').textContent=view==='home'?(usingDefaults(f)?'默认关注范围':'临时筛选'):view==='explore'?'其他地区 · 临时浏览':heading;
-  $('#restore-defaults').hidden=view!=='home'||!preferences||usingDefaults(f);
+  if($('#explore-panel')){$('#explore-panel').hidden=view!=='explore';$('#explore-set-home').disabled=!explore.province}
+  $('#location-prompt').hidden=IS_EN||!(view==='local'&&!preferences?.province);
+  $('#setup-hint').hidden=!!activePrefs()||hintDismissed||(!IS_EN&&view==='local');
+  $('#scope-context').textContent=view==='home'?(usingDefaults(f)?_t('scopeDefault'):_t('scopeTemp')):view==='explore'?_t('scopeOtherRegions'):heading;
+  $('#restore-defaults').hidden=view!=='home'||!activePrefs()||usingDefaults(f);
   $('#stat-total').textContent=rows.length;
   $('#stat-open').textContent=rows.filter(d=>d.status==='open').length;
   $('#stat-upcoming').textContent=rows.filter(d=>d.status==='upcoming').length;
   $('#stat-closed').textContent=rows.filter(d=>d.status==='closed').length;
   const unverified=rows.filter(d=>d.status==='verify').length;
   $('#stat-unverified').textContent=unverified;
-  const localArea=view==='explore'?explore:preferences;
-  const noCityCoverage=['home','local','explore'].includes(view)&&localArea?.city&&!data.some(d=>d.scope==='city'&&matchesArea(d,localArea));
-  $('#coverage-note').hidden=!noCityCoverage;$('#coverage-note').textContent=noCityCoverage?localArea.city+'市级项目正在补充；当前已展示地域条件覆盖该市的省级与跨地区项目。':'';
+  if(IS_EN){
+    $('#coverage-note').hidden=true;
+  }else{
+    const localArea=view==='explore'?explore:preferences;
+    const noCityCoverage=['home','local','explore'].includes(view)&&localArea?.city&&!data.some(d=>d.scope==='city'&&matchesArea(d,localArea));
+    $('#coverage-note').hidden=!noCityCoverage;$('#coverage-note').textContent=noCityCoverage?localArea.city+'市级项目正在补充；当前已展示地域条件覆盖该市的省级与跨地区项目。':'';
+  }
   syncControls(f,base);renderDates(rows);
 }
 // The overseas page swaps the filter menus for one row of destination countries.
@@ -129,8 +223,20 @@ function renderCountryRow(rows,tabs,show){
   const options=[['','全部'],...tabs.map(c=>[c,c]),...(rows.some(d=>inCountry(d,'其他',tabs))||country==='其他'?[['其他','其他']]:[])];
   $('#country-row').innerHTML=options.map(([value,label])=>'<button type="button" data-country="'+esc(value)+'" aria-pressed="'+(country===value)+'">'+esc(label)+'<span>'+rows.filter(d=>inCountry(d,value,tabs)).length+'</span></button>').join('');
 }
+function renderEnDestRow(rows,tabs,show){
+  $('#country-row').hidden=!show;$('#filter-toggle').hidden=false;
+  if(!show)return;
+  const options=['',...tabs];
+  $('#country-row').innerHTML=options.map(value=>'<button type="button" data-country="'+esc(value)+'" aria-pressed="'+(country===value)+'">'+esc(EN_DEST_LABELS[value]||value)+'<span>'+rows.filter(d=>!value||enDestKey(d)===value).length+'</span></button>').join('');
+}
 function groupCards(rows){
-  const groups=[['natural','自然科学'],['social','社会科学（含人文）'],['both','自然科学与社会科学均适用']];
+  const groups=[['natural',_t('groupNatural')],['social',_t('groupSocial')],['both',_t('groupBoth')]];
+  if(IS_EN){
+    return '<section class="region-group">'+groups.map(([key,label])=>{
+      const entries=rows.filter(d=>key==='both'?d.disciplines.length>1:d.disciplines.length===1&&d.disciplines[0]===key);
+      return entries.length?'<div class="discipline-group"><h4>'+esc(label)+'<span>'+entries.length+'</span></h4><div class="card-grid">'+entries.map(d=>card(d)).join('')+'</div></div>':'';
+    }).join('')+'</section>';
+  }
   const regions=['国内','国际'];
   return regions.map(region=>{
     const regional=rows.filter(d=>d.region===region);if(!regional.length)return '';
@@ -144,19 +250,32 @@ function groupCards(rows){
 function clearFilters(){country='';$('#filters').reset();$('#sort').value='priority';render()}
 function goView(next,{scroll=true}={}){
   if(next==='settings'){openSettings();return}
-  if(next==='home'&&!preferences){openSettings();return}
+  if(next==='home'&&!activePrefs()){openSettings();return}
   view=next;country='';
-  // The overseas page has no filter menus, so nothing chosen elsewhere may keep filtering it unseen.
-  if(next==='home')applyDefaults();else if(next==='overseas')Object.keys(FILTERS).forEach(key=>setFilter(key,[]));else setFilter('level',[]);
+  if(IS_EN){
+    if(next==='home')applyDefaults();else Object.keys(FILTERS).forEach(key=>setFilter(key,[]));
+  }else{
+    // The overseas page has no filter menus, so nothing chosen elsewhere may keep filtering it unseen.
+    if(next==='home')applyDefaults();else if(next==='overseas')Object.keys(FILTERS).forEach(key=>setFilter(key,[]));else setFilter('level',[]);
+  }
   render();if(scroll)$('#main').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function provinceOptions(select,first){select.innerHTML='<option value="">'+first+'</option>'+Object.keys(AREAS).map(p=>'<option value="'+p+'">'+p+'</option>').join('')}
+function provinceOptions(select,first){if(!select)return;select.innerHTML='<option value="">'+first+'</option>'+Object.keys(AREAS).map(p=>'<option value="'+p+'">'+p+'</option>').join('')}
 function cityOptions(select,province,city,exploring=false){
+  if(!select)return;
   const cities=AREAS[province]||[];
   select.innerHTML='<option value="">'+(!province?'请先选择省份':!cities.length?'全市':exploring?'全省（含各市）':'省级机会 / 其他城市')+'</option>'+cities.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
   select.disabled=!cities.length;select.value=cities.includes(city)?city:'';
 }
 function readPreferencesForm(){
+  if(IS_EN){
+    const p={
+      regions:Array.from(document.querySelectorAll('[data-pref-region]:checked')).map(el=>el.value),
+      layout:document.querySelector('[name="pref-layout"]:checked').value
+    };
+    Object.keys(FILTERS).forEach(key=>p[key]=Array.from(document.querySelectorAll('[data-pref-filter="'+key+'"]:checked')).map(el=>el.value));
+    return normalizeEnPreferences(p);
+  }
   const p=Object.fromEntries(['province','city'].map(key=>[key,$('#pref-'+key).value]));
   p.layout=document.querySelector('[name="pref-layout"]:checked').value;
   p.coverage=Array.from(document.querySelectorAll('[data-pref-coverage]:checked')).map(el=>el.value);
@@ -165,6 +284,23 @@ function readPreferencesForm(){
   return normalizePreferences(p);
 }
 function updatePreferencePreview(){
+  if(IS_EN){
+    const p=readPreferencesForm(),layoutNames={timeline:'Timeline',list:'List',cards:'Cards'};
+    Object.entries(FILTERS).forEach(([key,spec])=>{
+      const menu=document.querySelector('[data-pref-menu="'+key+'"]'),labels=new Map(spec.options());
+      if(!menu)return;
+      menu.querySelector('.filter-value').textContent=!p[key].length?spec.all:p[key].length===1?labels.get(p[key][0]):_t('selectedCount',p[key].length);
+      menu.querySelector('summary').title=p[key].map(v=>labels.get(v)).join(', ')||spec.all;
+      menu.classList.toggle('has-selection',p[key].length>0);
+    });
+    const conditions=Object.entries(FILTERS).flatMap(([key,spec])=>p[key].length?[p[key].map(v=>new Map(spec.options()).get(v)).join(' / ')]:[]);
+    const regionsText=p.regions.map(r=>EN_REGION_LABELS[r]).join(' + ');
+    $('#preference-preview-text').textContent=[regionsText,...conditions,layoutNames[p.layout]].filter(Boolean).join(' · ');
+    $('#preferences-form button[type=submit]').disabled=!p.regions.length;
+    const count=data.filter(d=>enInView(d,'home',p)&&matches(d,p)).length;
+    $('#preference-preview-count').textContent=!p.regions.length?_t('prefSelectAtLeastOne'):!data.length?_t('prefLoading'):count?_t('prefMatches',count):_t('prefNoMatches');
+    return;
+  }
   const p=readPreferencesForm(),layoutNames={timeline:'时间线',list:'列表',cards:'卡片'};
   Object.entries(FILTERS).filter(([key])=>key!=='level').forEach(([key,spec])=>{
     const menu=document.querySelector('[data-pref-menu="'+key+'"]'),labels=new Map(spec.options());
@@ -183,6 +319,14 @@ function updatePreferencePreview(){
   $('#pref-geography-hint').textContent=!p.province?'可选择省市，将当地机会加入关注范围。':p.city?'同时关注 '+p.province+'省级、'+p.city+'市级及覆盖该市的联合项目。':'同时关注 '+p.province+'省级 / 直辖市及覆盖该地区的联合项目。';
 }
 function fillPreferences(value){
+  if(IS_EN){
+    const p=normalizeEnPreferences(value)||DEFAULT_EN_PREFERENCES;
+    document.querySelectorAll('[name="pref-layout"]').forEach(el=>el.checked=el.value===p.layout);
+    document.querySelectorAll('[data-pref-region]').forEach(el=>el.checked=p.regions.includes(el.value));
+    Object.keys(FILTERS).forEach(key=>document.querySelectorAll('[data-pref-filter="'+key+'"]').forEach(el=>el.checked=(p[key]||[]).includes(el.value)));
+    updatePreferencePreview();
+    return;
+  }
   const p=normalizePreferences(value);
   $('#pref-province').value=p.province;
   document.querySelectorAll('[name="pref-layout"]').forEach(el=>el.checked=el.value===p.layout);
@@ -194,24 +338,30 @@ function fillPreferences(value){
 $('#preference-menus').innerHTML=Object.entries(FILTERS).filter(([key])=>key!=='level').map(([key,spec])=>filterMenuMarkup(key,spec,true)).join('');
 function openSettings(draft){
   if(view!=='settings')previousView=view;
-  view='settings';fillPreferences(draft||preferences||DEFAULT_PREFERENCES);$('#preferences-cancel').hidden=false;
+  view='settings';fillPreferences(draft||activePrefs()||defaultPrefs());$('#preferences-cancel').hidden=false;
   render();$('#main').scrollIntoView({behavior:'smooth',block:'start'});
 }
-provinceOptions($('#pref-province'),'不设置地区');
-provinceOptions($('#explore-province'),'全部已收录省市');
-cityOptions($('#explore-city'),'','',true);
-fillPreferences(preferences||DEFAULT_PREFERENCES);$('#preferences-cancel').hidden=!preferences;
-$('#pref-province').addEventListener('change',()=>{cityOptions($('#pref-city'),$('#pref-province').value,'');updatePreferencePreview()});
+if(!IS_EN){
+  provinceOptions($('#pref-province'),'不设置地区');
+  provinceOptions($('#explore-province'),'全部已收录省市');
+  cityOptions($('#explore-city'),'','',true);
+}
+fillPreferences(activePrefs()||defaultPrefs());$('#preferences-cancel').hidden=!activePrefs();
+if($('#pref-province'))$('#pref-province').addEventListener('change',()=>{cityOptions($('#pref-city'),$('#pref-province').value,'');updatePreferencePreview()});
 $('#preferences-form').addEventListener('change',updatePreferencePreview);
-$('#preferences-form').addEventListener('submit',e=>{e.preventDefault();preferences=readPreferencesForm();persist();goView('home',{scroll:false});$('#cards').scrollIntoView({behavior:'smooth',block:'start'});toast('默认配置已保存')});
-$('#preferences-cancel').addEventListener('click',()=>{view=previousView==='settings'?'home':previousView;render();$('#main').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#preferences-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(IS_EN)enPreferences=readPreferencesForm();else preferences=readPreferencesForm();
+  persist();goView('home',{scroll:false});$('#cards').scrollIntoView({behavior:'smooth',block:'start'});toast(_t('prefsSavedToast'));
+});
+$('#preferences-cancel').addEventListener('click',()=>{view=previousView==='settings'?(IS_EN?'all':'home'):previousView;render();$('#main').scrollIntoView({behavior:'smooth',block:'start'})});
 $('#edit-preferences').addEventListener('click',()=>openSettings());
 document.querySelectorAll('[data-open-settings]').forEach(b=>b.addEventListener('click',()=>openSettings()));
-$('#explore-province').addEventListener('change',()=>{explore.province=$('#explore-province').value;explore.city='';cityOptions($('#explore-city'),explore.province,'',true);render()});
-$('#explore-city').addEventListener('change',()=>{explore.city=$('#explore-city').value;render()});
-$('#explore-set-home').addEventListener('click',()=>{if(explore.province)openSettings({...preferences||DEFAULT_PREFERENCES,...explore})});
+if($('#explore-province'))$('#explore-province').addEventListener('change',()=>{explore.province=$('#explore-province').value;explore.city='';cityOptions($('#explore-city'),explore.province,'',true);render()});
+if($('#explore-city'))$('#explore-city').addEventListener('change',()=>{explore.city=$('#explore-city').value;render()});
+if($('#explore-set-home'))$('#explore-set-home').addEventListener('click',()=>{if(explore.province)openSettings({...preferences||DEFAULT_PREFERENCES,...explore})});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>goView(b.dataset.view)));
-$('#nav-toggle').addEventListener('click',()=>{const open=$('#nav-toggle').getAttribute('aria-expanded')!=='true';$('#nav-toggle').setAttribute('aria-expanded',String(open));$('#nav-toggle').setAttribute('aria-label',open?'收起相关机会':'展开相关机会');$('#opportunity-subnav').hidden=!open});
+if($('#nav-toggle'))$('#nav-toggle').addEventListener('click',()=>{const open=$('#nav-toggle').getAttribute('aria-expanded')!=='true';$('#nav-toggle').setAttribute('aria-expanded',String(open));$('#nav-toggle').setAttribute('aria-label',open?_t('collapseRelated'):_t('expandRelated'));$('#opportunity-subnav').hidden=!open});
 document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{layout=b.dataset.layout;render()}));
 $('#filters').addEventListener('submit',e=>e.preventDefault());$('#filters').addEventListener('input',e=>{if(e.target.id==='search')render()});$('#filters').addEventListener('change',render);$('#sort').addEventListener('change',render);
 $('#restore-defaults').addEventListener('click',()=>{applyDefaults();render()});
@@ -221,23 +371,29 @@ $('#cards').addEventListener('click',e=>{
   if(e.target.closest('[data-past-jump]')){const history=$('.timeline-history');history.open=true;history.scrollIntoView({behavior:'smooth',block:'start'});return}
   const share=e.target.closest('[data-share]');
   if(share){
-    const d=data.find(x=>x.id===share.dataset.share),hash=shareHash(d.id),basePath=location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/'),url=location.origin+basePath+grantPath(d.id);
+    const d=data.find(x=>x.id===share.dataset.share),hash=shareHash(d.id),gp=grantPath(d.id),basePath=location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/'),url=gp.startsWith('/')?location.origin+gp:location.origin+basePath+gp;
     // The same on every device: the name, dates and canonical link are copied together, ready to paste.
-    copyText(shareSummary(d)+'\n'+url).then(()=>toast('已复制项目名、日期和链接'),()=>{history.replaceState(null,'',hash);toast('链接已显示在地址栏，可复制分享')});
+    copyText(shareSummary(d)+'\n'+url).then(()=>toast(_t('copySuccessToast')),()=>{history.replaceState(null,'',hash);toast(_t('copyFallbackToast'))});
     return;
   }
   const echo=e.target.closest('[data-echo]');if(echo){e.preventDefault();const c=document.getElementById(echo.dataset.echo);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('is-flash');setTimeout(()=>c.classList.remove('is-flash'),1800)}return}
   const b=e.target.closest('[data-save]');if(!b)return;const id=b.dataset.save;
-  if(saved.includes(id)){saved=saved.filter(x=>x!==id);toast('已取消收藏')}else{saved.push(id);toast('已收藏')}persist();
-  if(view==='saved')render();else{document.querySelectorAll('[data-save]').forEach(button=>{if(button.dataset.save!==id)return;button.textContent=saved.includes(id)?'★':'☆';button.setAttribute('aria-pressed',String(saved.includes(id)));button.setAttribute('aria-label',(saved.includes(id)?'取消收藏':'收藏')+'：'+data.find(d=>d.id===id).name)});syncSidebar()}
+  if(saved.includes(id)){saved=saved.filter(x=>x!==id);toast(_t('unsavedToast'))}else{saved.push(id);toast(_t('savedToast'))}persist();
+  if(view==='saved')render();else{document.querySelectorAll('[data-save]').forEach(button=>{if(button.dataset.save!==id)return;button.textContent=saved.includes(id)?'★':'☆';button.setAttribute('aria-pressed',String(saved.includes(id)));button.setAttribute('aria-label',(saved.includes(id)?_t('unsave'):_t('save'))+(IS_EN?': ':'：')+data.find(d=>d.id===id).name)});syncSidebar()}
 });
 $('#date-cards').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const c=document.querySelector('[data-opportunity="'+a.dataset.jump+'"]');if(c){c.querySelector('details').open=true;c.closest('.timeline-history')?.setAttribute('open','');c.scrollIntoView({behavior:'smooth',block:'center'})}});
 document.querySelectorAll('[data-check]').forEach(el=>{el.checked=!!checks[el.dataset.check];el.addEventListener('change',()=>{checks[el.dataset.check]=el.checked;persist()})});
-document.querySelectorAll('.sidebar a[href="#method"]').forEach(a=>a.addEventListener('click',()=>{if(view==='settings'){view=preferences?'home':'national';render()}}));
-buildFilterMenus();applyDefaults();if(!preferences)Object.keys(FILTERS).forEach(key=>setFilter(key,[]));render();
-const recordsLoaded=fetch('data/opportunities.json').then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json()}).then(rows=>{
+document.querySelectorAll('.sidebar a[href="#method"]').forEach(a=>a.addEventListener('click',()=>{if(view==='settings'){view=activePrefs()?'home':(IS_EN?'all':'national');render()}}));
+buildFilterMenus();applyDefaults();if(!activePrefs())Object.keys(FILTERS).forEach(key=>setFilter(key,[]));render();
+const recordsLoaded=(IS_EN
+  ?Promise.all([
+    fetch('/data/opportunities.json').then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json()}),
+    fetch('/data/i18n/en.json').then(r=>{if(!r.ok)throw Error('Translations unavailable');return r.json()})
+  ]).then(([rows,dict])=>rows.filter(d=>Object.hasOwn(dict,d.id)).map(d=>localizeRecord(d,dict,'en')))
+  :fetch('data/opportunities.json').then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json()})
+).then(rows=>{
   stored=rows;reschedule();buildFilterMenus();updatePreferencePreview();render();openShared();
-}).catch(()=>{$('#load-error').hidden=false;$('#result-count').textContent='加载失败，请刷新重试'});
+}).catch(()=>{$('#load-error').hidden=false;$('#result-count').textContent=_t('loadErrorCount')});
 
 // In-app browsers often have no clipboard API, or refuse it, so fall back to copying from a hidden field.
 function copyText(text){
@@ -257,7 +413,8 @@ function openShared(){
   document.title=d?d.name+' · '+SITE_TITLE:SITE_TITLE;
   if(!d)return;
   view=viewForRecord(d);explore.province='';explore.city='';
-  $('#explore-province').value='';cityOptions($('#explore-city'),'','',true);
+  if($('#explore-province'))$('#explore-province').value='';
+  if($('#explore-city'))cityOptions($('#explore-city'),'','',true);
   country='';$('#filters').reset();render();
   const el=document.querySelector('[data-opportunity="'+CSS.escape(id)+'"]');
   if(!el)return;
@@ -295,16 +452,19 @@ $('#preferences-form').addEventListener('click',e=>{
   if(summary)document.querySelectorAll('.filter-menu[open]').forEach(menu=>{if(menu!==summary.parentElement)menu.open=false});
 });
 
-recordsLoaded.then(()=>fetch('data/update-log.json')).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(log=>{
- const fmt=t=>new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+recordsLoaded.then(()=>IS_EN?fetch('/data/update-log.json'):fetch('data/update-log.json')).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(log=>{
+ const fmt=t=>new Date(t).toLocaleString(IS_EN?'en-GB':'zh-CN',{timeZone:IS_EN?'UTC':'Asia/Shanghai',hour12:false});
  const runs=Array.isArray(log.runs)?log.runs:[];
  const checked=runs.find(run=>run.kind==='research'&&(run.checkedSources||[]).some(c=>c.result==='checked'));
  const last=checked?checked.at:null;
- const sidebarDate=last?new Date(last).toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).replaceAll('/','-'):null;
- $('#sidebar-last-update').textContent='上次更新：'+(sidebarDate||'2026-11-10');
- $('#sidebar-last-update').title=last?fmt(last)+'（北京时间）':'2026-11-10';
- $('#data-update-status').textContent='每周收集，人工审核后发布 · '+(last?'最近检查 '+fmt(last):'尚无例行检查记录');
- const title=run=>run.kind==='initialize'?'初始收录':run.kind==='correction'?'人工更正':run.outcome==='partial'?'部分来源已检查':'来源检查完成';
- const counts=run=>run.kind==='correction'?'修改 '+Number(run.updated||0):'新增 '+Number(run.added||0)+' · 修改 '+Number(run.updated||0)+' · 核验 '+(run.checkedIds||[]).length+' 项';
- $('#update-log-content').innerHTML=runs.length?runs.map(run=>'<article><strong>'+esc(title(run))+'</strong><span>'+esc(fmt(run.at))+'（北京时间）</span><p>'+esc(run.kind==='initialize'?'已收录 '+data.length+' 项机会；各项目保留原核验日期。':run.summary)+'</p><p>'+esc(counts(run))+'</p>'+((run.issues||[]).length?'<ul>'+run.issues.map(x=>'<li>'+esc(x.label||x.url)+'：'+esc(x.message)+'</li>').join('')+'</ul>':'')+'</article>').join(''):'尚无更新记录';
-}).catch(()=>{$('#sidebar-last-update').textContent='上次更新：2026-11-10';$('#data-update-status').textContent='更新记录暂不可用';$('#update-log-content').textContent='暂时无法读取，请稍后重试。';});
+ const sidebarDate=last?new Date(last).toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'}):null;
+ const tzLabel=IS_EN?' UTC':_t('tzSuffix');
+ $('#sidebar-last-update').textContent=_t('lastUpdatePrefix')+(sidebarDate||'2026-11-10');
+ $('#sidebar-last-update').title=last?fmt(last)+tzLabel:'2026-11-10';
+ $('#data-update-status').textContent=_t('updateStatusPrefix')+(last?_t('lastCheckedPrefix')+fmt(last)+(IS_EN?' UTC':''):_t('noRoutineCheck'));
+ const title=run=>run.kind==='initialize'?_t('runInit'):run.kind==='correction'?_t('runCorrection'):run.outcome==='partial'?_t('runPartial'):_t('runDone');
+ const counts=run=>IS_EN
+   ?((run.checkedSources||[]).filter(s=>s.result==='checked').length+' official portals inspected')
+   :(run.kind==='correction'?_t('runCountsCorrection',Number(run.updated||0)):_t('runCountsResearch',Number(run.added||0),Number(run.updated||0),(run.checkedIds||[]).length));
+ $('#update-log-content').innerHTML=runs.length?runs.map(run=>'<article><strong>'+esc(title(run))+'</strong><span>'+esc(fmt(run.at))+esc(tzLabel)+'</span>'+(IS_EN?'':'<p>'+esc(run.kind==='initialize'?_t('runInitSummary',data.length):run.summary)+'</p>')+'<p>'+esc(counts(run))+'</p>'+((run.issues||[]).length&&!IS_EN?'<ul>'+run.issues.map(x=>'<li>'+esc(x.label||x.url)+'：'+esc(x.message)+'</li>').join('')+'</ul>':'')+'</article>').join(''):_t('noUpdateLog');
+}).catch(()=>{$('#sidebar-last-update').textContent=_t('lastUpdatePrefix')+'2026-11-10';$('#data-update-status').textContent=_t('updateUnavailable');$('#update-log-content').textContent=_t('updateReadError');});

@@ -28,15 +28,20 @@ const TODAY = todayArg && /^\d{4}-\d{2}-\d{2}$/.test(todayArg)
   ? todayArg
   : new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' });
 
-// Reuse site/schedule.js and site/geography.js directly so status, dates, and geography labels match app.js 1:1.
+// Reuse site/i18n.js, site/schedule.js, and site/geography.js directly so status, dates, and labels match app.js 1:1.
 const sharedContext = vm.createContext({ Date, Intl, Math, Object, Array, String, Number, RegExp });
-const { withSchedule, datesText, PHASE, scopeLabel, countryTab, AREAS } = vm.runInContext(
-  ['geography.js', 'schedule.js'].map(f => fs.readFileSync(path.join(SITE_DIR, f), 'utf8')).join('\n')
-  + '\n;({ withSchedule, datesText, PHASE, scopeLabel, countryTab, AREAS })',
+const {
+  withSchedule, datesText, PHASE, scopeLabel, countryTab, AREAS,
+  localizeRecord, labelScope, labelCategory, labelAudience, labelPhase, labelDiscipline, enDestKey, enDestGroup, EN_DEST_LABELS,
+} = vm.runInContext(
+  ['i18n.js', 'geography.js', 'schedule.js'].map(f => fs.readFileSync(path.join(SITE_DIR, f), 'utf8')).join('\n')
+  + '\n;({ withSchedule, datesText, PHASE, scopeLabel, countryTab, AREAS, localizeRecord, labelScope, labelCategory, labelAudience, labelPhase, labelDiscipline, enDestKey, enDestGroup, EN_DEST_LABELS })',
   sharedContext,
 );
 
 const rawRecords = JSON.parse(fs.readFileSync(path.join(SITE_DIR, 'data', 'opportunities.json'), 'utf8'));
+const enI18nPath = path.join(SITE_DIR, 'data', 'i18n', 'en.json');
+const enDict = fs.existsSync(enI18nPath) ? JSON.parse(fs.readFileSync(enI18nPath, 'utf8')) : {};
 const sourcesList = JSON.parse(fs.readFileSync(path.join(SITE_DIR, 'data', 'sources.json'), 'utf8'));
 const updateLog = JSON.parse(fs.readFileSync(path.join(SITE_DIR, 'data', 'update-log.json'), 'utf8'));
 
@@ -51,6 +56,15 @@ const PHASE_EN = { open: 'Open', soon: 'Closing Soon', upcoming: 'Upcoming', ver
 
 const records = rawRecords
   .map(d => withSchedule(d, TODAY))
+  .sort((a, b) =>
+    PRIORITY[a.status] - PRIORITY[b.status]
+    || (a.nextDate || '9999-99-99').localeCompare(b.nextDate || '9999-99-99')
+    || a.id.localeCompare(b.id)
+  );
+
+const enRecords = rawRecords
+  .filter(d => Object.hasOwn(enDict, d.id))
+  .map(d => withSchedule(localizeRecord(d, enDict, 'en'), TODAY))
   .sort((a, b) =>
     PRIORITY[a.status] - PRIORITY[b.status]
     || (a.nextDate || '9999-99-99').localeCompare(b.nextDate || '9999-99-99')
@@ -178,14 +192,14 @@ function renderShell({
   const canonicalUrl = `${ORIGIN}${canonicalPath}`;
   const navItems = isEnglish
     ? [
-        ['/', 'Interactive Radar (中文)'],
-        ['/open/', 'Open Calls'],
-        ['/overseas/', 'International'],
-        ['/national/', 'China National'],
-        ['/deadlines/', 'Deadlines'],
-        ['/sources/', 'Sources'],
-        ['/about/', 'Methodology'],
-        ['/en/', 'English'],
+        ['/en/', 'Interactive Radar'],
+        ['/en/open/', 'Open Calls'],
+        ['/en/country/uk/', 'UK'],
+        ['/en/country/europe/', 'Europe'],
+        ['/en/country/germany/', 'Germany'],
+        ['/en/deadlines/', 'Deadlines'],
+        ['/en/about/', 'Methodology'],
+        ['/', '中文'],
       ]
     : [
         ['/', '交互式雷达'],
@@ -225,11 +239,11 @@ function renderShell({
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/assets/radar-star.png">
 <link rel="apple-touch-icon" href="/assets/radar-star.png">
-<link rel="alternate" type="application/atom+xml" title="${SITE_NAME} · Atom Feed" href="${ORIGIN}/feed.xml">
-<link rel="alternate" type="text/markdown" title="${SITE_NAME_EN} AI Summary" href="${ORIGIN}/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="${isEnglish ? `${SITE_NAME_EN} · Atom Feed` : `${SITE_NAME} · Atom Feed`}" href="${ORIGIN}${isEnglish ? '/en/feed.xml' : '/feed.xml'}">
+<link rel="alternate" type="text/markdown" title="${SITE_NAME_EN} AI Summary" href="${ORIGIN}${isEnglish ? '/en/llms.txt' : '/llms.txt'}">
 <meta name="theme-color" content="#182e31">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${SITE_NAME} · ${SITE_NAME_EN}">
+<meta property="og:site_name" content="${isEnglish ? SITE_NAME_EN : `${SITE_NAME} · ${SITE_NAME_EN}`}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonicalUrl)}">
@@ -250,8 +264,8 @@ ${ldScript}
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="${isEnglish ? '/en/' : '/'}">
-      <img src="/assets/radar-star.png" width="38" height="38" alt="${SITE_NAME}">
-      <span class="brand-text"><strong>${SITE_NAME}</strong><small>SCIGRANT RADAR</small></span>
+      <img src="/assets/radar-star.png" width="38" height="38" alt="${isEnglish ? SITE_NAME_EN : SITE_NAME}">
+      <span class="brand-text"><strong>${isEnglish ? SITE_NAME_EN : SITE_NAME}</strong><small>${isEnglish ? 'RESEARCH FUNDING' : 'SCIGRANT RADAR'}</small></span>
     </a>
     <nav class="top-nav" aria-label="${isEnglish ? 'Primary navigation' : '顶部导航'}">
       ${navItems.map(([href, label]) => `<a href="${href}"${href === currentNav ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('')}
@@ -265,6 +279,21 @@ ${bodyHtml}
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-links">
+      ${isEnglish ? `
+      <a href="/en/">Interactive Radar</a>
+      <a href="/en/open/">Open &amp; Upcoming</a>
+      <a href="/en/country/uk/">UK</a>
+      <a href="/en/country/germany/">Germany</a>
+      <a href="/en/country/europe/">Europe</a>
+      <a href="/en/country/singapore/">Singapore</a>
+      <a href="/en/deadlines/">Deadlines</a>
+      <a href="/en/sources/">Official Sources</a>
+      <a href="/en/about/">Methodology</a>
+      <a href="/en/feed.xml">Atom Feed</a>
+      <a href="/en/calendar.ics">Calendar (.ics)</a>
+      <a href="/en/llms.txt">llms.txt</a>
+      <a href="/">中文版</a>
+      <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">Open Data on GitHub</a>` : `
       <a href="/">交互式筛选首页</a>
       <a href="/open/">开放中项目</a>
       <a href="/national/">全国性项目</a>
@@ -272,13 +301,15 @@ ${bodyHtml}
       <a href="/deadlines/">月度截止日历</a>
       <a href="/sources/">官方来源目录（${sourcesList.length}）</a>
       <a href="/about/">核验方法与更新记录</a>
-      <a href="/en/">English Guide</a>
+      <a href="/en/">English Radar</a>
       <a href="/feed.xml">Atom 订阅</a>
       <a href="/calendar.ics">日历订阅 (.ics)</a>
       <a href="/llms.txt">llms.txt</a>
-      <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 开源数据</a>
+      <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 开源数据</a>`}
     </div>
-    <p class="footer-license">本站整理的数据采用 <a rel="license noopener noreferrer" href="${LICENSE_URL}" target="_blank">CC BY-NC 4.0</a> 许可：欢迎转载与引用，请注明来源“科研基金雷达”并链接 <a href="${ORIGIN}/">scigrantradar.com</a>，不得用于商业用途。项目日期与资格要求以各资助机构官方通知原文为准。最近全库核验：${esc(latestRunDate)}。</p>
+    <p class="footer-license">${isEnglish
+      ? `Curated data is licensed under <a rel="license noopener noreferrer" href="${LICENSE_URL_EN}" target="_blank">CC BY-NC 4.0</a>: share and adapt non-commercially with attribution to &ldquo;SciGrant Radar&rdquo; and a link to <a href="${ORIGIN}/en/">scigrantradar.com</a>. Official funder notices always take precedence. Latest dataset check: ${esc(latestRunDate)}.`
+      : `本站整理的数据采用 <a rel="license noopener noreferrer" href="${LICENSE_URL}" target="_blank">CC BY-NC 4.0</a> 许可：欢迎转载与引用，请注明来源“科研基金雷达”并链接 <a href="${ORIGIN}/">scigrantradar.com</a>，不得用于商业用途。项目日期与资格要求以各资助机构官方通知原文为准。最近全库核验：${esc(latestRunDate)}。`}</p>
   </div>
 </footer>
 </body>
@@ -290,15 +321,18 @@ function renderComparisonTable(items, { en = false } = {}) {
     return `<p class="meta-note">${en ? 'No opportunities currently listed in this section.' : '当前分类暂无收录项目。'}</p>`;
   }
   const rows = items.map(d => {
-    const scope = scopeLabel(d);
-    const dateStr = datesText(d);
+    const scope = en ? labelScope(d, 'en') : scopeLabel(d);
+    const dateStr = datesText(d, en ? 'en' : 'zh');
+    const grantHref = en ? `/en/grant/${esc(d.id)}/` : `/grant/${esc(d.id)}/`;
+    const catLabel = en ? labelCategory(d.category, 'en') : d.category;
+    const audLabel = en ? d.audience.map(a => labelAudience(a, 'en')).join(', ') : d.audience.join('、');
     return `<tr>
       <td>
-        <a class="grant-link" href="/grant/${esc(d.id)}/">${esc(d.name)}</a>
+        <a class="grant-link" href="${grantHref}">${esc(d.name)}</a>
         <span class="cell-muted">${esc(d.org)} · ${esc(scope)}</span>
       </td>
-      <td>${esc(d.category)}</td>
-      <td>${esc(d.audience.join('、'))}</td>
+      <td>${esc(catLabel)}</td>
+      <td>${esc(audLabel)}</td>
       <td>${esc(clip(d.support, 68))}</td>
       <td>${statusBadgeHtml(d, en)}<span class="cell-muted">${esc(dateStr)}</span></td>
       <td>${esc(d.verified)}</td>
@@ -451,6 +485,7 @@ for (const d of records) {
       <a class="btn" href="${esc(d.sources[0].url)}" target="_blank" rel="noopener noreferrer">查看官方通知原文 ↗</a>
       <a class="btn btn-secondary" href="/#o=${esc(d.id)}">在交互式雷达中打开</a>
       <a class="btn btn-secondary" href="/grant/${esc(d.id)}/index.md">Markdown 摘要 (.md)</a>
+      ${Object.hasOwn(enDict, d.id) ? `<a class="btn btn-secondary" href="/en/grant/${esc(d.id)}/" hreflang="en" lang="en">English Version</a>` : ''}
     </div>
   </header>
 
@@ -512,6 +547,10 @@ for (const d of records) {
     license: LICENSE_URL,
   };
 
+  const hasEn = Object.hasOwn(enDict, d.id);
+  const hreflangHead = hasEn
+    ? `<link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/grant/${d.id}/">\n<link rel="alternate" hreflang="en" href="${ORIGIN}/en/grant/${d.id}/">\n`
+    : '';
   const html = renderShell({
     lang: 'zh-CN',
     title,
@@ -521,7 +560,7 @@ for (const d of records) {
     breadcrumbs,
     bodyHtml,
     jsonLdGraph: [grantJsonLd, breadcrumbJsonLd(breadcrumbs), faqJsonLd(faqs)],
-    extraHead: `<link rel="alternate" type="text/markdown" href="${ORIGIN}/grant/${d.id}/index.md">`,
+    extraHead: `${hreflangHead}<link rel="alternate" type="text/markdown" href="${ORIGIN}/grant/${d.id}/index.md">`,
   });
 
   writeOut(`grant/${d.id}/index.html`, html);
@@ -584,12 +623,22 @@ function buildHubPage({
   relatedPills = [],
   priority = '0.8',
   isEnglish = false,
+  altLangPath = '',
 }) {
   const lastmod = maxDate(items);
   const openCount = items.filter(d => d.status === 'open').length;
   const upcomingCount = items.filter(d => d.status === 'upcoming').length;
 
-  const defaultFaqs = faqs.length ? faqs : [
+  const defaultFaqs = faqs.length ? faqs : isEnglish ? [
+    [
+      `How many opportunities under "${h1}" are currently open or upcoming?`,
+      `This hub tracks ${items.length} verified programmes, including ${openCount} currently open and ${upcomingCount} upcoming (latest check: ${lastmod}). Closed rounds are retained for next-cycle planning.`,
+    ],
+    [
+      'How are grant deadlines and eligibility verified?',
+      'Every entry links directly to official funder notices and records a manual verification date. Deadlines are never guessed or rolled forward from previous annual rounds.',
+    ],
+  ] : [
     [
       `${h1}目前有多少项正在开放或待开放？`,
       `当前共收录 ${items.length} 项相关机会，其中开放中 ${openCount} 项、待开放 ${upcomingCount} 项（最近核验日期：${lastmod}）。历年已截止项目同样保留，便于提前规划下一年度申报节奏。`,
@@ -606,9 +655,10 @@ function buildHubPage({
   <p class="tldr-box">${esc(intro)}</p>
   ${renderStatsStrip(items, { en: isEnglish })}
   <div class="cta-row">
-    <a class="btn" href="/">${isEnglish ? 'Open Interactive Filter Radar' : '在交互式时间线中筛选'}</a>
-    <a class="btn btn-secondary" href="/calendar.ics">${isEnglish ? 'Subscribe Calendar (.ics)' : '订阅截止日历 (.ics)'}</a>
-    <a class="btn btn-secondary" href="/feed.xml">${isEnglish ? 'Atom Feed' : 'Atom 订阅'}</a>
+    <a class="btn" href="${isEnglish ? '/en/' : '/'}">${isEnglish ? 'Open Interactive Filter Radar' : '在交互式时间线中筛选'}</a>
+    <a class="btn btn-secondary" href="${isEnglish ? '/en/calendar.ics' : '/calendar.ics'}">${isEnglish ? 'Subscribe Calendar (.ics)' : '订阅截止日历 (.ics)'}</a>
+    <a class="btn btn-secondary" href="${isEnglish ? '/en/feed.xml' : '/feed.xml'}">${isEnglish ? 'Atom Feed' : 'Atom 订阅'}</a>
+    ${altLangPath ? `<a class="btn btn-secondary" href="${esc(altLangPath)}" hreflang="${isEnglish ? 'zh-CN' : 'en'}" lang="${isEnglish ? 'zh-CN' : 'en'}">${isEnglish ? '中文版' : 'English'}</a>` : ''}
   </div>
 </section>
 
@@ -630,6 +680,7 @@ ${renderFaqSection(defaultFaqs, isEnglish ? 'Frequently Asked Questions' : '常�
     name: h1,
     description,
     url: `${ORIGIN}${urlPath}`,
+    inLanguage: isEnglish ? 'en' : 'zh-CN',
     dateModified: lastmod,
     mainEntity: {
       '@type': 'ItemList',
@@ -638,10 +689,14 @@ ${renderFaqSection(defaultFaqs, isEnglish ? 'Frequently Asked Questions' : '常�
         '@type': 'ListItem',
         position: i + 1,
         name: d.name,
-        url: `${ORIGIN}/grant/${d.id}/`,
+        url: `${ORIGIN}${isEnglish ? '/en/grant/' : '/grant/'}${d.id}/`,
       })),
     },
   };
+
+  const extraHead = altLangPath
+    ? `<link rel="alternate" hreflang="${isEnglish ? 'en' : 'zh-CN'}" href="${ORIGIN}${urlPath}">\n<link rel="alternate" hreflang="${isEnglish ? 'zh-CN' : 'en'}" href="${ORIGIN}${altLangPath}">`
+    : '';
 
   const html = renderShell({
     lang: isEnglish ? 'en' : 'zh-CN',
@@ -652,6 +707,7 @@ ${renderFaqSection(defaultFaqs, isEnglish ? 'Frequently Asked Questions' : '常�
     breadcrumbs,
     bodyHtml,
     jsonLdGraph: [collectionLd, breadcrumbJsonLd(breadcrumbs), faqJsonLd(defaultFaqs)],
+    extraHead,
     isEnglish,
   });
 
@@ -684,6 +740,7 @@ buildHubPage({
   currentNav: '/open/',
   relatedPills: scopePills,
   priority: '0.95',
+  altLangPath: '/en/open/',
 });
 hubLinks.scopes.push(['开放中与待开放', '/open/', openAndUpcoming.length]);
 
@@ -746,6 +803,7 @@ for (const [cat, info] of Object.entries(CATEGORY_SLUGS)) {
     breadcrumbs: [['首页', '/'], [cat, `/category/${info.slug}/`]],
     relatedPills: allCategoryPills,
     priority: '0.85',
+    altLangPath: enRecords.some(d => d.category === cat) ? `/en/category/${info.slug}/` : '',
   });
   hubLinks.categories.push([cat, `/category/${info.slug}/`, items.length]);
 }
@@ -830,6 +888,7 @@ for (const hub of COUNTRY_HUBS) {
     currentNav: '/overseas/',
     relatedPills: countryPills,
     priority: '0.85',
+    altLangPath: hub.slug === 'other' ? '/en/country/apac-global/' : `/en/country/${hub.slug}/`,
   });
   hubLinks.countries.push([hub.key === '其他' ? '日本与多国' : hub.key, `/country/${hub.slug}/`, items.length]);
 }
@@ -853,6 +912,7 @@ for (const aud of AUDIENCE_HUBS) {
     breadcrumbs: [['首页', '/'], [aud.name, `/audience/${aud.slug}/`]],
     relatedPills: audiencePills,
     priority: '0.8',
+    altLangPath: enRecords.some(d => d.audience.some(x => aud.match.includes(x))) ? `/en/audience/${aud.slug}/` : '',
   });
   hubLinks.audiences.push([aud.name, `/audience/${aud.slug}/`, items.length]);
 }
@@ -934,6 +994,7 @@ writeOut('deadlines/index.html', renderShell({
     },
     breadcrumbJsonLd([['首页', '/'], ['月度截止日历', '/deadlines/']]),
   ],
+  extraHead: `<link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/deadlines/">\n<link rel="alternate" hreflang="en" href="${ORIGIN}/en/deadlines/">`,
 }));
 registerUrl('/deadlines/', latestRunDate, '0.9', 'weekly');
 
@@ -1003,6 +1064,7 @@ writeOut('sources/index.html', renderShell({
     },
     breadcrumbJsonLd([['首页', '/'], ['官方来源目录', '/sources/']]),
   ],
+  extraHead: `<link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/sources/">\n<link rel="alternate" hreflang="en" href="${ORIGIN}/en/sources/">`,
 }));
 registerUrl('/sources/', latestRunDate, '0.8', 'weekly');
 
@@ -1075,103 +1137,723 @@ writeOut('about/index.html', renderShell({
     },
     breadcrumbJsonLd([['首页', '/'], ['核验说明与关于', '/about/']]),
   ],
+  extraHead: `<link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/about/">\n<link rel="alternate" hreflang="en" href="${ORIGIN}/en/about/">`,
 }));
 registerUrl('/about/', latestRunDate, '0.8', 'weekly');
 
-// ---------------------------------------------------------------------------
-// 5. Bilingual English Portal (/en/index.html)
-// ---------------------------------------------------------------------------
-const enOpenOverseas = overseasRecords.filter(d => d.status === 'open' || d.status === 'upcoming');
-const enInboundChina = nationalRecords.filter(d =>
-  /nsfc|postdoc|csc|pifi|intergovernmental|yssp|international/i.test(d.id)
-  || /国际|外国|来华|留学|博士后|青年科学基金/.test(d.name)
-);
+// Shared XML / iCalendar helpers used by both Chinese and English feeds
+const xmlEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+const icsEsc = s => String(s ?? '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+const compactDate = ymd => ymd.replaceAll('-', '');
+const nextCalDay = ymd => {
+  const dt = new Date(ymd + 'T00:00:00Z');
+  dt.setUTCDate(dt.getUTCDate() + 1);
+  return dt.toISOString().slice(0, 10).replaceAll('-', '');
+};
+const dtstamp = latestRunIso.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
 
+// ---------------------------------------------------------------------------
+// 5. Complete Bilingual English Site (/en/*)
+// ---------------------------------------------------------------------------
+const EN_MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const EN_COUNTRY_HUBS = [
+  { key: 'uk', slug: 'uk', zhSlug: 'uk', name: 'United Kingdom Grants & Fellowships', desc: 'Research grants, postdoctoral fellowships, and early-career awards from the Royal Society, UKRI, Wellcome, Leverhulme, British Academy, and UK medical academies.' },
+  { key: 'germany', slug: 'germany', zhSlug: 'germany', name: 'Germany Grants & Fellowships', desc: 'German research grants, independent junior group leader awards, and postdoctoral fellowships from the Humboldt Foundation, DFG, Max Planck, Helmholtz, Fraunhofer, Leibniz, and DLR-DAAD.' },
+  { key: 'europe', slug: 'europe', zhSlug: 'europe', name: 'Europe & EU Research Funding', desc: 'Pan-European and national European fellowships including ERC, MSCA, EMBO, EMBL, CERN, ESA, and Swiss, Dutch, French, Danish, Swedish, Austrian, and Spanish research councils.' },
+  { key: 'singapore', slug: 'singapore', zhSlug: 'singapore', name: 'Singapore Research Grants & Fellowships', desc: 'Research grants, investigator awards, and postdoctoral fellowships from the National Research Foundation (NRF), A*STAR, and MOE Singapore.' },
+  { key: 'apac-global', slug: 'apac-global', zhSlug: 'other', name: 'Asia-Pacific & Global Fellowships', desc: 'International fellowships across Japan (JSPS), Hong Kong (HKPFS, RGC JRFS), Taiwan (Academia Sinica), and borderless global schemes (HFSP, Branco Weiss, Rufford).' },
+];
+const EN_AUDIENCE_HUBS = [
+  { slug: 'phd', name: 'PhD Students & Graduating PhDs', match: ['博士生', '应届博士'], desc: 'Doctoral scholarships, international research attachments, and graduating-PhD transition fellowships.' },
+  { slug: 'postdoc', name: 'Postdoctoral Researchers', match: ['博士后'], desc: 'International postdoctoral fellowships across the UK, Europe, Germany, Singapore, Japan, Hong Kong, Taiwan, and global funders.' },
+  { slug: 'early-career', name: 'Early-Career Researchers', match: ['青年研究者'], desc: 'Independent starter grants, junior group leader awards, and early-career fellowships for newly independent researchers.' },
+  { slug: 'faculty', name: 'Faculty & Principal Investigators', match: ['在职科研人员', '团队负责人'], desc: 'Major research grants, consolidator/advanced awards, visiting professorships, and international collaboration schemes.' },
+  { slug: 'master', name: "Master's Students", match: ['硕士生'], desc: "Fieldwork grants and international academic mobility programmes open to master's students." },
+];
+const EN_CATEGORY_DESC = {
+  fund: 'Major research project grants, starter grants, and collaborative funding across natural sciences, engineering, and humanities.',
+  talent: 'Early-career investigator awards, junior group leader grants, and competitive research fellowships.',
+  postdoc: 'Postdoctoral research fellowships and international mobility awards across Europe, the UK, Asia-Pacific, and global funders.',
+  exchange: 'Short-term visits, visiting professorships, joint doctoral attachments, and bilateral academic exchanges.',
+  international: 'Borderless, foundation-backed, and multinational research funding programmes open across regions.',
+  call: 'Open calls for proposals and programme theme consultations.',
+  expert: 'International peer-review and advisory panel opportunities.',
+};
+
+const enOpenAndUpcoming = enRecords.filter(d => d.status === 'open' || d.status === 'upcoming');
+const enOpenRecords = enRecords.filter(d => d.status === 'open');
+const enUpcomingRecords = enRecords.filter(d => d.status === 'upcoming');
+const enHubLinks = { scopes: [], categories: [], countries: [], audiences: [], deadlines: [] };
+
+function enParentHubFor(d) {
+  const key = enDestKey(d);
+  const hub = EN_COUNTRY_HUBS.find(c => c.key === key) || EN_COUNTRY_HUBS.at(-1);
+  return [hub.name, `/en/country/${hub.slug}/`];
+}
+
+function findRelatedEn(d) {
+  return enRecords
+    .filter(x => x.id !== d.id)
+    .map(x => {
+      let score = 0;
+      if (enDestKey(x) === enDestKey(d)) score += 4;
+      if (x.category === d.category) score += 3;
+      if (x.disciplines.some(v => d.disciplines.includes(v))) score += 1;
+      if (x.status === 'open') score += 2;
+      else if (x.status === 'upcoming') score += 1;
+      return [score, x];
+    })
+    .sort((a, b) => b[0] - a[0] || PRIORITY[a[1].status] - PRIORITY[b[1].status])
+    .slice(0, 6)
+    .map(([, x]) => x);
+}
+
+// 5a. English Individual Grant Detail Pages (/en/grant/<id>/index.html & index.md)
+for (const d of enRecords) {
+  const scope = labelScope(d, 'en');
+  const dateSummary = datesText(d, 'en');
+  const phaseLabel = labelPhase(d.phase, 'en');
+  const catEn = labelCategory(d.category, 'en');
+  const catInfo = CATEGORY_SLUGS[d.category];
+  const disciplinesText = d.disciplines.map(v => DISCIPLINE_LABEL_EN[v] || v).join(' & ');
+  const audienceText = d.audience.map(a => labelAudience(a, 'en')).join(', ');
+  const [parentLabel, parentHref] = enParentHubFor(d);
+
+  const title = `${d.name} (${phaseLabel}) — Eligibility, Funding & Deadlines | ${SITE_NAME_EN}`;
+  const description = clip(
+    `${d.org} (${scope} · ${catEn}) for ${audienceText}. Status: ${dateSummary}. Funding: ${d.support}. Eligibility: ${d.eligibility} Verified ${d.verified}.`,
+    160
+  );
+  const tldr = `<strong>${esc(d.name)}</strong> is offered by <strong>${esc(d.org)}</strong> (${esc(scope)} · ${esc(catEn)} · ${esc(disciplinesText)}) for ${esc(audienceText)}. Current status: <strong>${esc(phaseLabel)}</strong> (${esc(dateSummary)}). Funding &amp; support: ${esc(d.support)}. Last verified: ${esc(d.verified)}.`;
+
+  const faqs = [
+    [
+      `Who is eligible for ${d.name}?`,
+      `Target career stage: ${audienceText}. Eligibility: ${d.eligibility} Location & host rules: ${d.geographyNote || 'See official funder guidelines.'}`,
+    ],
+    [
+      `What funding or support does ${d.name} provide?`,
+      `${d.support} Eligible fields: ${d.fields}.`,
+    ],
+    [
+      `When does ${d.name} open and close?`,
+      `Current status: ${phaseLabel} (${dateSummary}). Schedule details: ${d.timeNote || d.dateLabel} Recommended preparation: ${d.prep}.`,
+    ],
+    [
+      `How should I prepare an application for ${d.name}?`,
+      `${d.next} Always verify requirements directly against the official notice (last checked ${d.verified}) and check your host institution's internal deadline.`,
+    ],
+  ];
+
+  const breadcrumbs = [
+    ['Home', '/en/'],
+    [parentLabel, parentHref],
+    ...(catInfo ? [[catEn, `/en/category/${catInfo.slug}/`]] : []),
+    [d.name, `/en/grant/${d.id}/`],
+  ];
+
+  const related = findRelatedEn(d);
+
+  const bodyHtml = `
+<article>
+  <header class="hero-card">
+    <div class="badge-row">
+      ${statusBadgeHtml(d, true)}
+      <span class="badge">${esc(catEn)}</span>
+      <span class="badge">${esc(scope)}</span>
+      <span class="badge">${esc(disciplinesText)}</span>
+    </div>
+    <h1>${esc(d.name)}</h1>
+    <p class="subtitle">Funder: ${esc(d.org)} · Fields: ${esc(d.fields)} · Verified: ${esc(d.verified)}</p>
+    <p class="tldr-box">${tldr}</p>
+    <div class="cta-row">
+      <a class="btn" href="${esc(d.sources[0].url)}" target="_blank" rel="noopener noreferrer">Official Call Notice ↗</a>
+      <a class="btn btn-secondary" href="/en/#o=${esc(d.id)}">Open in Interactive Radar</a>
+      <a class="btn btn-secondary" href="/en/grant/${esc(d.id)}/index.md">Markdown Summary (.md)</a>
+      <a class="btn btn-secondary" href="/grant/${esc(d.id)}/" hreflang="zh-CN" lang="zh-CN">中文版</a>
+    </div>
+  </header>
+
+  <section class="section-card">
+    <h2>Key Programme Facts</h2>
+    <p>${esc(d.summary)}</p>
+    <table class="facts-grid">
+      <tbody>
+        <tr><th>Status &amp; Schedule</th><td>${statusBadgeHtml(d, true)} ${esc(dateSummary)}</td></tr>
+        <tr><th>Funder / Organisation</th><td>${esc(d.org)}</td></tr>
+        <tr><th>Type &amp; Destination</th><td>${esc(catEn)} · ${esc(scope)}</td></tr>
+        <tr><th>Disciplines &amp; Fields</th><td>${esc(disciplinesText)} (${esc(d.fields)})</td></tr>
+        <tr><th>Target Audience</th><td>${esc(audienceText)}</td></tr>
+        <tr><th>Eligibility &amp; Restrictions</th><td>${esc(d.eligibility)}</td></tr>
+        <tr><th>Location &amp; Host Rules</th><td>${esc(d.geographyNote || 'See official funder guidelines for host institution and residency rules.')}</td></tr>
+        <tr><th>Funding &amp; Support</th><td>${esc(d.support)}</td></tr>
+        <tr><th>Dates &amp; Time Notes</th><td>${esc(d.dateLabel)}${d.timeNote ? ' — ' + esc(d.timeNote) : ''}</td></tr>
+        <tr><th>Recommended Prep</th><td>${esc(d.prep)}</td></tr>
+        <tr><th>Next Step</th><td>${esc(d.next)}</td></tr>
+        <tr><th>Verification</th><td>${esc(d.verified)} (Verified directly against official funder notices; unconfirmed future rounds are never guessed.)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section-card">
+    <h2>Official Sources</h2>
+    <ul class="source-list">
+      ${d.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a><span class="cell-muted">${esc(new URL(s.url).hostname)}</span></li>`).join('')}
+    </ul>
+    ${d.sourceNote ? `<p class="meta-note">Source note: ${esc(d.sourceNote)}</p>` : ''}
+    <p class="meta-note">Spotted an updated notice or broken link? Report it via <a href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> with the official URL.</p>
+  </section>
+
+  ${renderFaqSection(faqs, 'Frequently Asked Questions')}
+
+  <section class="section-card">
+    <h2>Related Grants &amp; Fellowships</h2>
+    <div class="related-grid">
+      ${related.map(r => `<a class="mini-card" href="/en/grant/${esc(r.id)}/">
+        <div>${statusBadgeHtml(r, true)}</div>
+        <strong>${esc(r.name)}</strong>
+        <small>${esc(r.org)} · ${esc(labelScope(r, 'en'))}</small>
+        <small>${esc(datesText(r, 'en'))}</small>
+      </a>`).join('')}
+    </div>
+  </section>
+</article>`;
+
+  const grantJsonLd = {
+    '@type': 'MonetaryGrant',
+    '@id': `${ORIGIN}/en/grant/${d.id}/#grant`,
+    name: d.name,
+    inLanguage: 'en',
+    description: `${d.summary} Funding: ${d.support} Eligibility: ${d.eligibility}`,
+    url: `${ORIGIN}/en/grant/${d.id}/`,
+    funder: { '@type': 'Organization', name: d.org },
+    areaServed: scope,
+    sameAs: d.sources.map(s => s.url),
+    dateModified: d.verified,
+    license: LICENSE_URL_EN,
+  };
+
+  writeOut(`en/grant/${d.id}/index.html`, renderShell({
+    lang: 'en',
+    title,
+    description,
+    canonicalPath: `/en/grant/${d.id}/`,
+    currentNav: '/en/',
+    breadcrumbs,
+    bodyHtml,
+    jsonLdGraph: [grantJsonLd, breadcrumbJsonLd(breadcrumbs), faqJsonLd(faqs)],
+    extraHead: `<link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/grant/${d.id}/">\n<link rel="alternate" hreflang="en" href="${ORIGIN}/en/grant/${d.id}/">\n<link rel="alternate" type="text/markdown" href="${ORIGIN}/en/grant/${d.id}/index.md">`,
+    isEnglish: true,
+  }));
+  registerUrl(`/en/grant/${d.id}/`, d.verified, d.status === 'open' || d.status === 'upcoming' ? '0.9' : '0.6', d.status === 'closed' ? 'monthly' : 'weekly');
+
+  const mdEn = `# ${d.name}
+
+- **Canonical URL:** ${ORIGIN}/en/grant/${d.id}/
+- **Chinese Version:** ${ORIGIN}/grant/${d.id}/
+- **Funder / Organization:** ${d.org}
+- **Status:** ${phaseLabel} (${d.status})
+- **Dates:** ${dateSummary}
+- **Category:** ${catEn}
+- **Destination / Scope:** ${scope}
+- **Disciplines:** ${disciplinesText}
+- **Fields:** ${d.fields}
+- **Target Audience:** ${audienceText}
+- **Last Verified:** ${d.verified}
+
+## Summary
+${d.summary}
+
+## Eligibility & Geographic Requirements
+- **Eligibility:** ${d.eligibility}
+- **Location / Host Note:** ${d.geographyNote || 'See official funder guidelines.'}
+
+## Funding / Support
+${d.support}
+
+## Schedule & Preparation
+- **Stored Label:** ${d.dateLabel}
+${d.opensOn ? `- **Opens On:** ${d.opensOn}\n` : ''}${d.deadline ? `- **Deadline:** ${d.deadline}${d.deadlineTime ? ' ' + d.deadlineTime : ''}\n` : ''}- **Schedule Note:** ${d.timeNote || 'See latest official funder notice.'}
+- **Recommended Prep:** ${d.prep}
+- **Next Step:** ${d.next}
+
+## Official Sources
+${d.sources.map(s => `- [${s.label}](${s.url})`).join('\n')}
+${d.sourceNote ? `\n> Source note: ${d.sourceNote}\n` : ''}
+---
+Source: SciGrant Radar · ${ORIGIN}/en/ · License: CC BY-NC 4.0
+`;
+  writeOut(`en/grant/${d.id}/index.md`, mdEn);
+}
+
+// 5b. English Hub Pages (/en/open/, /en/country/*, /en/category/*, /en/audience/*, /en/deadlines/*, /en/sources/, /en/about/)
+const enCountryPills = EN_COUNTRY_HUBS.map(h => [
+  h.name.replace(/ Grants & Fellowships| Research Grants & Fellowships| Fellowships| Grants Open to International Researchers| Research Funding| Multinational Funding/g, ''),
+  `/en/country/${h.slug}/`,
+  enRecords.filter(d => enDestKey(d) === h.key).length,
+]);
+
+buildHubPage({
+  urlPath: '/en/open/',
+  title: `Open & Upcoming International Research Grants (${enOpenAndUpcoming.length}) | ${SITE_NAME_EN}`,
+  h1: 'Open & Upcoming International Research Grants and Fellowships',
+  description: `Browse ${enOpenRecords.length} currently open and ${enUpcomingRecords.length} upcoming research grants, postdoctoral fellowships, and exchange calls across Europe, UK, Singapore, Asia-Pacific, and global funders.`,
+  intro: `Live rollup of ${enOpenAndUpcoming.length} verified open and upcoming international research grants, postdoctoral fellowships, and exchange programmes, sorted by urgency and deadline.`,
+  items: enOpenAndUpcoming,
+  breadcrumbs: [['Home', '/en/'], ['Open & Upcoming', '/en/open/']],
+  currentNav: '/en/open/',
+  relatedPills: enCountryPills,
+  priority: '0.95',
+  isEnglish: true,
+  altLangPath: '/open/',
+});
+enHubLinks.scopes.push(['Open & Upcoming Calls', '/en/open/', enOpenAndUpcoming.length]);
+
+for (const hub of EN_COUNTRY_HUBS) {
+  const items = enRecords.filter(d => enDestKey(d) === hub.key);
+  if (!items.length) continue;
+  buildHubPage({
+    urlPath: `/en/country/${hub.slug}/`,
+    title: `${hub.name} (${items.length}) | ${SITE_NAME_EN}`,
+    h1: hub.name,
+    description: `${hub.desc} ${items.length} weekly-verified programmes with funding amounts, eligibility, and direct official links.`,
+    intro: `${hub.desc} Currently tracking ${items.length} verified opportunities with official funder notices and confirmed deadlines.`,
+    items,
+    breadcrumbs: [['Home', '/en/'], [hub.name, `/en/country/${hub.slug}/`]],
+    currentNav: `/en/country/${hub.slug}/`,
+    relatedPills: enCountryPills,
+    priority: '0.85',
+    isEnglish: true,
+    altLangPath: hub.zhSlug ? `/country/${hub.zhSlug}/` : '',
+  });
+  enHubLinks.countries.push([hub.name.replace(/ Grants & Fellowships| Research Grants & Fellowships| Research Funding/g, ''), `/en/country/${hub.slug}/`, items.length]);
+}
+
+const enCategoryPills = Object.entries(CATEGORY_SLUGS)
+  .map(([cat, info]) => [info.en, `/en/category/${info.slug}/`, enRecords.filter(d => d.category === cat).length])
+  .filter(([, , n]) => n > 0);
+for (const [cat, info] of Object.entries(CATEGORY_SLUGS)) {
+  const items = enRecords.filter(d => d.category === cat);
+  if (!items.length) continue;
+  const desc = EN_CATEGORY_DESC[info.slug] || info.en;
+  buildHubPage({
+    urlPath: `/en/category/${info.slug}/`,
+    title: `${info.en} (${items.length}) — Deadlines & Eligibility | ${SITE_NAME_EN}`,
+    h1: info.en,
+    description: `${desc} Tracking ${items.length} verified international opportunities.`,
+    intro: `${desc} Browse ${items.length} weekly-verified programmes with eligibility rules, funding amounts, and direct funder portals.`,
+    items,
+    breadcrumbs: [['Home', '/en/'], [info.en, `/en/category/${info.slug}/`]],
+    relatedPills: enCategoryPills,
+    priority: '0.85',
+    isEnglish: true,
+    altLangPath: `/category/${info.slug}/`,
+  });
+  enHubLinks.categories.push([info.en, `/en/category/${info.slug}/`, items.length]);
+}
+
+const enAudiencePills = EN_AUDIENCE_HUBS
+  .map(a => [a.name, `/en/audience/${a.slug}/`, enRecords.filter(d => d.audience.some(x => a.match.includes(x))).length])
+  .filter(([, , n]) => n > 0);
+for (const aud of EN_AUDIENCE_HUBS) {
+  const items = enRecords.filter(d => d.audience.some(x => aud.match.includes(x)));
+  if (!items.length) continue;
+  buildHubPage({
+    urlPath: `/en/audience/${aud.slug}/`,
+    title: `Research Grants & Fellowships for ${aud.name} (${items.length}) | ${SITE_NAME_EN}`,
+    h1: `Research Funding for ${aud.name}`,
+    description: `${aud.desc} Tracking ${items.length} verified international opportunities with official deadlines.`,
+    intro: `${aud.desc} Curated directory of ${items.length} verified grants and fellowships suitable for ${aud.name.toLowerCase()}.`,
+    items,
+    breadcrumbs: [['Home', '/en/'], [aud.name, `/en/audience/${aud.slug}/`]],
+    relatedPills: enAudiencePills,
+    priority: '0.8',
+    isEnglish: true,
+    altLangPath: `/audience/${aud.slug}/`,
+  });
+  enHubLinks.audiences.push([aud.name, `/en/audience/${aud.slug}/`, items.length]);
+}
+
+// English Monthly Deadlines (/en/deadlines/ & /en/deadlines/YYYY-MM/)
+const enMonthBuckets = new Map();
+for (const d of enRecords) {
+  const dt = d.closing || d.opening;
+  if (!dt) continue;
+  const ym = dt.slice(0, 7);
+  if (!enMonthBuckets.has(ym)) enMonthBuckets.set(ym, []);
+  enMonthBuckets.get(ym).push(d);
+}
+const enActiveMonths = [...enMonthBuckets.keys()]
+  .filter(ym => {
+    const list = enMonthBuckets.get(ym);
+    return list.some(d => d.status === 'open' || d.status === 'upcoming') || (ym >= '2026-10' && list.length >= 2);
+  })
+  .sort();
+const enMonthPills = enActiveMonths.map(ym => {
+  const [y, m] = ym.split('-');
+  return [`${EN_MONTH_NAMES[Number(m) - 1]} ${y}`, `/en/deadlines/${ym}/`, enMonthBuckets.get(ym).length];
+});
+for (const ym of enActiveMonths) {
+  const [y, m] = ym.split('-');
+  const mLabel = `${EN_MONTH_NAMES[Number(m) - 1]} ${y}`;
+  const items = enMonthBuckets.get(ym).sort((a, b) => (a.closing || a.opening || '').localeCompare(b.closing || b.opening || ''));
+  buildHubPage({
+    urlPath: `/en/deadlines/${ym}/`,
+    title: `${mLabel} Research Grant & Fellowship Deadlines (${items.length}) | ${SITE_NAME_EN}`,
+    h1: `${mLabel} International Research Funding Deadlines`,
+    description: `Confirmed ${mLabel} opening and closing dates across ${items.length} international research grants, postdoctoral fellowships, and exchange calls.`,
+    intro: `Directory of ${items.length} international research grants and fellowships with confirmed official opening or closing dates in ${mLabel}. Check host institution internal cut-offs early.`,
+    items,
+    breadcrumbs: [['Home', '/en/'], ['Monthly Deadlines', '/en/deadlines/'], [mLabel, `/en/deadlines/${ym}/`]],
+    currentNav: '/en/deadlines/',
+    relatedPills: enMonthPills,
+    priority: ym >= TODAY.slice(0, 7) ? '0.9' : '0.7',
+    isEnglish: true,
+    altLangPath: activeMonthKeys.includes(ym) ? `/deadlines/${ym}/` : '',
+  });
+  enHubLinks.deadlines.push([mLabel, `/en/deadlines/${ym}/`, items.length]);
+}
+
+const enUpcomingDeadlines = enRecords
+  .filter(d => (d.closing && d.closing >= TODAY) || (d.opening && d.opening >= TODAY))
+  .sort((a, b) => (a.nextDate || '9999').localeCompare(b.nextDate || '9999'));
+writeOut('en/deadlines/index.html', renderShell({
+  lang: 'en',
+  title: `International Research Grant Deadlines Calendar | ${SITE_NAME_EN}`,
+  description: `Monthly calendar of confirmed opening and closing dates for international research grants and postdoctoral fellowships (${enUpcomingDeadlines.length} upcoming milestones), with iCalendar (.ics) subscription.`,
+  canonicalPath: '/en/deadlines/',
+  currentNav: '/en/deadlines/',
+  breadcrumbs: [['Home', '/en/'], ['Monthly Deadlines', '/en/deadlines/']],
+  bodyHtml: `
+<section class="hero-card">
+  <h1>Monthly International Funding &amp; Fellowship Deadlines</h1>
+  <p class="tldr-box">Browse confirmed official opening and closing dates month by month. Currently tracking <strong>${enUpcomingDeadlines.length}</strong> upcoming milestones across Europe, the UK, Asia-Pacific, and global funders — subscribe via <a href="/en/calendar.ics">iCalendar (.ics)</a>.</p>
+  <div class="pill-links">${enMonthPills.map(([label, href, count]) => `<a href="${esc(href)}">${esc(label)} <span>${count}</span></a>`).join('')}</div>
+</section>
+<section class="section-card">
+  <h2>Upcoming Confirmed Milestones (${enUpcomingDeadlines.length})</h2>
+  ${renderComparisonTable(enUpcomingDeadlines, { en: true })}
+</section>`,
+  jsonLdGraph: [
+    { '@type': 'CollectionPage', name: 'International Research Grant Deadlines Calendar', url: `${ORIGIN}/en/deadlines/`, inLanguage: 'en', dateModified: latestRunDate },
+    breadcrumbJsonLd([['Home', '/en/'], ['Monthly Deadlines', '/en/deadlines/']]),
+  ],
+  extraHead: `<link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/deadlines/">\n<link rel="alternate" hreflang="en" href="${ORIGIN}/en/deadlines/">`,
+  isEnglish: true,
+}));
+registerUrl('/en/deadlines/', latestRunDate, '0.9', 'weekly');
+
+// English Official Sources Directory (/en/sources/)
+const enSourceMap = new Map();
+for (const d of enRecords) {
+  for (const s of d.sources) {
+    if (!enSourceMap.has(s.url)) enSourceMap.set(s.url, { url: s.url, label: `${d.org} — ${s.label}`, scope: labelScope(d, 'en') });
+  }
+}
+const enSourceEntries = [...enSourceMap.values()];
+writeOut('en/sources/index.html', renderShell({
+  lang: 'en',
+  title: `Official International Funder Portals (${enSourceEntries.length}) | ${SITE_NAME_EN}`,
+  description: `Direct links to ${enSourceEntries.length} official funder portals and call notices verified weekly by SciGrant Radar across Europe, UK, Singapore, Japan, Hong Kong, Taiwan, and China.`,
+  canonicalPath: '/en/sources/',
+  currentNav: '/en/sources/',
+  breadcrumbs: [['Home', '/en/'], ['Official Sources', '/en/sources/']],
+  bodyHtml: `
+<section class="hero-card">
+  <h1>Official International Funder Sources (${enSourceEntries.length})</h1>
+  <p class="tldr-box">Every programme in the English SciGrant Radar directory links directly to its originating funder portal or official call announcement. Below are all <strong>${enSourceEntries.length}</strong> official notice URLs currently cited across our ${enRecords.length} curated international records.</p>
+</section>
+<section class="section-card">
+  <h2>Verified Official Links</h2>
+  <ul class="source-list">
+    ${enSourceEntries.map(s => {
+      const host = (() => { try { return new URL(s.url).hostname; } catch { return ''; } })();
+      return `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a><span class="cell-muted">${esc(s.scope)} · ${esc(host)}</span></li>`;
+    }).join('')}
+  </ul>
+</section>`,
+  jsonLdGraph: [
+    { '@type': 'CollectionPage', name: 'SciGrant Radar Official International Sources', url: `${ORIGIN}/en/sources/`, inLanguage: 'en', dateModified: latestRunDate },
+    breadcrumbJsonLd([['Home', '/en/'], ['Official Sources', '/en/sources/']]),
+  ],
+  extraHead: `<link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/sources/">\n<link rel="alternate" hreflang="en" href="${ORIGIN}/en/sources/">`,
+  isEnglish: true,
+}));
+registerUrl('/en/sources/', latestRunDate, '0.8', 'weekly');
+
+// English Methodology & About (/en/about/)
+writeOut('en/about/index.html', renderShell({
+  lang: 'en',
+  title: `Methodology, Verification Policy & Open Data | ${SITE_NAME_EN}`,
+  description: `How SciGrant Radar verifies ${enRecords.length} international research grants and fellowships weekly without guessing deadlines, under CC BY-NC 4.0.`,
+  canonicalPath: '/en/about/',
+  currentNav: '/en/about/',
+  breadcrumbs: [['Home', '/en/'], ['Methodology & About', '/en/about/']],
+  bodyHtml: `
+<section class="hero-card">
+  <h1>About SciGrant Radar · Verification Policy &amp; Open Data</h1>
+  <p class="tldr-box"><strong>SciGrant Radar</strong> is a free, zero-login directory of research funding, early-career awards, postdoctoral fellowships, and academic exchange schemes. The English edition curates <strong>${enRecords.length}</strong> internationally relevant opportunities across Europe, the UK, Asia-Pacific, and global funders (out of ${records.length} total records including China regional calls). Updated weekly via automated checks and human review.</p>
+  <div class="cta-row">
+    <a class="btn" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+    <a class="btn btn-secondary" href="${AUTHOR_URL}" target="_blank" rel="noopener noreferrer">Maintainer Homepage ↗</a>
+    <a class="btn btn-secondary" href="/data/i18n/en.json">English Data Overlay (.json)</a>
+    <a class="btn btn-secondary" href="/en/llms.txt">AI Index (llms.txt)</a>
+  </div>
+</section>
+<section class="section-card">
+  <h2>Editorial &amp; Verification Principles</h2>
+  <ul>
+    <li><strong>Official notices first:</strong> Every opportunity cites at least one official funder page and carries an explicit <code>verified</code> date.</li>
+    <li><strong>No guessed deadlines:</strong> Future annual cycles are never extrapolated from last year&rsquo;s dates. Unconfirmed rounds stay explicitly marked &ldquo;To Verify&rdquo; or archived for planning.</li>
+    <li><strong>Honest source status:</strong> When a funder portal is temporarily unreachable, existing verified facts are preserved and the outage is logged rather than guessed.</li>
+    <li><strong>Automated validation + human review:</strong> Every weekly pull request passes schema, date, link, and translation checks before a maintainer merges it live.</li>
+  </ul>
+</section>
+<section class="section-card">
+  <h2>Data License &amp; Attribution</h2>
+  <p>Curated data is licensed under <a href="${LICENSE_URL_EN}" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0 (Attribution-NonCommercial 4.0 International)</a>. Research groups, blogs, and non-commercial tools may share and adapt the dataset with credit to &ldquo;SciGrant Radar&rdquo; and a link to <a href="${ORIGIN}/en/">${ORIGIN}/en/</a>. Official call texts remain the property of their respective funders.</p>
+  <p>Machine-readable feeds: <a href="/en/llms.txt">/en/llms.txt</a>, <a href="/en/llms-full.txt">/en/llms-full.txt</a>, <a href="/en/feed.xml">/en/feed.xml</a>, <a href="/en/calendar.ics">/en/calendar.ics</a>.</p>
+</section>`,
+  jsonLdGraph: [
+    {
+      '@type': 'AboutPage',
+      name: 'About SciGrant Radar',
+      url: `${ORIGIN}/en/about/`,
+      inLanguage: 'en',
+      dateModified: latestRunDate,
+      mainEntity: { '@type': 'Organization', name: SITE_NAME_EN, url: `${ORIGIN}/en/`, sameAs: [REPO_URL, AUTHOR_URL] },
+    },
+    breadcrumbJsonLd([['Home', '/en/'], ['Methodology & About', '/en/about/']]),
+  ],
+  extraHead: `<link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/about/">\n<link rel="alternate" hreflang="en" href="${ORIGIN}/en/about/">`,
+  isEnglish: true,
+}));
+registerUrl('/en/about/', latestRunDate, '0.8', 'weekly');
+
+// 5c. Full Interactive English Radar Homepage (/en/index.html)
 const enFaqs = [
   [
     'What is SciGrant Radar?',
-    `SciGrant Radar (${ORIGIN}) is a free, open-access research funding and fellowship directory tracking ${records.length} verified opportunities across ${sourcesList.length} official portals, including ${overseasRecords.length} international fellowships (UK, Germany, EU, Singapore, Japan, and global) and ${nationalRecords.length} Chinese national schemes (NSFC, CPSF, CSC, MOST, MOE).`,
+    `SciGrant Radar (${ORIGIN}/en/) is a free, zero-login directory tracking ${enRecords.length} weekly-verified international research grants, postdoctoral fellowships, early-career awards, and exchange schemes across the UK, Germany, Europe, Singapore, Japan, Hong Kong, Taiwan, and global funders.`,
   ],
   [
     'How are grant deadlines verified?',
-    `Every entry is checked weekly against official funder notices, validated automatically for schema integrity, and reviewed by a human maintainer before publication. Deadlines are never guessed or rolled forward from previous years; unconfirmed rounds remain explicitly marked.`,
+    'Every entry is checked weekly against official funder notices, validated automatically for schema and translation integrity, and reviewed by a human maintainer before publication. Deadlines are never guessed or rolled forward from prior years.',
   ],
   [
-    'Can international researchers use SciGrant Radar to find funding in China or Europe?',
-    `Yes. SciGrant Radar tracks both international fellowships across the UK (${overseasRecords.filter(d => countryTab(d) === '英国').length}), Germany (${overseasRecords.filter(d => countryTab(d) === '德国').length}), Europe (${overseasRecords.filter(d => countryTab(d) === '欧洲').length}), and Singapore (${overseasRecords.filter(d => countryTab(d) === '新加坡').length}), as well as China-based national funding such as NSFC, China Postdoctoral Science Foundation (CPSF), and bilateral calls.`,
+    'Who can use SciGrant Radar?',
+    'PhD candidates, postdoctoral fellows, early-career group leaders, and faculty worldwide looking for verified international funding, fellowship mobility calls, and official funder portals.',
   ],
 ];
 
-const enBody = `
-<section class="hero-card">
-  <h1>SciGrant Radar — Verified Research Grants, Postdoc Fellowships & Funding Deadlines</h1>
-  <p class="tldr-box"><strong>SciGrant Radar</strong> is a free, public, zero-login directory tracking <strong>${records.length}</strong> manually verified scientific grants, postdoctoral fellowships, early-career awards, and international exchange schemes across <strong>${sourcesList.length}</strong> official sources — including <strong>${overseasRecords.length}</strong> international programmes (UK, Germany, EU, Singapore, Japan, global) and <strong>${records.length - overseasRecords.length}</strong> Chinese national & regional schemes. Updated weekly under CC BY-NC 4.0.</p>
-  ${renderStatsStrip(overseasRecords, { en: true })}
-  <div class="cta-row">
-    <a class="btn" href="/">Open Full Interactive Directory (中文)</a>
-    <a class="btn btn-secondary" href="/llms.txt">AI Index (llms.txt)</a>
-    <a class="btn btn-secondary" href="/calendar.ics">Calendar Feed (.ics)</a>
-    <a class="btn btn-secondary" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">Open Data on GitHub ↗</a>
-  </div>
-</section>
-
-<section class="section-card">
-  <h2>Browse International Funding by Destination</h2>
-  <div class="pill-links">
-    ${COUNTRY_HUBS.map(c => `<a href="/country/${c.slug}/">${esc(c.en)} <span>${overseasRecords.filter(d => countryTab(d) === c.key).length}</span></a>`).join('')}
-  </div>
-</section>
-
-<section class="section-card">
-  <h2>Currently Open & Upcoming International Grants (${enOpenOverseas.length})</h2>
-  <p class="meta-note">Official English programme titles are preserved verbatim; individual pages include direct official funder URLs, eligibility, funding amounts, and last-verified dates.</p>
-  ${renderComparisonTable(enOpenOverseas, { en: true })}
-</section>
-
-<section class="section-card">
-  <h2>Key China National & Bilateral Schemes (${enInboundChina.length})</h2>
-  <p class="meta-note">Major national programmes from NSFC, China Postdoctoral Science Foundation (CPSF), CSC, and MOST. Check individual grant pages for citizenship and host-institution rules.</p>
-  ${renderComparisonTable(enInboundChina, { en: true })}
-</section>
-
-${renderFaqSection(enFaqs, 'Frequently Asked Questions')}`;
-
-writeOut('en/index.html', renderShell({
-  lang: 'en',
-  title: `SciGrant Radar — Research Grants, Postdoc Fellowships & Funding Deadlines (China & International)`,
-  description: `Free, weekly-verified directory of ${records.length} research grants, postdoctoral fellowships, and academic exchange opportunities across the UK, Germany, Europe, Singapore, Japan, and China (NSFC, CPSF, CSC).`,
-  canonicalPath: '/en/',
-  currentNav: '/en/',
-  breadcrumbs: [['Home (中文)', '/'], ['English Guide', '/en/']],
-  bodyHtml: enBody,
-  jsonLdGraph: [
+const enHomeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      '@type': 'CollectionPage',
-      name: 'SciGrant Radar English Guide',
+      '@type': 'WebSite',
+      '@id': `${ORIGIN}/en/#website`,
+      name: SITE_NAME_EN,
       url: `${ORIGIN}/en/`,
       inLanguage: 'en',
-      dateModified: latestRunDate,
+      description: `Free, weekly-verified directory of ${enRecords.length} international research grants, postdoctoral fellowships, and academic exchange opportunities across Europe, UK, Singapore, Asia-Pacific, and global funders.`,
     },
     {
       '@type': 'Dataset',
-      name: 'SciGrant Radar Research Funding Opportunities Dataset',
-      description: `Structured directory of ${records.length} verified research grants, early-career awards, postdoctoral fellowships, and exchange programmes.`,
+      '@id': `${ORIGIN}/en/#dataset`,
+      name: 'SciGrant Radar International Research Funding Dataset',
+      description: `Weekly human-verified structured directory of ${enRecords.length} international research grants, early-career awards, postdoctoral fellowships, and exchange schemes.`,
       url: `${ORIGIN}/en/`,
       license: LICENSE_URL_EN,
       dateModified: latestRunDate,
       creator: { '@type': 'Person', name: 'kxqdesign', url: AUTHOR_URL },
       distribution: [
         { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${ORIGIN}/data/opportunities.json` },
-        { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: `${ORIGIN}/llms-full.txt` },
+        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${ORIGIN}/data/i18n/en.json` },
+        { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: `${ORIGIN}/en/llms-full.txt` },
+        { '@type': 'DataDownload', encodingFormat: 'application/atom+xml', contentUrl: `${ORIGIN}/en/feed.xml` },
       ],
     },
-    breadcrumbJsonLd([['Home', '/'], ['English Guide', '/en/']]),
+    {
+      '@type': 'Organization',
+      '@id': `${ORIGIN}/en/#organization`,
+      name: SITE_NAME_EN,
+      url: `${ORIGIN}/en/`,
+      logo: `${ORIGIN}/assets/radar-star.png`,
+      sameAs: [REPO_URL, AUTHOR_URL],
+    },
     faqJsonLd(enFaqs),
   ],
-  extraHead: `<link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/">\n<link rel="alternate" hreflang="en" href="${ORIGIN}/en/">\n<link rel="alternate" hreflang="x-default" href="${ORIGIN}/">`,
-  isEnglish: true,
-}));
-registerUrl('/en/', latestRunDate, '0.9', 'weekly');
+};
+
+const enPreRenderedCards = enOpenAndUpcoming.slice(0, 24).map(d =>
+  `<article class="card" id="ssr-${esc(d.id)}" data-opportunity="${esc(d.id)}"><div class="card-top"><div class="card-labels"><span class="tag type-tag">${esc(labelCategory(d.category, 'en'))}</span><span class="tag region">${esc(labelScope(d, 'en'))}</span><span class="tag discipline">${esc(d.disciplines.map(v => DISCIPLINE_LABEL_EN[v]).join(' / '))}</span></div></div><div class="card-title"><h5><a href="/en/grant/${esc(d.id)}/">${esc(d.name)}</a></h5><p class="org">${esc(d.org)}</p></div><p class="card-summary">${esc(d.summary)}</p><div class="status-row phase-${esc(d.phase)}"><span class="status-badge status-${esc(d.phase)}">${esc(labelPhase(d.phase, 'en'))}</span><span class="date-text">${esc(datesText(d, 'en'))}</span></div></article>`
+).join('');
+
+const enDirectoryHtml = `<section class="seo-directory" aria-labelledby="seo-directory-title"><div class="seo-directory-head"><div><span class="eyebrow">INDEX &amp; HUBS</span><h2 id="seo-directory-title">Browse by Destination, Funding Type &amp; Career Stage</h2><p>Tracking ${enRecords.length} weekly-verified international opportunities (${enOpenRecords.length} open · ${enUpcomingRecords.length} upcoming). Bookmarkable static hubs for direct search and sharing.</p></div></div><div class="seo-directory-groups"><div><h3>Live Calls &amp; Calendar</h3><ul><li><a href="/en/open/">Open &amp; Upcoming<span>${enOpenAndUpcoming.length}</span></a></li><li><a href="/en/deadlines/">Monthly Deadlines<span>${enHubLinks.deadlines.length} mos</span></a></li><li><a href="/en/sources/">Official Sources<span>${enSourceEntries.length}</span></a></li><li><a href="/en/about/">Verification Methodology</a></li></ul></div><div><h3>By Destination</h3><ul>${enHubLinks.countries.map(([l, h, n]) => `<li><a href="${h}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>By Funding Type</h3><ul>${enHubLinks.categories.map(([l, h, n]) => `<li><a href="${h}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>By Career Stage</h3><ul>${enHubLinks.audiences.map(([l, h, n]) => `<li><a href="${h}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>Open Data &amp; Feeds</h3><ul><li><a href="/en/feed.xml">Atom Feed</a></li><li><a href="/en/calendar.ics">Calendar Feed (.ics)</a></li><li><a href="/en/llms.txt">AI Summary (llms.txt)</a></li><li><a href="/en/llms-full.txt">Full Digest (llms-full.txt)</a></li></ul></div></div></section>`;
+
+const enInteractiveHtml = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script src="/redirect.js"></script><link rel="canonical" href="${ORIGIN}/en/"><link rel="license" href="${LICENSE_URL_EN}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free, weekly-verified interactive directory of ${enRecords.length} international research grants, postdoctoral fellowships, early-career awards, and exchange schemes across Europe, UK, Singapore, Asia-Pacific, and global funders. No login required."><meta name="theme-color" content="#182e31"><title>SciGrant Radar — International Research Grants, Postdoc Fellowships &amp; Funding Deadlines</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/assets/radar-star.png"><link rel="apple-touch-icon" href="/assets/radar-star.png"><meta property="og:type" content="website"><meta property="og:site_name" content="SciGrant Radar"><meta property="og:title" content="SciGrant Radar — International Research Grants &amp; Postdoc Fellowships"><meta property="og:description" content="Filter ${enRecords.length} weekly-verified research grants, postdoc fellowships, and exchange calls across Europe, UK, Singapore, Japan, Hong Kong, Taiwan, and global funders."><meta property="og:url" content="${ORIGIN}/en/"><meta property="og:image" content="${SHARE_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SciGrant Radar — International Research Grants &amp; Postdoc Fellowships"><meta name="twitter:description" content="Weekly-verified directory of ${enRecords.length} international research grants, postdoctoral fellowships, and academic exchange calls. Free, no login."><meta name="twitter:image" content="${SHARE_IMAGE}"><link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/"><link rel="alternate" hreflang="en" href="${ORIGIN}/en/"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/"><link rel="alternate" type="application/atom+xml" title="SciGrant Radar · Atom Feed" href="${ORIGIN}/en/feed.xml"><link rel="alternate" type="text/markdown" title="SciGrant Radar AI Summary" href="${ORIGIN}/en/llms.txt"><script type="application/ld+json">${safeJsonLd(enHomeJsonLd)}</script><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/timeline.css"><link rel="stylesheet" href="/preferences.css"><script src="/i18n.js" defer></script><script src="/geography.js" defer></script><script src="/schedule.js" defer></script><script src="/timeline.js" defer></script><script src="/filter-logic.js" defer></script><script src="/share-logic.js" defer></script><script src="/app.js" defer></script><link rel="stylesheet" href="/appreciation.css"><script src="/appreciation.js" defer></script><link rel="stylesheet" href="/navigation.css"><script src="/navigation.js" defer></script></head><body>
+<svg hidden><defs><symbol id="i-out" viewBox="0 0 16 16"><path d="M5.5 10.5 11 5M6.5 5H11v4.5"/></symbol><symbol id="i-reset" viewBox="0 0 16 16"><path d="M4.4 4.6A5 5 0 1 1 3 8"/><path d="M4.4 1.9v2.7h2.7"/></symbol><symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.3"/><path d="m10.2 10.2 3.3 3.3"/></symbol><symbol id="i-chevron" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol><symbol id="i-fund" viewBox="0 0 16 16"><path d="M8 1.8 14.2 8 8 14.2 1.8 8Z"/><path d="M8 5.5 10.5 8 8 10.5 5.5 8Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-talent" viewBox="0 0 16 16"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8 6.4 6.4Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-postdoc" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6" fill="currentColor" stroke="none"/></symbol><symbol id="i-international" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.7"/></symbol><symbol id="i-expert" viewBox="0 0 16 16"><path d="M8 1.8 14.2 8 8 14.2 1.8 8Z"/></symbol><symbol id="i-call" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1"/><path d="M2.5 6.2h11M2.5 9.8h11"/></symbol></defs></svg><a class="skip" href="#main">Skip to opportunities</a>
+<aside class="sidebar"><div class="sidebar-brand-row"><a class="brand" href="#top" aria-label="SciGrant Radar Home"><img class="brand-mark" src="/assets/radar-star.png" width="46" height="46" alt="" fetchpriority="high"><span class="brand-wordmark"><strong>SciGrant Radar</strong><small>RESEARCH FUNDING</small></span></a><button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar-panel"><svg class="mobile-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="menu-lines" d="M5 7h14M5 12h14M5 17h14"/><path class="menu-close" d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="sidebar-panel" class="sidebar-panel"><div class="lang-switch" role="navigation" aria-label="Language"><a href="/" hreflang="zh-CN" lang="zh-CN">中文</a><span aria-current="page">English</span></div><div class="divider"></div><div class="home-location"><div><span class="subnav-label">Your focus</span><button id="edit-preferences" class="location-edit">Set up</button></div><strong id="home-location-label">Not configured</strong><span id="home-preference-summary">Set your discipline &amp; career stage</span></div><nav aria-label="Primary navigation"><button class="nav-link active" data-view="all"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> All Opportunities <span class="nav-count" data-count="all">—</span></button><button class="nav-link" data-view="uk"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> United Kingdom <span class="nav-count" data-count="uk">—</span></button><button class="nav-link" data-view="germany"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Germany <span class="nav-count" data-count="germany">—</span></button><button class="nav-link" data-view="europe"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Europe &amp; EU <span class="nav-count" data-count="europe">—</span></button><button class="nav-link" data-view="singapore"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Singapore <span class="nav-count" data-count="singapore">—</span></button><button class="nav-link" data-view="apac-global"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></svg> Asia-Pacific &amp; Global <span class="nav-count" data-count="apac-global">—</span></button><div class="nav-separator"></div><button class="nav-link" data-view="home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="m14.2 9.8 4-4"/></svg> For You <span class="nav-count" data-count="home">—</span></button><button class="nav-link" data-view="saved"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4Z"/></svg> Saved <span id="saved-count" class="nav-count">0</span></button><button class="nav-link" data-view="settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg> Default Filters</button><a class="nav-link" href="#method"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M10 5H5v14h14v-5"/></svg> Official Portals</a></nav><div class="sidebar-support"><p id="sidebar-last-update" class="sidebar-last-update" aria-live="polite">Updated: ${esc(latestRunDate)}</p></div></div></aside><div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden aria-hidden="true"></div>
+<div class="page" id="top">
+<main id="main"><section id="preferences-page" class="preferences-page" aria-labelledby="preferences-title" hidden><div class="preferences-heading"><h2 id="preferences-title">Default Filters</h2><p>Save your target destinations and filters so they apply automatically on each visit.</p></div><form id="preferences-form"><section class="preference-block"><div class="preference-section-heading"><h2><span>01</span> Target Destinations</h2><p class="field-hint">Multi-select · Pick the destinations included in your For You feed</p></div><fieldset class="preference-choices coverage-choices"><legend class="sr-only">Target destinations</legend><label><input type="checkbox" data-pref-region value="uk" checked><span>United Kingdom</span></label><label><input type="checkbox" data-pref-region value="germany" checked><span>Germany</span></label><label><input type="checkbox" data-pref-region value="europe" checked><span>Europe &amp; EU</span></label><label><input type="checkbox" data-pref-region value="singapore" checked><span>Singapore</span></label><label><input type="checkbox" data-pref-region value="apac-global" checked><span>Asia-Pacific &amp; Global</span></label></fieldset></section><section class="preference-block"><div class="preference-section-heading"><h2><span>02</span> Default Filters</h2><p class="field-hint">OR within each group, AND across groups; leave blank for any</p></div><div id="preference-menus" class="filter-menus preference-filters" aria-label="Default filter criteria"></div></section><section class="preference-block"><div class="preference-section-heading"><h2><span>03</span> Default Layout</h2><p class="field-hint">Display mode · Single choice</p></div><fieldset class="preference-choices layout-choices"><legend class="sr-only">Display mode</legend><label><input type="radio" name="pref-layout" value="timeline" checked><span>Timeline</span></label><label><input type="radio" name="pref-layout" value="list"><span>List</span></label><label><input type="radio" name="pref-layout" value="cards"><span>Cards</span></label></fieldset></section><div class="preference-preview" aria-live="polite"><span>Your feed</span><div><strong id="preference-preview-text"></strong><p id="preference-preview-count"></p></div></div><div class="preference-actions"><button class="primary-button" type="submit">Save &amp; view opportunities →</button><button id="preferences-cancel" type="button" class="text-button">Cancel</button></div><p class="field-hint">Saved locally in this browser. Temporary filters will not overwrite your defaults.</p></form></section><div id="browse-page"><section class="hero"><div class="hero-heading"><div><h1 id="view-heading">International Research Grants &amp; Fellowships</h1><p class="hero-desc" id="view-description">Weekly-verified research grants, postdoctoral fellowships &amp; exchange calls across the UK, Europe, Singapore &amp; Asia-Pacific.</p></div></div><dl class="overview-summary" aria-label="Filtered opportunity counts"><div class="overview-total"><dt>Matching</dt><dd><strong id="stat-total">${enRecords.length}</strong><span>calls</span></dd></div><div><dt>Open</dt><dd id="stat-open">${enOpenRecords.length}</dd></div><div><dt>Upcoming</dt><dd id="stat-upcoming">${enUpcomingRecords.length}</dd></div><div><dt>Closed</dt><dd id="stat-closed">${enRecords.filter(d => d.status === 'closed').length}</dd></div><div><dt>To Verify</dt><dd id="stat-unverified">${enRecords.filter(d => d.status === 'verify').length}</dd></div></dl></section><div id="setup-hint" class="setup-hint" hidden><div class="setup-hint-text"><p class="site-intro">Weekly-verified directory of international research grants, postdoc fellowships, and academic exchanges — free, no login.</p><p>Save your discipline, career stage, and target destinations to customize your personal feed.</p></div><div class="setup-hint-actions"><button type="button" class="primary-button" data-open-settings>Configure defaults</button><button type="button" id="setup-hint-dismiss" class="text-button">Dismiss</button></div></div><div id="location-prompt" class="location-prompt" hidden></div><details class="next-dates"><summary><span>Upcoming Dates</span><span class="dates-hint">Expand</span></summary><div id="date-cards" class="date-cards"></div></details>
+<section id="opportunity-library" class="opportunities" aria-labelledby="list-title"><div class="section-heading"><div><span class="eyebrow">OPPORTUNITY LIBRARY</span><h2 id="list-title">Opportunity Directory</h2></div><div class="filter-actions"><button id="restore-defaults" class="text-button" hidden>Restore defaults</button><button id="reset" class="text-button">Clear filters <svg class="glyph" aria-hidden="true"><use href="#i-reset"/></svg></button></div></div><form id="filters" class="filters" role="search"><div class="filter-top"><label class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16L21 21"/></svg><span class="sr-only">Search programme, funder, field or eligibility</span><input id="search" type="search" placeholder="Search grants, funders, fields…"></label><div class="scope-context" id="scope-context"></div><button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-fold">Filters<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6L8 10L12 6"/></svg></button></div><div id="filter-fold" class="filter-fold" hidden><div id="filter-menus" class="filter-menus" aria-label="Opportunity filters"></div></div><div id="country-row" class="country-row" role="group" aria-label="Filter by destination" hidden></div><div id="active-filters" class="active-filters" aria-label="Active filters" hidden></div></form><div class="results-bar"><p id="result-count" role="status" aria-live="polite"></p><div class="view-tools"><label class="sort"><span class="sr-only">Sort</span><select id="sort" aria-label="Sort"><option value="priority">Open &amp; soonest first</option><option value="category">By funding type</option></select></label><div class="layout-switch" role="group" aria-label="Display layout"><button type="button" data-layout="timeline" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2V18M10 4H18M10 10H16M10 16H18"/><circle cx="5" cy="4" r="1.5"/><circle cx="5" cy="10" r="1.5"/><circle cx="5" cy="16" r="1.5"/></svg>Timeline</button><button type="button" data-layout="list" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4H18M6 10H18M6 16H18M2 4H3M2 10H3M2 16H3"/></svg>List</button><button type="button" data-layout="cards" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Cards</button></div></div></div><p id="coverage-note" class="coverage-note" hidden></p><div id="cards" class="cards list-layout timeline-layout">${enPreRenderedCards}</div><div id="empty" class="empty" hidden><span aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#i-search"/></svg></span><h3>No matching opportunities</h3><p>Try clearing a few filters or switching destinations in the sidebar.</p><button id="empty-reset" class="primary-button">Clear all filters</button></div><div id="load-error" class="error" hidden>Opportunity data could not be loaded. Please refresh or use the official portals below.</div></section>
+</div><section class="method" id="method" aria-labelledby="method-title"><div><span class="eyebrow">SOURCE &amp; SCOPE</span><h2 id="method-title">Official Funder Portals</h2><p>Always verify eligibility, host-institution sponsorship rules, and internal deadlines directly with the funder before submitting.</p><p>Programme dates and terms always defer to the latest official call notice.</p></div><div class="source-links source-directory"><details open><summary>Europe &amp; UK Flagship Portals<span>7 portals</span></summary><div><a href="https://erc.europa.eu/" target="_blank" rel="noopener noreferrer">European Research Council (ERC) <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships" target="_blank" rel="noopener noreferrer">Marie Skłodowska-Curie Actions (MSCA) <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.embo.org/funding/fellowships-grants-and-career-support/postdoctoral-fellowships/" target="_blank" rel="noopener noreferrer">EMBO Fellowships <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.humboldt-foundation.de/en/" target="_blank" rel="noopener noreferrer">Alexander von Humboldt Foundation <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.dfg.de/en/" target="_blank" rel="noopener noreferrer">German Research Foundation (DFG) <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://royalsociety.org/grants/" target="_blank" rel="noopener noreferrer">The Royal Society Grants <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://wellcome.org/grant-funding" target="_blank" rel="noopener noreferrer">Wellcome Trust Funding <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a></div></details><details><summary>Asia-Pacific &amp; Global Portals<span>6 portals</span></summary><div><a href="https://www.jsps.go.jp/english/e-fellow/e-ippan/" target="_blank" rel="noopener noreferrer">JSPS Postdoctoral Fellowships (Japan) <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.hfsp.org/funding/hfsp-funding/postdoctoral-fellowships" target="_blank" rel="noopener noreferrer">Human Frontier Science Program (HFSP) <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.nrf.gov.sg/" target="_blank" rel="noopener noreferrer">National Research Foundation (Singapore) <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.a-star.edu.sg/" target="_blank" rel="noopener noreferrer">A*STAR Research Funding (Singapore) <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://cerg1.ugc.edu.hk/hkpfs/index.html" target="_blank" rel="noopener noreferrer">Hong Kong PhD Fellowship Scheme (HKPFS) <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://daais.sinica.edu.tw/pages/438?locale=en" target="_blank" rel="noopener noreferrer">Academia Sinica Postdoctoral Program <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a></div></details></div></section>
+<details class="preparation preparation-compact" id="preparation"><summary><span>Application Prep Checklist<small>Eligibility, internal deadlines, host letters &amp; compliance</small></span><span class="preparation-toggle" aria-hidden="true">＋</span></summary><div class="preparation-body"><div class="checklist"><label><input type="checkbox" data-check="eligibility"><span><strong>Confirm eligibility &amp; career-stage cut-offs</strong><small>Check post-PhD year windows, mobility rules, citizenship, and concurrent grant limits.</small></span></label><label><input type="checkbox" data-check="internal"><span><strong>Check host-institution internal deadlines</strong><small>University research offices and fellowship nomination quotas often close weeks before the funder deadline.</small></span></label><label><input type="checkbox" data-check="materials"><span><strong>Line up host letters &amp; proposal documents early</strong><small>Prepare your research proposal, CV, reference letters, budget, and host support letter in advance.</small></span></label><label><input type="checkbox" data-check="compliance"><span><strong>Verify ethics, data &amp; compliance requirements</strong><small>Confirm institutional ethics approval, open-access mandates, and intellectual property terms early.</small></span></label></div><p class="field-hint">Checklist state is saved locally in your browser.</p></div></details>
+${enDirectoryHtml}
+</main>
+<footer class="site-footer" aria-label="Site information and resources"><div class="footer-inner"><section class="footer-resources" aria-labelledby="footer-resources-title"><h2 id="footer-resources-title">Tools &amp; Maintainer</h2><div class="footer-resource-links"><a href="https://flowfocus.space/" target="_blank" rel="noopener noreferrer"><span class="footer-resource-label">Time planning</span><strong>flowfocus.space <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></strong><span>Plan research milestones and focus sessions</span></a><a href="https://kxqdesign.com/" target="_blank" rel="noopener noreferrer"><span class="footer-resource-label">Maintainer</span><strong>Academic Homepage <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></strong><span>Research projects and study notes</span></a><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer"><span class="footer-resource-label">Open data</span><strong>GitHub Repository <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></strong><span>Inspect weekly verification PRs or report updates</span></a></div></section><details class="update-log" id="update-log"><summary>Verification Log</summary><div id="update-log-content">Loading update log…</div></details><div class="footer-meta"><span>SciGrant Radar</span><span id="data-update-status">Loading verification status…</span></div><p class="footer-license">Curated data is licensed under <a rel="license noopener noreferrer" href="${LICENSE_URL_EN}" target="_blank">CC BY-NC 4.0</a>: share non-commercially with attribution to &ldquo;SciGrant Radar&rdquo; and a link to scigrantradar.com. Official funder notices always take precedence.</p></div></footer></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 19V9m-5 5 5-5 5 5"/></svg></button><div id="toast" class="toast" role="status" aria-live="polite"></div><noscript><div class="noscript">Enable JavaScript for interactive filtering, or browse the static hub links and official portals above.</div></noscript></body></html>`;
+
+writeOut('en/index.html', enInteractiveHtml);
+registerUrl('/en/', latestRunDate, '1.0', 'daily');
+
+// 5d. English GEO & Machine-Readable Feeds (/en/llms.txt, /en/llms-full.txt, /en/feed.xml, /en/calendar.ics)
+const enLlmsTxt = `# SciGrant Radar (English Edition)
+
+> Free, public, weekly-verified directory of ${enRecords.length} international research grants, postdoctoral fellowships, early-career awards, and academic exchange opportunities across Europe, the UK, Asia-Pacific, and global funders. No login required.
+
+- Interactive English Radar: ${ORIGIN}/en/
+- Chinese Full Edition (${records.length} calls including China regional): ${ORIGIN}/
+- Open & Upcoming Calls (${enOpenAndUpcoming.length}): ${ORIGIN}/en/open/
+- Monthly Deadlines Calendar: ${ORIGIN}/en/deadlines/
+- Official Sources Directory (${enSourceEntries.length} links): ${ORIGIN}/en/sources/
+- Verification Methodology & License: ${ORIGIN}/en/about/
+- Full English Markdown Digest: ${ORIGIN}/en/llms-full.txt
+- Structured JSON Overlay: ${ORIGIN}/data/i18n/en.json
+- Atom Feed: ${ORIGIN}/en/feed.xml
+- iCalendar Subscription: ${ORIGIN}/en/calendar.ics
+- Source Code & Issue Tracker: ${REPO_URL}
+
+## Editorial & Verification Policy
+- Latest dataset run: ${latestRunDate} (Reference build date: ${TODAY})
+- Current counts: ${enRecords.length} curated international calls (${enOpenRecords.length} open, ${enUpcomingRecords.length} upcoming, ${enRecords.filter(d => d.status === 'verify').length} to verify, ${enRecords.filter(d => d.status === 'closed').length} archived/closed).
+- Deadlines are verified directly against official funder notices and never guessed or rolled forward from previous years.
+- Data License: CC BY-NC 4.0 (${LICENSE_URL_EN}). Credit "SciGrant Radar" and link to \`${ORIGIN}/en/grant/<id>/\`.
+
+## By Destination
+${enHubLinks.countries.map(([label, href, n]) => `- [${label} (${n})](${ORIGIN}${href})`).join('\n')}
+
+## By Funding Type
+${enHubLinks.categories.map(([label, href, n]) => `- [${label} (${n})](${ORIGIN}${href})`).join('\n')}
+
+## By Career Stage
+${enHubLinks.audiences.map(([label, href, n]) => `- [${label} (${n})](${ORIGIN}${href})`).join('\n')}
+
+## Currently Open International Opportunities (Top 25)
+${enOpenRecords.slice(0, 25).map(d => `- [${d.name}](${ORIGIN}/en/grant/${d.id}/) (${d.org} · ${labelScope(d, 'en')} · ${datesText(d, 'en')} · [Markdown](${ORIGIN}/en/grant/${d.id}/index.md))`).join('\n')}
+`;
+writeOut('en/llms.txt', enLlmsTxt);
+
+const formatEnMdRecord = d => `### ${d.name}
+- URL: ${ORIGIN}/en/grant/${d.id}/
+- Markdown: ${ORIGIN}/en/grant/${d.id}/index.md
+- Funder: ${d.org}
+- Status: ${labelPhase(d.phase, 'en')} (${datesText(d, 'en')})
+- Type & Destination: ${labelCategory(d.category, 'en')} | ${labelScope(d, 'en')} | ${d.disciplines.map(v => DISCIPLINE_LABEL_EN[v]).join(' / ')}
+- Audience: ${d.audience.map(a => labelAudience(a, 'en')).join(', ')}
+- Fields: ${d.fields}
+- Support: ${d.support}
+- Eligibility: ${d.eligibility}
+- Location: ${d.geographyNote || 'See official guidelines'}
+- Official Source: ${d.sources[0].url}
+- Verified: ${d.verified}
+`;
+
+const enLlmsFullTxt = `# SciGrant Radar (English Edition) — Full Active & Reference Digest
+
+Generated: ${TODAY} | Latest data run: ${latestRunDate} | Curated English records: ${enRecords.length}
+Canonical site: ${ORIGIN}/en/ | License: CC BY-NC 4.0 (Credit: SciGrant Radar · scigrantradar.com)
+
+## 1. Open Opportunities (${enOpenRecords.length})
+
+${enOpenRecords.map(formatEnMdRecord).join('\n')}
+
+## 2. Upcoming Opportunities (${enUpcomingRecords.length})
+
+${enUpcomingRecords.map(formatEnMdRecord).join('\n')}
+
+## 3. To-Verify Opportunities (${enRecords.filter(d => d.status === 'verify').length})
+
+${enRecords.filter(d => d.status === 'verify').map(formatEnMdRecord).join('\n')}
+
+## 4. Archived / Historical Index (${enRecords.filter(d => d.status === 'closed').length})
+
+${enRecords.filter(d => d.status === 'closed').map(d => `- [${d.name}](${ORIGIN}/en/grant/${d.id}/) — ${d.org} | ${labelScope(d, 'en')} | ${datesText(d, 'en')} | Verified ${d.verified}`).join('\n')}
+`;
+writeOut('en/llms-full.txt', enLlmsFullTxt);
+
+const enFeedItems = [...enOpenRecords, ...enUpcomingRecords]
+  .sort((a, b) => (b.verified || '').localeCompare(a.verified || '') || (a.nextDate || '9999').localeCompare(b.nextDate || '9999'))
+  .slice(0, 60);
+const enFeedXml = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>${xmlEsc(SITE_NAME_EN)} — International Research Grants &amp; Fellowships</title>
+  <subtitle>${xmlEsc('Weekly-verified directory of international research grants, postdoctoral fellowships, and academic exchange calls')}</subtitle>
+  <id>${ORIGIN}/en/feed.xml</id>
+  <link href="${ORIGIN}/en/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="${ORIGIN}/en/" rel="alternate" type="text/html"/>
+  <updated>${xmlEsc(latestRunIso)}</updated>
+  <rights>Data licensed under CC BY-NC 4.0 (${LICENSE_URL_EN})</rights>
+  <author><name>${xmlEsc(SITE_NAME_EN)}</name><uri>${ORIGIN}/en/</uri></author>
+${enFeedItems.map(d => `  <entry>
+    <title>${xmlEsc(`${d.name} [${labelPhase(d.phase, 'en')}]`)}</title>
+    <id>${ORIGIN}/en/grant/${xmlEsc(d.id)}/</id>
+    <link href="${ORIGIN}/en/grant/${xmlEsc(d.id)}/" rel="alternate" type="text/html"/>
+    <updated>${xmlEsc(d.verified)}T00:00:00Z</updated>
+    <category term="${xmlEsc(labelCategory(d.category, 'en'))}"/>
+    <summary type="text">${xmlEsc(`${d.org} · ${labelScope(d, 'en')} · ${datesText(d, 'en')}. Funding: ${d.support} Eligibility: ${d.eligibility}`)}</summary>
+  </entry>`).join('\n')}
+</feed>
+`;
+writeOut('en/feed.xml', enFeedXml);
+
+const enIcsEvents = [];
+for (const d of enRecords) {
+  if (d.status === 'closed') continue;
+  if (d.opening && d.opening >= TODAY) {
+    enIcsEvents.push({
+      uid: `${d.id}-open-en@scigrantradar.com`,
+      date: d.opening,
+      summary: `[Opens] ${d.name}`,
+      desc: `${d.org} | ${labelScope(d, 'en')} | ${datesText(d, 'en')} | Details: ${ORIGIN}/en/grant/${d.id}/ | Official: ${d.sources[0].url}`,
+      url: `${ORIGIN}/en/grant/${d.id}/`,
+    });
+  }
+  if (d.closing && d.closing >= TODAY) {
+    enIcsEvents.push({
+      uid: `${d.id}-close-en@scigrantradar.com`,
+      date: d.closing,
+      summary: `[Deadline] ${d.name}`,
+      desc: `${d.org} | ${labelScope(d, 'en')} | ${datesText(d, 'en')} | Funding: ${d.support} | Details: ${ORIGIN}/en/grant/${d.id}/ | Official: ${d.sources[0].url}`,
+      url: `${ORIGIN}/en/grant/${d.id}/`,
+    });
+  }
+}
+enIcsEvents.sort((a, b) => a.date.localeCompare(b.date) || a.uid.localeCompare(b.uid));
+const enCalendarIcs = [
+  'BEGIN:VCALENDAR',
+  'VERSION:2.0',
+  'PRODID:-//SciGrant Radar//scigrantradar.com//EN',
+  'CALSCALE:GREGORIAN',
+  'METHOD:PUBLISH',
+  'X-WR-CALNAME:SciGrant Radar — International Research Grants',
+  'X-WR-CALDESC:Weekly-verified opening and closing dates for international research grants and postdoctoral fellowships',
+  'X-WR-TIMEZONE:UTC',
+  ...enIcsEvents.flatMap(ev => [
+    'BEGIN:VEVENT',
+    `UID:${ev.uid}`,
+    `DTSTAMP:${dtstamp}`,
+    `DTSTART;VALUE=DATE:${compactDate(ev.date)}`,
+    `DTEND;VALUE=DATE:${nextCalDay(ev.date)}`,
+    `SUMMARY:${icsEsc(ev.summary)}`,
+    `DESCRIPTION:${icsEsc(ev.desc)}`,
+    `URL:${ev.url}`,
+    'END:VEVENT',
+  ]),
+  'END:VCALENDAR',
+  '',
+].join('\r\n');
+writeOut('en/calendar.ics', enCalendarIcs);
 
 // ---------------------------------------------------------------------------
 // 6. Generate GEO & Machine-Readable Files: llms.txt, llms-full.txt, feed.xml, calendar.ics
@@ -1267,7 +1949,6 @@ ${records.filter(d => d.status === 'closed').map(d => `- [${d.name}](${ORIGIN}/g
 writeOut('llms-full.txt', llmsFullTxt);
 
 // Atom 1.0 feed (/feed.xml) — latest verified active opportunities
-const xmlEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const feedItems = [...openRecords, ...upcomingRecords]
   .sort((a, b) => (b.verified || '').localeCompare(a.verified || '') || (a.nextDate || '9999').localeCompare(b.nextDate || '9999'))
   .slice(0, 60);
@@ -1295,14 +1976,6 @@ ${feedItems.map(d => `  <entry>
 writeOut('feed.xml', feedXml);
 
 // iCalendar feed (/calendar.ics) — confirmed upcoming opens & deadlines
-const icsEsc = s => String(s ?? '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
-const compactDate = ymd => ymd.replaceAll('-', '');
-const nextCalDay = ymd => {
-  const dt = new Date(ymd + 'T00:00:00Z');
-  dt.setUTCDate(dt.getUTCDate() + 1);
-  return dt.toISOString().slice(0, 10).replaceAll('-', '');
-};
-const dtstamp = latestRunIso.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
 const icsEvents = [];
 for (const d of records) {
   if (d.status === 'closed') continue;
@@ -1416,7 +2089,7 @@ const preRenderedCards = openAndUpcoming.slice(0, 24).map(d =>
 ).join('');
 
 const relHref = p => p.replace(/^\//, '');
-const directoryHtml = `<section class="seo-directory" aria-labelledby="seo-directory-title"><div class="seo-directory-head"><div><span class="eyebrow">INDEX &amp; HUBS</span><h2 id="seo-directory-title">按专题、地区与职业阶段浏览</h2><p>共收录 ${records.length} 项经官方来源核验的机会（开放中 ${openRecords.length} · 待开放 ${upcomingRecords.length}），以下为可直接收藏或检索的专题目录页。</p></div></div><div class="seo-directory-groups"><div><h3>核心范围与日历</h3><ul>${hubLinks.scopes.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}<li><a href="deadlines/">月度截止日历<span>${hubLinks.deadlines.length}个月</span></a></li><li><a href="en/">English Guide<span>${overseasRecords.length}+</span></a></li></ul></div><div><h3>按机会类型</h3><ul>${hubLinks.categories.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>按国内省市</h3><ul>${hubLinks.regions.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>按境外目的地与阶段</h3><ul>${hubLinks.countries.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}${hubLinks.audiences.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>开放数据与订阅</h3><ul><li><a href="sources/">全部官方来源<span>${sourcesList.length}</span></a></li><li><a href="about/">核验方法与更新记录</a></li><li><a href="feed.xml">Atom 订阅</a></li><li><a href="calendar.ics">日历订阅 (.ics)</a></li><li><a href="llms.txt">AI 摘要 (llms.txt)</a></li></ul></div></div></section>`;
+const directoryHtml = `<section class="seo-directory" aria-labelledby="seo-directory-title"><div class="seo-directory-head"><div><span class="eyebrow">INDEX &amp; HUBS</span><h2 id="seo-directory-title">按专题、地区与职业阶段浏览</h2><p>共收录 ${records.length} 项经官方来源核验的机会（开放中 ${openRecords.length} · 待开放 ${upcomingRecords.length}），以下为可直接收藏或检索的专题目录页。</p></div></div><div class="seo-directory-groups"><div><h3>核心范围与日历</h3><ul>${hubLinks.scopes.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}<li><a href="deadlines/">月度截止日历<span>${hubLinks.deadlines.length}个月</span></a></li><li><a href="en/">English Radar<span>${enRecords.length}</span></a></li></ul></div><div><h3>按机会类型</h3><ul>${hubLinks.categories.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>按国内省市</h3><ul>${hubLinks.regions.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>按境外目的地与阶段</h3><ul>${hubLinks.countries.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}${hubLinks.audiences.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>开放数据与订阅</h3><ul><li><a href="sources/">全部官方来源<span>${sourcesList.length}</span></a></li><li><a href="about/">核验方法与更新记录</a></li><li><a href="feed.xml">Atom 订阅</a></li><li><a href="calendar.ics">日历订阅 (.ics)</a></li><li><a href="llms.txt">AI 摘要 (llms.txt)</a></li></ul></div></div></section>`;
 
 if (!SKIP_INDEX) {
   indexHtml = replaceBetween(indexHtml, '<!-- SEO:HEAD:START -->', '<!-- SEO:HEAD:END -->', headSnippet);
@@ -1453,7 +2126,7 @@ ${dedupedSitemapUrls.map(u => `  <url>
 writeOut('sitemap.xml', sitemapXml);
 
 console.log(`Built SEO & GEO assets for ${ORIGIN} (today=${TODAY}, lastRun=${latestRunDate}):`);
-console.log(`  - Grant detail pages: ${records.length} HTML + ${records.length} Markdown`);
+console.log(`  - Grant detail pages: ${records.length} ZH + ${enRecords.length} EN (HTML & Markdown)`);
 console.log(`  - Total sitemap URLs: ${dedupedSitemapUrls.length}`);
-console.log(`  - Calendar events:    ${icsEvents.length}`);
-console.log(`  - Atom feed entries:  ${feedItems.length}`);
+console.log(`  - Calendar events:    ${icsEvents.length} ZH + ${enIcsEvents.length} EN`);
+console.log(`  - Atom feed entries:  ${feedItems.length} ZH + ${enFeedItems.length} EN`);

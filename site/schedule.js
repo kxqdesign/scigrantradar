@@ -26,42 +26,66 @@ function withSchedule(d,today){
 }
 
 // Without a reference day the year is always written out, for text that will be read later.
-const dayLabel=(date,today)=>(today&&date.slice(0,4)===today.slice(0,4)?'':date.slice(0,4)+'/')+Number(date.slice(5,7))+'/'+Number(date.slice(8,10));
-const closeLabel=(d,today)=>dayLabel(d.closing,today)+(d.closeTime?' '+d.closeTime:'')+' 截止';
-function countdown(date,today,kind){
-  const days=dayGap(today,date);
+const _lang=(l)=>l||(typeof SITE_LANG!=='undefined'?SITE_LANG:'zh');
+const _enMonths=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dayLabel(date,today,lang){
+  if(_lang(lang)==='en'){
+    const m=_enMonths[Number(date.slice(5,7))-1],d=Number(date.slice(8,10)),y=date.slice(0,4);
+    return today&&y===today.slice(0,4)?m+' '+d:m+' '+d+', '+y;
+  }
+  return (today&&date.slice(0,4)===today.slice(0,4)?'':date.slice(0,4)+'/')+Number(date.slice(5,7))+'/'+Number(date.slice(8,10));
+}
+function closeLabel(d,today,lang){
+  const l=_lang(lang);
+  if(l==='en')return 'Closes '+dayLabel(d.closing,today,'en')+(d.closeTime?' '+d.closeTime:'');
+  return dayLabel(d.closing,today)+(d.closeTime?' '+d.closeTime:'')+' 截止';
+}
+function countdown(date,today,kind,lang){
+  const days=dayGap(today,date),l=_lang(lang);
+  if(l==='en'){
+    if(days===0)return 'today';
+    if(days>COUNT_DAYS){const m=Math.round(days/30);return 'in ~'+m+(m===1?' month':' months')}
+    if(kind==='opening')return 'in '+days+(days===1?' day':' days');
+    return days+(days===1?' day left':' days left');
+  }
   if(days===0)return '今天';
   if(days>COUNT_DAYS)return '约 '+Math.round(days/30)+' 个月后';
   return kind==='opening'?days+' 天后':'还剩 '+days+' 天';
 }
-function windowLabel(d,today){
-  const sameYear=d.opening.slice(0,4)===d.closing.slice(0,4);
+function windowLabel(d,today,lang){
+  const l=_lang(lang),sameYear=d.opening.slice(0,4)===d.closing.slice(0,4);
+  if(l==='en'){
+    const end=sameYear?_enMonths[Number(d.closing.slice(5,7))-1]+' '+Number(d.closing.slice(8,10)):dayLabel(d.closing,today,'en');
+    return dayLabel(d.opening,today,'en')+' – '+end+' · '+dayGap(d.opening,d.closing)+'-day window';
+  }
   const end=sameYear?Number(d.closing.slice(5,7))+'/'+Number(d.closing.slice(8,10)):dayLabel(d.closing,today);
   return dayLabel(d.opening,today)+' – '+end+' · 窗口 '+dayGap(d.opening,d.closing)+' 天';
 }
 
 // The dates of a record as opening → closing. `next` marks the date to act on, `arrow` a link to the following
 // part, `urgent` what needs action now, and `relative` wording that is only true today.
-function dateParts(d,today){
+function dateParts(d,today,lang){
+  const l=_lang(lang),en=l==='en';
   const stored=[{text:d.dateLabel}];
   if(d.phase==='verify')return stored;
-  if(d.phase==='closed')return d.closing?[{text:d.opening?windowLabel(d,today):dayLabel(d.closing,today)}]:stored;
+  if(d.phase==='closed')return d.closing?[{text:d.opening?windowLabel(d,today,l):dayLabel(d.closing,today,l)}]:stored;
   if(d.phase==='upcoming'){
-    if(d.opening)return [{text:dayLabel(d.opening,today)+' 开放',next:true,arrow:!!(d.closing||d.capped)},d.closing?{text:closeLabel(d,today)}:d.capped?{text:'满额即止'}:null,{text:countdown(d.opening,today,'opening'),relative:true}].filter(Boolean);
-    return d.closing?[{text:'开放日待公布',arrow:true},{text:closeLabel(d,today),next:true},{text:countdown(d.closing,today,'closing'),relative:true}]:stored;
+    if(d.opening)return [{text:en?'Opens '+dayLabel(d.opening,today,l):dayLabel(d.opening,today,l)+' 开放',next:true,arrow:!!(d.closing||d.capped)},d.closing?{text:closeLabel(d,today,l)}:d.capped?{text:en?'Closes when full':'满额即止'}:null,{text:countdown(d.opening,today,'opening',l),relative:true}].filter(Boolean);
+    return d.closing?[{text:en?'Opening date TBA':'开放日待公布',arrow:true},{text:closeLabel(d,today,l),next:true},{text:countdown(d.closing,today,'closing',l),relative:true}]:stored;
   }
-  const opened=d.opening?[{text:dayLabel(d.opening,today)+' 已开放',arrow:true}]:[];
+  const opened=d.opening?[{text:en?'Opened '+dayLabel(d.opening,today,l):dayLabel(d.opening,today,l)+' 已开放',arrow:true}]:[];
   const urgent=d.phase==='soon';
-  if(d.closing)return [...opened,{text:closeLabel(d,today),next:true,urgent},{text:countdown(d.closing,today,'closing'),relative:true,urgent}];
-  if(d.capped)return [...opened,{text:'满额即止',next:true,urgent:true},{text:'尽快',relative:true,urgent:true}];
-  return d.opening?[...opened,{text:'无固定截止'}]:stored;
+  if(d.closing)return [...opened,{text:closeLabel(d,today,l),next:true,urgent},{text:countdown(d.closing,today,'closing',l),relative:true,urgent}];
+  if(d.capped)return [...opened,{text:en?'Closes when full':'满额即止',next:true,urgent:true},{text:en?'Apply early':'尽快',relative:true,urgent:true}];
+  return d.opening?[...opened,{text:en?'No fixed deadline':'无固定截止'}]:stored;
 }
 // The status row beside the phase badge. Each part stays on one line, so a narrow column wraps between dates.
-function statusLine(d,today){
-  return dateParts(d,today).map(p=>'<span class="seg'+(p.urgent?' date-urgent':'')+'">'+(p.relative?'· ':'')+(p.next?'<strong>'+safeText(p.text)+'</strong>':safeText(p.text))+(p.arrow?' <span aria-hidden="true">→</span>':'')+'</span>').join(' ');
+function statusLine(d,today,lang){
+  return dateParts(d,today,lang).map(p=>'<span class="seg'+(p.urgent?' date-urgent':'')+'">'+(p.relative?'· ':'')+(p.next?'<strong>'+safeText(p.text)+'</strong>':safeText(p.text))+(p.arrow?' <span aria-hidden="true">→</span>':'')+'</span>').join(' ');
 }
 // The same dates as plain text that stays true after today: full years, no countdown.
-function datesText(d){
-  const text=dateParts(d,null).filter(p=>!p.relative).map(p=>p.text+(p.arrow?' →':'')).join(' ');
-  return d.phase==='closed'&&d.closing?'已截止 · '+text:text;
+function datesText(d,lang){
+  const l=_lang(lang);
+  const text=dateParts(d,null,l).filter(p=>!p.relative).map(p=>p.text+(p.arrow?' →':'')).join(' ');
+  return d.phase==='closed'&&d.closing?(l==='en'?'Closed · ':'已截止 · ')+text:text;
 }
