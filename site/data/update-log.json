@@ -1,6 +1,579 @@
 {
   "runs": [
     {
+      "id": "research-2026-12-04-coverage",
+      "kind": "research",
+      "date": "2026-12-04",
+      "at": "2026-12-04T12:18:05.000Z",
+      "outcome": "partial",
+      "summary": "补齐科研重镇与北美、澳新、日本覆盖：按官方通知逐条核对日期与资格后新增47条（广东11条、美国8条、江苏6条、日本6条、山东5条、上海3条、澳大利亚3条、北京2条、福建1条、多国1条、加拿大1条）。已截止项目保留最近一轮的官方日期，供年度规划参考，未推断下一轮日期。无法读取原文或日期未核实的候选项目列入问题，未收录。本次只核对新增记录，未复核既有记录。",
+      "added": 47,
+      "updated": 0,
+      "checkedIds": [
+        "beijing-sci-tech-nova-2026",
+        "beijing-nsf-batch4-2026",
+        "shanghai-partner-research-2026",
+        "shanghai-oriental-talent-sci-2026",
+        "shanghai-explorer-batch2-2026",
+        "guangdong-nsf-distinguished-young-2027",
+        "guangdong-nsf-excellent-young-2027",
+        "guangdong-regional-joint-youth-2026",
+        "guangdong-enterprise-joint-health-2026-b2",
+        "guangdong-keystone-2027",
+        "guangdong-soft-science-2027",
+        "guangdong-yuegang-joint-2026",
+        "guangdong-yueao-joint-2027",
+        "guangdong-lingnan-tcm-2027",
+        "guangdong-overseas-master-2027",
+        "guangzhou-university-research-2026",
+        "jiangsu-intl-sci-coop-2026",
+        "jiangsu-frontier-tech-2026",
+        "jiangsu-gov-scholarship-2026",
+        "jiangsu-univ-innovation-team-2026",
+        "jiangsu-higher-edu-society-15th-2026",
+        "changzhou-basic-research-2026",
+        "shandong-nsf-2026",
+        "shandong-nsf-major-basic-2026",
+        "shandong-nsf-joint-2026",
+        "shandong-overseas-yq-2026",
+        "fujian-nsf-2026",
+        "qingdao-nsf-key-2026",
+        "nsf-grfp-2026",
+        "nsf-career-2027",
+        "nsf-prfb-2026",
+        "lsrf-postdoctoral-2026",
+        "hhwf-research-fellowship-2026",
+        "damon-runyon-fellowship-2026",
+        "sloan-research-fellowships-2027",
+        "schmidt-science-fellows-2027",
+        "cpra-2026",
+        "simons-dissertation-fellowship-math-2027",
+        "arc-decra-2027",
+        "arc-future-fellowships-2027",
+        "nhmrc-investigator-grants-2027",
+        "riken-spdr-2027",
+        "jsps-research-fellowships-young-scientists-fy2027",
+        "jsps-postdoc-short-term-pe-2027-round2",
+        "jsps-invitational-long-term-2027",
+        "jst-presto-2026",
+        "jst-act-x-2026"
+      ],
+      "checkedSources": [
+        {
+          "url": "https://www.ncsti.gov.cn/kjdt/tzgg/202604/t20260409_243391.html",
+          "label": "北京市高创计划 · 科技新星（2026年度） · 国际科技创新中心网转载北京市科委、中关村管委会通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.ncsti.gov.cn/kjdt/tzgg/202610/t20261008_257747.html",
+          "label": "北京市自然科学基金 · 2026年第四批（联合基金储备项目） · 国际科技创新中心网转载北京市自然科学基金第四批通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://stcsm.sh.gov.cn/zwgk/kyjhxm/xmsb/20260120/95740ff6f1c64d728f0c1ae1cf47f03c.html",
+          "label": "上海伙伴科研计划（2026年度） · 上海市科委2026年度上海伙伴科研计划申报指南",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/cmsres/55/5568bc45e5b547dd8b9049450b95649e/af416e81886c49f2652ed4271d592263.pdf",
+          "label": "上海市东方英才计划 · 拔尖、青年项目（科技平台，2026年） · 上海市科委沪科〔2026〕168号通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://stcsm.sh.gov.cn/zwgk/kyjhxm/xmsb/20260828/14ffb521b3314d59b370e2087e73235e.html",
+          "label": "上海市基础研究计划 · 探索者计划（2026年第二批） · 上海市科委探索者计划（第二批）申报指南",
+          "result": "checked"
+        },
+        {
+          "url": "http://gdstc.gd.gov.cn/zwgk_n/tzgg/content/post_4891688.html",
+          "label": "广东省自然科学基金 · 杰出青年项目 2027 · 省基金委2026年省基金项目申报通知（省科技厅）",
+          "result": "checked"
+        },
+        {
+          "url": "http://gdstc.gd.gov.cn/attachment/0/612/612421/4891688.pdf",
+          "label": "广东省自然科学基金 · 杰出青年项目 2027 · 2027年度省自然科学基金申报指南（附件1）",
+          "result": "checked"
+        },
+        {
+          "url": "http://gdstc.gd.gov.cn/attachment/0/612/612426/4891688.pdf",
+          "label": "广东省区域联合基金（粤穗等）· 青年基金项目 2026 · 粤穗联合基金申报指南（附件2）",
+          "result": "checked"
+        },
+        {
+          "url": "http://gdstc.gd.gov.cn/zwgk_n/tzgg/content/post_4955299.html",
+          "label": "广东省企业联合基金（公共卫生与医药健康）· 第二批 2026 · 省基金委第二批企业联合基金申报通知（省科技厅）",
+          "result": "checked"
+        },
+        {
+          "url": "http://gdstc.gd.gov.cn/zwgk_n/tzgg/content/post_4944022.html",
+          "label": "广东省基础与应用基础研究重大项目（基石）2027 · 省科技厅2027年度基石项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://gdstc.gd.gov.cn/zwgk_n/tzgg/content/post_4932473.html",
+          "label": "广东省软科学研究计划项目 2027 · 省科技厅2027年度软科学研究计划申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://gdstc.gd.gov.cn/zwgk_n/tzgg/content/post_4965475.html",
+          "label": "粤港科技创新联合资助专题 2026 · 省科技厅2026年度粤港联合资助专题申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://gdstc.gd.gov.cn/zwgk_n/tzgg/content/post_4957102.html",
+          "label": "粤澳科技创新联合资助专题 2027 · 省科技厅2027年度粤澳联合资助专题申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://gdstc.gd.gov.cn/zwgk_n/tzgg/content/post_4986393.html",
+          "label": "广东省重点领域研发计划 · 岭南中医药现代化专项 2027 · 省科技厅2027年度岭南中医药现代化专项通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://gdstc.gd.gov.cn/zwgk_n/tzgg/content/post_4915017.html",
+          "label": "广东省海外名师项目 2027 · 省科技厅2027年海外名师项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://jyj.gz.gov.cn/yw/tzgg/content/post_10845640.html",
+          "label": "广州市教育局高校科研项目 2026 · 广州市教育局关于申报2026年高校科研项目的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kxjst.jiangsu.gov.cn/module/download/downfile.jsp?classid=0&filename=0ceeb526388a4199ab0a2c9544110cd6.pdf",
+          "label": "江苏省国际科技合作/港澳台科技合作计划 · 2026年度 · 苏科资发〔2026〕26号通知正文",
+          "result": "checked"
+        },
+        {
+          "url": "https://kxjst.jiangsu.gov.cn/art/2026/4/1/art_82540_11752537.html",
+          "label": "江苏省国际科技合作/港澳台科技合作计划 · 2026年度 · 江苏省科技厅申报通知（通知公告页）",
+          "result": "checked"
+        },
+        {
+          "url": "https://kxjst.jiangsu.gov.cn/art/2026/3/4/art_82540_11735543.html",
+          "label": "江苏省前沿技术研发计划 · 2026年度 · 江苏省科技厅申报通知（通知公告页）",
+          "result": "checked"
+        },
+        {
+          "url": "https://kxjst.jiangsu.gov.cn/module/download/downfile.jsp?classid=0&filename=ecfc0669255c4547bd0910f9bc7eee12.pdf",
+          "label": "江苏省前沿技术研发计划 · 2026年度 · 苏科资发〔2026〕19号通知正文",
+          "result": "checked"
+        },
+        {
+          "url": "https://jyt.jiangsu.gov.cn/module/download/downfile.jsp?classid=0&filename=12648fa4d49343e8ab052cb194d1fbed.docx",
+          "label": "江苏政府留学奖学金 · 2026年度 · 2026年度申请简章",
+          "result": "checked"
+        },
+        {
+          "url": "https://jyt.jiangsu.gov.cn/art/2026/2/28/art_58320_11733690.html",
+          "label": "江苏政府留学奖学金 · 2026年度 · 江苏省教育厅申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjc.njfu.edu.cn/DFS//file/2026/05/09/20260509141726656apf29n.pdf",
+          "label": "江苏高校优秀科技创新团队 · 2026年度 · 省教育厅通知（南京林业大学科研院转载）",
+          "result": "checked"
+        },
+        {
+          "url": "https://jkc.nhjcxy.edu.cn/rootfiles/2026/07/13/1785371174787536-1785371174837950.pdf",
+          "label": "江苏省高等教育学会“十五五”高等教育科学研究规划课题 · 学会通知（高校转载）",
+          "result": "checked"
+        },
+        {
+          "url": "https://iimt.cczu.edu.cn/_upload/article/files/66/cf/d34982dd443fadb6643895fc49a6/fa8ee5aa-6fe2-479c-9f00-98c2fcb0d0b0.pdf",
+          "label": "常州市科技计划 · 基础研究专项 2026 · 常州市科技局通知（常科发〔2026〕21号，常州大学转载）",
+          "result": "checked"
+        },
+        {
+          "url": "http://kjt.shandong.gov.cn/art/2026/1/20/art_13360_10323363.html",
+          "label": "山东省自然科学基金项目（集中申报）· 2026 年度 · 山东省科学技术厅：关于集中申报2026年度山东省自然科学基金项目的通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://kjt.shandong.gov.cn/art/2026/4/21/art_13360_10324851.html",
+          "label": "山东省自然科学基金重大基础研究项目 · 2026 年度 · 山东省科学技术厅：关于组织开展2026年度山东省自然科学基金重大基础研究项目申报的通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://kjt.shandong.gov.cn/art/2026/4/21/art_13360_10324852.html",
+          "label": "山东省自然科学基金创新发展联合基金项目 · 2026 年度 · 山东省科学技术厅：关于组织开展2026年度山东省自然科学基金创新发展联合基金项目申报的通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://kjt.shandong.gov.cn/art/2026/4/29/art_13360_10324938.html",
+          "label": "山东省优秀青年科学基金项目（海外）· 2026 · 山东省科学技术厅：关于组织申报2026年度山东省优秀青年科学基金项目（海外）的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.fujian.gov.cn/xxgk/ghjhlm/ndjh/202511/t20251117_7034789.htm",
+          "label": "福建省自然科学基金项目 · 2026 年度 · 福建省科学技术厅：关于组织申报2026年度第一批省科技计划和奖补项目的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kyb.xujc.com/_upload/article/files/74/e5/852a51f74bc28dbb66f0493457ca/0f3677b4-6ab0-4876-8ffc-173f2959c9fd.docx",
+          "label": "福建省自然科学基金项目 · 2026 年度 · 徐州工程学院科研处转载的申报指南",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.fj.gov.cn/xxgk/tzgg/202605/t20260508_7145696.htm",
+          "label": "福建省自然科学基金项目 · 2026 年度 · 福建省财政厅、科技厅：安排2026年度省自然科学基金计划项目和经费的通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://ocean.upc.edu.cn/_upload/article/files/08/84/49ee070248fe9278fca35b4e0ffa/1d8d7b08-aa73-4cd3-9c9d-965d1e816a40.doc",
+          "label": "青岛市自然科学基金重点项目 · 2026 年度 · 青岛市科学技术局通知（中国石油大学（华东）转载）",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program/nsf26-526/solicitation",
+          "label": "NSF Graduate Research Fellowship Program (GRFP) · 2026 competition · NSF 26-526 征集通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.nsf.gov/funding/opportunities/career-faculty-early-career-development-program/nsf22-586/solicitation",
+          "label": "NSF Faculty Early Career Development Program (CAREER) · 2027 · NSF 22-586 征集通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.nsf.gov/funding/opportunities/career-faculty-early-career-development-program",
+          "label": "NSF Faculty Early Career Development Program (CAREER) · 2027 · NSF CAREER 官方项目页",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.nsf.gov/funding/opportunities/prfb-postdoctoral-research-fellowships-biology/nsf26-504/solicitation",
+          "label": "NSF Postdoctoral Research Fellowships in Biology (PRFB) · 2026 · NSF 26-504 征集通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.lsrf.org/apply/",
+          "label": "Life Sciences Research Foundation (LSRF) Postdoctoral Fellowships · 2026 · LSRF 申请指南",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.lsrf.org/",
+          "label": "Life Sciences Research Foundation (LSRF) Postdoctoral Fellowships · 2026 · LSRF 官方首页",
+          "result": "checked"
+        },
+        {
+          "url": "https://hhwf.org/research-fellowship/",
+          "label": "Helen Hay Whitney Foundation Postdoctoral Research Fellowship · 2026 · HHWF 研究奖学金页",
+          "result": "checked"
+        },
+        {
+          "url": "https://hhwf.org/important-dates/",
+          "label": "Helen Hay Whitney Foundation Postdoctoral Research Fellowship · 2026 · HHWF 重要日期",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.damonrunyon.org/for-scientists/application-guidelines/fellowship",
+          "label": "Damon Runyon Fellowship Award · 2026 · Damon Runyon 申请指南",
+          "result": "checked"
+        },
+        {
+          "url": "https://sloan.org/fellowships",
+          "label": "Sloan Research Fellowships · 2027 · 斯隆研究奖官方页",
+          "result": "checked"
+        },
+        {
+          "url": "https://schmidtsciencefellows.org/selection/who-can-apply/",
+          "label": "Schmidt Science Fellows · 2027 cohort · Schmidt Science Fellows 申请资格",
+          "result": "checked"
+        },
+        {
+          "url": "https://schmidtsciencefellows.org/selection/how-to-apply/",
+          "label": "Schmidt Science Fellows · 2027 cohort · Schmidt Science Fellows 申请流程",
+          "result": "checked"
+        },
+        {
+          "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-postdoctoral-research-award-program",
+          "label": "Canada Postdoctoral Research Award (CPRA) · 2026 · NSERC CPRA 项目页",
+          "result": "checked"
+        },
+        {
+          "url": "https://sshrc-crsh.canada.ca/en/funding/opportunities/canada-postdoctoral-research-award-program.aspx",
+          "label": "Canada Postdoctoral Research Award (CPRA) · 2026 · SSHRC CPRA 项目页",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.simonsfoundation.org/funding/simons-dissertation-fellowship-in-mathematics-request-for-applications-2027/",
+          "label": "Simons Dissertation Fellowship in Mathematics · 2027 · 西蒙斯博士论文奖学金 2027 征集页",
+          "result": "checked"
+        },
+        {
+          "url": "https://research-support.uq.edu.au/node/1974",
+          "label": "Discovery Early Career Researcher Award (DECRA) · DE27 · 昆士兰大学研究办公室：DECRA 2027 关键日期",
+          "result": "checked"
+        },
+        {
+          "url": "https://research-support.uq.edu.au/node/2159",
+          "label": "Future Fellowships · FT27 · 昆士兰大学研究办公室：Future Fellowships 2027 关键日期",
+          "result": "checked"
+        },
+        {
+          "url": "https://research-support.uq.edu.au/resources-and-support/research-office/research-grants/funding-schemes/national-health-and-medical-research-council/nhmrc-investigator-grants",
+          "label": "Investigator Grants · 2027 round (funding from 2028) · 昆士兰大学研究办公室：Investigator Grants 2027 关键日期",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.riken.jp/en/careers/programs/spdr/career2027/",
+          "label": "RIKEN Special Postdoctoral Researcher (SPDR) Program · FY2027 · RIKEN FY2027 SPDR 招募公告",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jsps.go.jp/english/e-pd/index.html",
+          "label": "JSPS Research Fellowships for Young Scientists (DC/PD) · FY2027 · JSPS 青年学者研究奖励金",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jsps.go.jp/english/e-fellow/e-oubei-s/index.html",
+          "label": "JSPS Postdoctoral Fellowships for Research in Japan (Short-term, PE) · FY2027 Round 2 · JSPS Short-term (PE) 项目说明",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jsps.go.jp/english/e-fellow/e-oubei-s/appliguidelines.html",
+          "label": "JSPS Postdoctoral Fellowships for Research in Japan (Short-term, PE) · FY2027 Round 2 · JSPS Short-term (PE) 申请日程",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jsps.go.jp/english/e-inv/how.html",
+          "label": "JSPS Invitational Fellowships for Research in Japan · Long-term FY2027 · JSPS Invitational Fellowships 项目说明",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jsps.go.jp/english/e-inv/application/index.html",
+          "label": "JSPS Invitational Fellowships for Research in Japan · Long-term FY2027 · JSPS Invitational Fellowships 申请日程",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jst.go.jp/kisoken/presto/en/about/index.html",
+          "label": "JST PRESTO (Strategic Basic Research Programs) · FY2026 Call · JST PRESTO 项目说明",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jst.go.jp/kisoken/boshuu/teian-en.html",
+          "label": "JST PRESTO (Strategic Basic Research Programs) · FY2026 Call · JST 战略基础研究征集页面",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.jst.go.jp/kisoken/act-x/en/about/index.html",
+          "label": "JST ACT-X (Strategic Basic Research Programs) · FY2026 Call · JST ACT-X 项目说明",
+          "result": "checked"
+        }
+      ],
+      "issues": [
+        {
+          "url": "https://www.sh-italent.com",
+          "label": "上海市白玉兰人才计划浦江项目 2026",
+          "message": "仅在高校转载页见到指南发布日期（7月1日），未取得可抓取的官方原文及填报起止时间，未收录。"
+        },
+        {
+          "url": "https://postdocs.pku.edu.cn/docs/2026-03/9e7072d7768a48be88092775176c236a.docx",
+          "label": "北京市博士后工作经费资助 2026",
+          "message": "主要面向设站单位，通知未载明申报截止日期，且仅有高校转载，未收录。"
+        },
+        {
+          "url": "https://edu.sh.gov.cn/",
+          "label": "上海市教育科学研究项目（2027年度）",
+          "message": "未能读取通知正文及日期，无法核实，未收录。"
+        },
+        {
+          "url": "https://stcsm.sh.gov.cn/",
+          "label": "上海市软科学研究项目 2026",
+          "message": "已立项（沪科〔2026〕219号），申报期原文未读取到，未收录。"
+        },
+        {
+          "url": "https://kw.beijing.gov.cn/",
+          "label": "北京市科技新星官方原页面",
+          "message": "官网原文未检索到，收录依据为国际科技创新中心网转载，下一轮通知未发布。"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/",
+          "label": "深圳市科技创新局（优秀青年/杰出青年/重点/青年项目）",
+          "message": "官网及附件对自动抓取返回521错误，无法逐字核验受理日期，未收录；搜索可见2026年度青年项目（A/B/C及海外类）和重点项目（第一批）指南已发布。"
+        },
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_12641341.html",
+          "label": "深圳市博士后资助（优秀博士后留深资助、在站生活补助）",
+          "message": "深圳市政府网站对自动抓取出现SSL握手错误，且为常年直接申领，未找到可核验的日期，未收录。"
+        },
+        {
+          "url": "https://sz.sjtu.edu.cn/uploads/file/20260522/e9a09b01fabf545ec89418745805c8fc.pdf",
+          "label": "深圳市哲学社会科学规划2026年度课题",
+          "message": "仅找到高校转载的课题指南，未见官方通知中的申报起止日期，未收录。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/zwgk/zdly/kjglhxmjf/kjjhgl/sbzn/",
+          "label": "广州市基础与应用基础研究专题（2026）",
+          "message": "广州市科技局列表中最新的基础研究专题指南为2025年度，未发现2026年度通知；广州市博士后资助为常年或单位类申报，未收录。"
+        },
+        {
+          "url": "https://gdstc.gd.gov.cn/zwgk_n/tzgg/index.html",
+          "label": "广东省博士后、珠江人才计划、教育科学规划、哲学社科规划",
+          "message": "省科技厅通知公告中无相关项目；省人社厅、省社科联、省教育厅页面未检索到可核验的当前轮次通知，未收录。"
+        },
+        {
+          "url": "https://hr.zju.edu.cn/_upload/article/files/6b/9d/8f4419044462948d54cf5f65e73c/23433300-955c-40c0-b45b-0def4418f148.pdf",
+          "label": "浙江省博士后科研项目择优资助 2026（省厅通知PDF）",
+          "message": "PDF 由 OFD 转换，字体无法解码，机器无法读取；搜索摘要称省级截止日期为2026年6月12日，未能核实，因此记录中日期留空，仅用浙江大学转发页核验名称和资助标准。"
+        },
+        {
+          "url": "https://rlsbt.zj.gov.cn/",
+          "label": "浙江省人社厅 / 科技厅 / 教育厅官网",
+          "message": "rlsbt.zj.gov.cn、kjt.zj.gov.cn、jyt.zj.gov.cn 对脚本访问重置连接，无法核实浙江省科技计划、软科学、“万人计划”青年拔尖人才等通知，未收录。"
+        },
+        {
+          "url": "https://kxjst.jiangsu.gov.cn/art/2026/8/26/art_82540_11820873.html",
+          "label": "中国长三角（江苏）—新加坡产业创新合作计划第五轮",
+          "message": "要求双方牵头单位均为企业（截止2026年10月12日），不面向科研人员个人或高校牵头，未收录。"
+        },
+        {
+          "url": "https://kxjst.jiangsu.gov.cn/col/col82540/index.html",
+          "label": "江苏省前沿技术研发计划分指南（现代农业/社会发展/卫生健康）",
+          "message": "为企业牵头的分指南，与已收录的总指南同属一个计划，未单列。"
+        },
+        {
+          "url": "https://jshrss.jiangsu.gov.cn/col/col77278/index.html",
+          "label": "江苏省“双创计划”“333工程”博士后创新实践基地",
+          "message": "2026年度未在省人社厅通知列表中找到双创、333工程个人申报通知；创新实践基地为单位申报，未收录。"
+        },
+        {
+          "url": "https://jyt.jiangsu.gov.cn/col/col58320/index.html",
+          "label": "江苏省高校哲学社会科学研究项目 / 教育科学规划课题",
+          "message": "2026年度通知在省教育厅公开列表和搜索中均未找到，未收录。"
+        },
+        {
+          "url": "https://www.js-skl.org.cn/pic/file/260609/233905_592.pdf",
+          "label": "江苏省社科应用研究精品工程 2026",
+          "message": "省社科联网站证书无效，无法抓取，未收录。"
+        },
+        {
+          "url": "https://kjj.nantong.gov.cn/ntskjj/upload/d5649bdd-d5e4-4c86-a857-a387c91fca70.pdf",
+          "label": "南通、无锡、温州市基础研究项目",
+          "message": "南通附件被拒绝访问，未找到无锡和温州2026年度通知，未收录。"
+        },
+        {
+          "url": "https://hr.zju.edu.cn/postdoctor/2026/0427/c29117a3156310/page.htm",
+          "label": "浙江省博士后科研项目择优资助 2026",
+          "message": "省人社厅通知PDF无法机器读取，只核实到浙江大学校内截止日期，省级截止日期未核实，未收录。"
+        },
+        {
+          "url": "https://kjj.cq.gov.cn/zwxx_176/tzgg/202602/t20260224_15448334.html",
+          "label": "重庆市自然科学基金2026年度（面上/博士直通车/杰出青年）",
+          "message": "重庆市科技局和市政府网站从本环境访问超时，无法读取原文核对日期。检索摘要称申报于2026年2月启动、3月31日18时截止、9月9日至16日拟立项公示，均未经官方页面核实，故未收录。"
+        },
+        {
+          "url": "https://kjj.cq.gov.cn/zwxx_176/tzgg/",
+          "label": "重庆市科技局通知公告（联合基金、博士后科研项目特别资助、社科规划）",
+          "message": "同上无法访问；重庆市博士后和社科规划办通知也未检索到可读原文，重庆暂无记录。"
+        },
+        {
+          "url": "https://sdsk.sdxc.gov.cn/show/1453.html",
+          "label": "2026年山东省社会科学规划年度项目申报公告",
+          "message": "山东社科规划网多次返回502；检索摘要称系统6月22日至7月6日17时开放，未经核实，未收录。可稍后重试，专项公告为 show/1461.html。"
+        },
+        {
+          "url": "http://hrss.shandong.gov.cn/articles/ch00330/202603/dc8d409a-5436-40e5-85dc-b9a39a936253.shtml",
+          "label": "2026年度山东省博士后创新项目申报通知",
+          "message": "省人社厅网站返回403；省科技厅仅有6月18日的拟立项公示，不含申报日期。检索摘要称系统3月16日至4月7日17时开放，未核实，未收录。"
+        },
+        {
+          "url": "https://kjt.fujian.gov.cn/xxgk/tzgg/",
+          "label": "福建省社科规划、博士后科研资助；厦门、福州市级基金",
+          "message": "未检索到福建省社科规划办、省人社厅博士后资助、厦门（sti.xm.gov.cn 访问超时）和福州市级基金的2026年可读官方通知，未收录。"
+        },
+        {
+          "url": "https://kjt.shandong.gov.cn/",
+          "label": "四川/成都补充",
+          "message": "现有8条四川记录已覆盖省自然科学基金、人才专项、软科学、社科和成都社科，未发现需要补充的重要缺口，未新增四川记录。"
+        },
+        {
+          "url": "https://grants.nih.gov/",
+          "label": "NIH K99/R00、F32",
+          "message": "grants.nih.gov 与 NIH 研究培训页对自动抓取返回 403，无法核实日期，未收录。"
+        },
+        {
+          "url": "https://www.hhmi.org/",
+          "label": "HHMI Hanna H. Gray Fellows",
+          "message": "hhmi.org 对自动抓取返回 403，无法核实，未收录。"
+        },
+        {
+          "url": "https://www.jccfund.org",
+          "label": "Jane Coffin Childs Fund",
+          "message": "官方站点对抓取返回 403，仅有第三方高校页面，未收录。"
+        },
+        {
+          "url": "https://foreign.fulbrightonline.org",
+          "label": "Fulbright Visiting Scholar / Foreign Student",
+          "message": "外国申请人须经各国富布赖特委员会或使馆申请，截止日期因国别而异，无统一官方日期，未收录。"
+        },
+        {
+          "url": "https://www.nsf.gov/funding/opportunities/mps-ascend-mathematical-physical-sciences-ascending-postdoctoral",
+          "label": "NSF MPS-Ascend / MSPRF",
+          "message": "检索到的 MPS-Ascend 征集通知（NSF 23-501）已归档；MSPRF 未找到可抓取的现行 NSF 通知，均未收录。"
+        },
+        {
+          "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-postdoctoral-research-award-program",
+          "label": "Banting / NSERC / SSHRC / CIHR 博士后奖学金",
+          "message": "这些项目已被 CPRA 取代（官方页注明已获博士后奖者含 Banting 不得申请），以 CPRA 单条记录收录，未单独收录。"
+        },
+        {
+          "url": "https://vanier.gc.ca/en/home-accueil.html",
+          "label": "Vanier 加拿大研究生奖学金",
+          "message": "检索结果称已停止接收申请并由 CGRS-D 取代，未收录；Simons 其他项目与 Sloan 之外的 Simons Investigators 亦未核实。"
+        },
+        {
+          "url": "https://www.mbie.govt.nz/science-and-technology/science-and-innovation/funding-information-and-opportunities/investment-funds/transition-research-fund-2027/talent-development-call-for-proposals",
+          "label": "NZ Transition Research Fund 2027（取代 Marsden）",
+          "message": "搜索显示 Talent Development 2026年11月18日至2027年2月3日中午开放、Programmes 2027年3月3日、Projects 2027年4月28日截止，Marsden 2027 轮已被取代；但 MBIE、Gazette、Royal Society NZ、Otago 对自动抓取返回 403/Incapsula，无法机读验证，未收录。"
+        },
+        {
+          "url": "https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities/marsden/",
+          "label": "Marsden Fund / Rutherford Discovery Fellowships / Royal Society Te Apārangi",
+          "message": "官网 403，无法验证；检索称 Rutherford 已于2024年停止、由 Tāwhia te Mana Research Fellowships 取代。均未收录。"
+        },
+        {
+          "url": "https://www.arc.gov.au/funding-research/funding-schemes/discovery-program/discovery-early-career-researcher-award-decra",
+          "label": "ARC / NHMRC 官网",
+          "message": "arc.gov.au 与 nhmrc.gov.au 从本网络连接超时，澳大利亚记录改用昆士兰大学研究办公室页面作为可机读来源并在 sourceNote 说明；建议维护者复核 ARC/NHMRC 官方日期（尤其 DP28 与 Laureate 的预估日期）。"
+        },
+        {
+          "url": "https://www.riken.jp/en/careers/programs/ipa/",
+          "label": "RIKEN International Program Associate (IPA)",
+          "message": "页面无申请日期，需通过合作大学申请，未收录。"
+        },
+        {
+          "url": "https://www.jsps.go.jp/j-plaza/bridge/shinsei.html",
+          "label": "JSPS BRIDGE Fellowship",
+          "message": "截止日期因各校友会而异，无统一官方日期，未收录。"
+        },
+        {
+          "url": "https://www.studyinjapan.go.jp/",
+          "label": "MEXT 奖学金",
+          "message": "面向学生，各使领馆日期不同，未核实，未收录。"
+        },
+        {
+          "url": "https://www.jsps.go.jp/english/e-fellow/e-ippan/",
+          "label": "JSPS Postdoctoral Fellowships (Standard)",
+          "message": "现有记录 jsps-standard-2027 已覆盖，未重复。"
+        },
+        {
+          "url": "https://www.australiaawards.gov.au/",
+          "label": "Australia Awards / Endeavour",
+          "message": "面向学生/奖学金，未核实，未收录。"
+        },
+        {
+          "url": "https://arc.gov.au/funding-research/scheme-calendar",
+          "label": "ARC Laureate Fellowships 2027",
+          "message": "ARC 官网无法访问；大学转载页注明日期为预估，不能作为已确认日期，未收录。"
+        },
+        {
+          "url": "https://arc.gov.au/funding-research/scheme-calendar",
+          "label": "ARC Discovery Projects 2028",
+          "message": "ARC 官网无法访问；日期仅见大学转载页且注明 ARC 日历可能调整，未收录。"
+        }
+      ]
+    },
+    {
       "id": "weekly-2026-11-29",
       "kind": "research",
       "date": "2026-11-29",

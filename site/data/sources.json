@@ -786,5 +786,81 @@
   {
     "label": "澳门科技基金 · 科技研发人才资助计划（人才引进类）",
     "url": "https://fdct.dsedt.gov.mo/zh_tw/stt_detail/article/tic.html"
+  },
+  {
+    "label": "上海市科委项目申报",
+    "url": "https://stcsm.sh.gov.cn/zwgk/kyjhxm/xmsb/"
+  },
+  {
+    "label": "北京市科委通知公告",
+    "url": "https://kw.beijing.gov.cn/zwgk/zwgksbrl/"
+  },
+  {
+    "label": "广东省科学技术厅 · 通知公告",
+    "url": "https://gdstc.gd.gov.cn/zwgk_n/tzgg/index.html"
+  },
+  {
+    "label": "广州市教育局 · 通知公告",
+    "url": "https://jyj.gz.gov.cn/yw/tzgg/"
+  },
+  {
+    "label": "江苏省教育厅通知公告",
+    "url": "https://jyt.jiangsu.gov.cn/col/col58320/index.html"
+  },
+  {
+    "label": "江苏省人社厅人才人事",
+    "url": "https://jshrss.jiangsu.gov.cn/col/col77278/index.html"
+  },
+  {
+    "label": "浙江省社科联课题公告",
+    "url": "https://www.zjskw.gov.cn/col/col1229516288/index.html"
+  },
+  {
+    "label": "山东省科学技术厅 通知公告",
+    "url": "http://kjt.shandong.gov.cn/col/col13360/index.html"
+  },
+  {
+    "label": "福建省科学技术厅 通知公告",
+    "url": "https://kjt.fujian.gov.cn/xxgk/tzgg/"
+  },
+  {
+    "label": "美国国家科学基金会（NSF）资助机会",
+    "url": "https://www.nsf.gov/funding/opportunities"
+  },
+  {
+    "label": "加拿大 NSERC CPRA 项目页",
+    "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-postdoctoral-research-award-program"
+  },
+  {
+    "label": "HHWF 重要日期",
+    "url": "https://hhwf.org/important-dates/"
+  },
+  {
+    "label": "LSRF 申请指南",
+    "url": "https://www.lsrf.org/apply/"
+  },
+  {
+    "label": "ARC 资助日历",
+    "url": "https://arc.gov.au/funding-research/scheme-calendar"
+  },
+  {
+    "label": "JST 战略基础研究征集页面",
+    "url": "https://www.jst.go.jp/kisoken/boshuu/teian-en.html"
+  },
+  {
+    "label": "RIKEN 青年科学家项目",
+    "url": "https://www.riken.jp/en/careers/programs/"
+  },
+  {
+    "label": "JSPS 青年学者研究奖励金",
+    "url": "https://www.jsps.go.jp/english/e-pd/index.html"
+  },
+  {
+    "label": "JSPS Short-term (PE) 申请日程",
+    "url": "https://www.jsps.go.jp/english/e-fellow/e-oubei-s/appliguidelines.html"
+  },
+  {
+    "label": "JSPS Invitational Fellowships 申请日程",
+    "url": "https://www.jsps.go.jp/english/e-inv/application/index.html"
   }
 ]

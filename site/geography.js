@@ -11,7 +11,9 @@ const AREAS={
   '四川':['成都','自贡','攀枝花','泸州','德阳','绵阳','广元','遂宁','内江','乐山','南充','眉山','宜宾','广安','达州','雅安','巴中','资阳'],
   '黑龙江':['哈尔滨','齐齐哈尔','鸡西','鹤岗','双鸭山','大庆','伊春','佳木斯','七台河','牡丹江','黑河','绥化'],
   '湖南':['长沙','株洲','湘潭','衡阳','邵阳','岳阳','常德','张家界','益阳','郴州','永州','怀化','娄底'],
-  '辽宁':['沈阳','大连','鞍山','抚顺','本溪','丹东','锦州','营口','阜新','辽阳','盘锦','铁岭','朝阳','葫芦岛']
+  '辽宁':['沈阳','大连','鞍山','抚顺','本溪','丹东','锦州','营口','阜新','辽阳','盘锦','铁岭','朝阳','葫芦岛'],
+  '山东':['济南','青岛','淄博','枣庄','东营','烟台','潍坊','济宁','泰安','威海','日照','临沂','德州','聊城','滨州','菏泽'],
+  '福建':['福州','厦门','莆田','三明','泉州','漳州','南平','龙岩','宁德']
 };
 const PREFERENCE_VALUES={
   discipline:['natural','social'],
@@ -81,7 +83,7 @@ function scopeLabel(d){
   return (area.province||'地方')+' · 省级';
 }
 // The overseas page filters by destination in one row. These tabs appear in this order whenever they have records; every other destination shares 其他.
-const COUNTRY_TABS=['英国','德国','欧洲','新加坡'];
+const COUNTRY_TABS=['英国','德国','欧洲','新加坡','美国','日本'];
 // 欧洲 gathers the pan-European programmes and the national ones of European countries that have no tab of their own.
 const EUROPEAN=['欧洲','法国','荷兰','瑞士','西班牙','葡萄牙','意大利','奥地利','比利时','卢森堡','爱尔兰','丹麦','瑞典','挪威','芬兰','冰岛','波兰','捷克','匈牙利','希腊','爱沙尼亚','拉脱维亚','立陶宛','斯洛文尼亚','斯洛伐克','克罗地亚','罗马尼亚','保加利亚','塞浦路斯','马耳他'];
 function countryTab(d){const c=d.jurisdiction?.country;return COUNTRY_TABS.includes(c)?c:EUROPEAN.includes(c)?'欧洲':'其他'}
