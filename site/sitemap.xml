@@ -3385,6 +3385,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://scigrantradar.com/en/country/north-america/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://scigrantradar.com/en/country/apac-global/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>

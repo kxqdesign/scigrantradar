@@ -2,8 +2,8 @@
 const IS_EN=typeof SITE_LANG!=='undefined'&&SITE_LANG==='en';
 const KEY='china-research-radar-v1';
 const EN_PREFS_KEY='scigrantradar-en-prefs-v1';
-const EN_REGIONS=['uk','germany','europe','singapore','apac-global'];
-const EN_REGION_LABELS={uk:'United Kingdom',germany:'Germany',europe:'Europe & EU',singapore:'Singapore','apac-global':'Asia-Pacific & Global'};
+const EN_REGIONS=['uk','germany','europe','singapore','north-america','apac-global'];
+const EN_REGION_LABELS={uk:'United Kingdom',germany:'Germany',europe:'Europe & EU',singapore:'Singapore','north-america':'North America','apac-global':'Asia-Pacific & Global'};
 const DEFAULT_EN_PREFERENCES={regions:[...EN_REGIONS],discipline:[],category:[],audience:[],status:[],layout:'timeline'};
 const STATUS={open:IS_EN?'Open':'开放中',upcoming:IS_EN?'Upcoming':'待开放',verify:IS_EN?'To Verify':'待核实',closed:IS_EN?'Closed':'已截止'};
 const DISCIPLINE={natural:IS_EN?'Natural Sciences & Engineering':'自然科学',social:IS_EN?'Social Sciences & Humanities':'社会科学（含人文）'};
@@ -18,8 +18,10 @@ let hintDismissed=false;try{hintDismissed=localStorage.getItem(HINT_KEY)==='1'}c
 let today=shanghaiToday(),stored=[],data=[],saved=[],checks={},preferences=null,enPreferences=null,layout='timeline',timer,view='national',previousView='national',explore={province:'',city:''},country='';
 function normalizeEnPreferences(value){
   if(!value||typeof value!=='object')return null;
-  const regions=Array.isArray(value.regions)?EN_REGIONS.filter(r=>value.regions.includes(r)):[...EN_REGIONS];
-  const p={regions,layout:['timeline','list','cards','year'].includes(value.layout)?value.layout:'timeline'};
+  // North America used to be part of Asia-Pacific & Global: anyone who kept that destination keeps seeing it.
+  const chosen=Array.isArray(value.regions)?(!value.regionsVersion&&value.regions.includes('apac-global')?[...value.regions,'north-america']:value.regions):null;
+  const regions=chosen?EN_REGIONS.filter(r=>chosen.includes(r)):[...EN_REGIONS];
+  const p={regionsVersion:2,regions,layout:['timeline','list','cards','year'].includes(value.layout)?value.layout:'timeline'};
   for(const key of ['discipline','category','audience','status'])p[key]=preferenceValues(key,value[key]);
   return p;
 }
@@ -144,11 +146,12 @@ function titles(){
       const regs=p.regions.length===EN_REGIONS.length?'All destinations':p.regions.map(r=>EN_REGION_LABELS[r]).join(' + ');
       return ['For You',[regs,f.discipline.length===1?DISCIPLINE[f.discipline[0]]:'All disciplines'].filter(Boolean).join(' · ')];
     }
-    if(view==='all')return ['International Research Grants & Fellowships','Weekly-verified research grants, postdoctoral fellowships & exchange calls across the UK, Europe, Singapore & Asia-Pacific'];
+    if(view==='all')return ['International Research Grants & Fellowships','Weekly-verified research grants, postdoctoral fellowships & exchange calls across the UK, Europe, Singapore, North America & Asia-Pacific'];
     if(view==='uk')return ['United Kingdom Grants & Fellowships','Royal Society, UKRI, Wellcome, Leverhulme, British Academy & UK medical academy calls'];
     if(view==='germany')return ['Germany Grants & Fellowships','Humboldt Foundation, DFG, Max Planck, Helmholtz, Fraunhofer, Leibniz & DLR-DAAD calls'];
     if(view==='europe')return ['Europe & EU Research Funding','ERC, MSCA, EMBO, EMBL, CERN, ESA & national European research council programmes'];
     if(view==='singapore')return ['Singapore Grants & Fellowships','National Research Foundation (NRF), A*STAR & MOE research grants and fellowships'];
+    if(view==='north-america')return ['North America Grants & Fellowships','NSF, Sloan, Damon Runyon, Life Sciences Research Foundation, Simons & Canada Postdoctoral Research Awards'];
     if(view==='apac-global')return ['Asia-Pacific & Global Fellowships','Japan (JSPS), Hong Kong (HKPFS, RGC), Taiwan (Academia Sinica), HFSP, Branco Weiss & global calls'];
     return ['Saved Opportunities','Your bookmarked opportunities across all destinations'];
   }
@@ -270,6 +273,7 @@ function cityOptions(select,province,city,exploring=false){
 function readPreferencesForm(){
   if(IS_EN){
     const p={
+      regionsVersion:2,
       regions:Array.from(document.querySelectorAll('[data-pref-region]:checked')).map(el=>el.value),
       layout:document.querySelector('[name="pref-layout"]:checked').value
     };

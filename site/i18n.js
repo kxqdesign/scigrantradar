@@ -308,19 +308,21 @@ function labelScope(d, lang = SITE_LANG) {
   return 'China · Regional';
 }
 
-// Destination grouping for the English interactive directory (5 clean destinations).
-const EN_DEST_TABS = ['uk', 'germany', 'europe', 'singapore', 'apac-global'];
+// Destination grouping for the English interactive directory (6 clean destinations).
+const EN_DEST_TABS = ['uk', 'germany', 'europe', 'singapore', 'north-america', 'apac-global'];
 const EN_DEST_LABELS = {
   '': 'All Destinations',
   uk: 'United Kingdom',
   germany: 'Germany',
   europe: 'Europe & EU',
   singapore: 'Singapore',
+  'north-america': 'North America',
   'apac-global': 'Asia-Pacific & Global',
 };
 
 function enDestKey(d) {
   if (d.scope === 'hmt') return 'apac-global';
+  if (['美国', '加拿大'].includes(d.jurisdiction?.country)) return 'north-america';
   const tab = typeof countryTab === 'function' ? countryTab(d) : '其他';
   if (tab === '英国') return 'uk';
   if (tab === '德国') return 'germany';
