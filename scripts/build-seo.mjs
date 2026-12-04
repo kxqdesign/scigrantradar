@@ -177,6 +177,24 @@ function faqJsonLd(faqs) {
   };
 }
 
+// Language menu shared by every page: a globe button showing the current language, opening a
+// list in which each language is written in its own script. `altHref` is the other-language
+// address; `exact` says whether that is this same page (true) or, where the page has no
+// translation, only the other edition's home page (false). Behaviour lives in site/lang.js.
+function renderLangMenu({ isEnglish, altHref, exact = true }) {
+  const check = '<svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>';
+  const note = exact
+    ? ''
+    : isEnglish
+      ? '<small lang="en">No Chinese version of this page yet. Opens the Chinese home page.</small>'
+      : '<small lang="zh-CN">此页暂无英文版，将前往英文首页。</small>';
+  const item = (key, code, name) =>
+    (key === 'en') === isEnglish
+      ? `<li><span class="lang-current" lang="${code}" aria-current="true">${name}${check}</span></li>`
+      : `<li><a href="${esc(altHref)}" hreflang="${code}" lang="${code}" data-lang="${key}"${exact ? ' data-lang-exact' : ''}>${name}${note}</a></li>`;
+  return `<details class="lang-menu" data-lang-menu><summary><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5Z"/></svg><span class="lang-sr">${isEnglish ? 'Language: English' : '语言：简体中文'}</span><span class="lang-name" aria-hidden="true">${isEnglish ? 'English' : '简体中文'}</span><span class="lang-short" aria-hidden="true">${isEnglish ? 'EN' : '中文'}</span><svg class="lang-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-options">${item('zh', 'zh-CN', '简体中文')}${item('en', 'en', 'English')}</ul></details>`;
+}
+
 function renderShell({
   lang = 'zh-CN',
   title,
@@ -199,7 +217,6 @@ function renderShell({
         ['/en/country/germany/', 'Germany'],
         ['/en/deadlines/', 'Deadlines'],
         ['/en/about/', 'Methodology'],
-        ['/', '中文'],
       ]
     : [
         ['/', '交互式雷达'],
@@ -209,8 +226,14 @@ function renderShell({
         ['/deadlines/', '截止日历'],
         ['/sources/', '官方来源'],
         ['/about/', '核验说明'],
-        ['/en/', 'EN'],
       ];
+
+  // The page's own hreflang alternate is the single source of truth for "same page, other language".
+  const altCode = isEnglish ? 'zh-CN' : 'en';
+  const altMarker = `hreflang="${altCode}" href="${ORIGIN}`;
+  const altAt = extraHead.indexOf(altMarker);
+  const altPath = altAt === -1 ? '' : extraHead.slice(altAt + altMarker.length, extraHead.indexOf('"', altAt + altMarker.length));
+  const langMenu = renderLangMenu({ isEnglish, altHref: altPath || (isEnglish ? '/' : '/en/'), exact: Boolean(altPath) });
 
   const crumbHtml = breadcrumbs.length
     ? `<nav class="breadcrumbs" aria-label="${isEnglish ? 'Breadcrumb' : '面包屑导航'}">${breadcrumbs
@@ -231,6 +254,7 @@ function renderShell({
 <head>
 <meta charset="utf-8">
 <script src="/redirect.js"></script>
+<script src="/lang.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -257,6 +281,7 @@ function renderShell({
 <meta name="twitter:image" content="${SHARE_IMAGE}">
 ${extraHead}
 <link rel="stylesheet" href="/seo-pages.css">
+<link rel="stylesheet" href="/lang.css">
 ${ldScript}
 </head>
 <body>
@@ -270,6 +295,7 @@ ${ldScript}
     <nav class="top-nav" aria-label="${isEnglish ? 'Primary navigation' : '顶部导航'}">
       ${navItems.map(([href, label]) => `<a href="${href}"${href === currentNav ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('')}
     </nav>
+    ${langMenu}
   </div>
 </header>
 <main id="main" class="wrap">
@@ -292,7 +318,7 @@ ${bodyHtml}
       <a href="/en/feed.xml">Atom Feed</a>
       <a href="/en/calendar.ics">Calendar (.ics)</a>
       <a href="/en/llms.txt">llms.txt</a>
-      <a href="/">中文版</a>
+      <a href="/" hreflang="zh-CN" lang="zh-CN" data-lang="zh">简体中文</a>
       <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">Open Data on GitHub</a>` : `
       <a href="/">交互式筛选首页</a>
       <a href="/open/">开放中项目</a>
@@ -301,7 +327,7 @@ ${bodyHtml}
       <a href="/deadlines/">月度截止日历</a>
       <a href="/sources/">官方来源目录（${sourcesList.length}）</a>
       <a href="/about/">核验方法与更新记录</a>
-      <a href="/en/">English Radar</a>
+      <a href="/en/" hreflang="en" lang="en" data-lang="en">English</a>
       <a href="/feed.xml">Atom 订阅</a>
       <a href="/calendar.ics">日历订阅 (.ics)</a>
       <a href="/llms.txt">llms.txt</a>
@@ -431,8 +457,8 @@ for (const d of records) {
 
   const isOverseas = d.scope === 'overseas';
   const title = isOverseas
-    ? `${d.name} — 申请资格、资助与截止日期 | ${SITE_NAME} ${SITE_NAME_EN}`
-    : `${d.name}（${phaseLabel}）：申请条件、资助额度与截止时间｜${SITE_NAME}`;
+    ? `${d.name} | 申请资格、资助与截止日期 | ${SITE_NAME} ${SITE_NAME_EN}`
+    : `${d.name}（${phaseLabel}）：申请条件、资助额度与截止时间 | ${SITE_NAME}`;
 
   const description = clip(
     `${d.org}发布（${scope} · ${d.category}），面向${audienceText}。时间状态：${dateSummary}。资助：${d.support}。资格：${d.eligibility} 核验日期：${d.verified}。`,
@@ -485,7 +511,6 @@ for (const d of records) {
       <a class="btn" href="${esc(d.sources[0].url)}" target="_blank" rel="noopener noreferrer">查看官方通知原文 ↗</a>
       <a class="btn btn-secondary" href="/#o=${esc(d.id)}">在交互式雷达中打开</a>
       <a class="btn btn-secondary" href="/grant/${esc(d.id)}/index.md">Markdown 摘要 (.md)</a>
-      ${Object.hasOwn(enDict, d.id) ? `<a class="btn btn-secondary" href="/en/grant/${esc(d.id)}/" hreflang="en" lang="en">English Version</a>` : ''}
     </div>
   </header>
 
@@ -658,7 +683,6 @@ function buildHubPage({
     <a class="btn" href="${isEnglish ? '/en/' : '/'}">${isEnglish ? 'Open Interactive Filter Radar' : '在交互式时间线中筛选'}</a>
     <a class="btn btn-secondary" href="${isEnglish ? '/en/calendar.ics' : '/calendar.ics'}">${isEnglish ? 'Subscribe Calendar (.ics)' : '订阅截止日历 (.ics)'}</a>
     <a class="btn btn-secondary" href="${isEnglish ? '/en/feed.xml' : '/feed.xml'}">${isEnglish ? 'Atom Feed' : 'Atom 订阅'}</a>
-    ${altLangPath ? `<a class="btn btn-secondary" href="${esc(altLangPath)}" hreflang="${isEnglish ? 'zh-CN' : 'en'}" lang="${isEnglish ? 'zh-CN' : 'en'}">${isEnglish ? '中文版' : 'English'}</a>` : ''}
   </div>
 </section>
 
@@ -731,7 +755,7 @@ const scopePills = [
 
 buildHubPage({
   urlPath: '/open/',
-  title: `正在开放与即将开放的科研基金项目（${openAndUpcoming.length}项）｜${SITE_NAME}`,
+  title: `正在开放与即将开放的科研基金项目（${openAndUpcoming.length}项） | ${SITE_NAME}`,
   h1: '正在开放与即将开放的科研基金与人才项目',
   description: `汇总当前开放中（${records.filter(d => d.status === 'open').length}项）与待开放（${records.filter(d => d.status === 'upcoming').length}项）的国内外科研基金、青年人才、博士后与国际交流项目，附官方来源与精确截止日期。`,
   intro: `本页实时汇总科研基金雷达中当前处于“开放中”与“待开放”状态的 ${openAndUpcoming.length} 项科研基金、青年人才、博士后及国际合作机会，按紧迫程度与截止日期排序，每条均附官方通知核验链接。`,
@@ -746,7 +770,7 @@ hubLinks.scopes.push(['开放中与待开放', '/open/', openAndUpcoming.length]
 
 buildHubPage({
   urlPath: '/national/',
-  title: `全国性科研基金与国家级人才项目汇总（${nationalRecords.length}项）｜${SITE_NAME}`,
+  title: `全国性科研基金与国家级人才项目汇总（${nationalRecords.length}项） | ${SITE_NAME}`,
   h1: '全国性科研基金、青年人才与博士后项目汇总',
   description: `收录国家自然科学基金（NSFC）、国家社科基金、中国博士后科学基金、国家留学基金（CSC）、科技部重点研发及教育部社科等 ${nationalRecords.length} 项全国性科研资助项目。`,
   intro: `汇总国家自然科学基金委员会（NSFC）、全国哲学社会科学工作办公室、中国博士后科学基金会、国家留学基金委（CSC）、科技部与教育部等发布的 ${nationalRecords.length} 项全国性科研资助与人才项目。`,
@@ -760,7 +784,7 @@ hubLinks.scopes.push(['全国性项目', '/national/', nationalRecords.length]);
 
 buildHubPage({
   urlPath: '/overseas/',
-  title: `境外科研基金与海外博士后奖学金汇总（${overseasRecords.length}项）｜${SITE_NAME} ${SITE_NAME_EN}`,
+  title: `境外科研基金与海外博士后奖学金汇总（${overseasRecords.length}项） | ${SITE_NAME} ${SITE_NAME_EN}`,
   h1: '境外科研基金、海外博士后与国际资助项目汇总',
   description: `覆盖英国、德国、欧盟、新加坡、日本等地区的 ${overseasRecords.length} 项国际科研基金与博士后项目（MSCA、EMBO、HFSP、JSPS、洪堡、DAAD、牛顿基金、NRF 等），注明国籍与依托单位限制。`,
   intro: `面向在海外或拟赴境外开展研究的学者与博士后，收录覆盖英国、德国、欧洲各国、新加坡、日本及多国计划的 ${overseasRecords.length} 项境外科研基金、博士后与访问项目，清晰标注资助金额、截止时间与国籍/单位限制。`,
@@ -774,7 +798,7 @@ hubLinks.scopes.push(['境外机会', '/overseas/', overseasRecords.length]);
 
 buildHubPage({
   urlPath: '/hmt/',
-  title: `港澳台科研基金与博士后人才项目汇总（${hmtRecords.length}项）｜${SITE_NAME}`,
+  title: `港澳台科研基金与博士后人才项目汇总（${hmtRecords.length}项） | ${SITE_NAME}`,
   h1: '香港、澳门与台湾地区科研基金及人才项目',
   description: `汇总香港、澳门、台湾地区高校及资助机构发布的 ${hmtRecords.length} 项科研基金、博士后与学术交流项目，含官方指南与核验日期。`,
   intro: `汇总面向香港、澳门及台湾地区依托高校或科研机构的 ${hmtRecords.length} 项科研资助与博士后项目，每条均标注官方申请入口与资格条件。`,
@@ -795,7 +819,7 @@ for (const [cat, info] of Object.entries(CATEGORY_SLUGS)) {
   if (!items.length) continue;
   buildHubPage({
     urlPath: `/category/${info.slug}/`,
-    title: `${cat}项目申报汇总与时间表（${items.length}项）｜${SITE_NAME}`,
+    title: `${cat}项目申报汇总与时间表（${items.length}项） | ${SITE_NAME}`,
     h1: `${cat}项目汇总与申报时间表`,
     description: `${info.desc} 共收录 ${items.length} 项，附官方通知与核验日期。`,
     intro: `${info.desc} 当前共收录 ${items.length} 项，支持查看每项的申请条件、资助额度、开放/截止时间与官方指南链接。`,
@@ -826,7 +850,7 @@ for (const { prov, slug, items } of provinceEntries) {
   const label = isMunicipality ? `${prov}市` : `${prov}省`;
   buildHubPage({
     urlPath: `/region/${slug}/`,
-    title: `${label}科研基金、人才计划与博士后项目汇总（${items.length}项）｜${SITE_NAME}`,
+    title: `${label}科研基金、人才计划与博士后项目汇总（${items.length}项） | ${SITE_NAME}`,
     h1: `${label}科研基金与人才项目申报汇总`,
     description: `汇总${label}科技厅/科委、社科规划办、人社部门及地方高校相关的 ${items.length} 项省级、市级与跨区域联合科研资助项目，附官方指南与截止日期。`,
     intro: `汇总覆盖${label}依托单位的 ${items.length} 项省级、市级及跨地区联合科研基金、青年人才与博士后项目。申请前请同时核对全国性项目与所在单位内部截止时间。`,
@@ -856,7 +880,7 @@ for (const [city, cityOnly] of cityGroups.entries()) {
   const slug = CITY_SLUGS[city];
   buildHubPage({
     urlPath: `/region/${slug}/`,
-    title: `${city}市科研基金与人才资助项目汇总（${items.length}项）｜${SITE_NAME}`,
+    title: `${city}市科研基金与人才资助项目汇总（${items.length}项） | ${SITE_NAME}`,
     h1: `${city}市及覆盖该地区的科研基金与人才项目`,
     description: `包含 ${city}市级专项（${cityOnly.length}项）及覆盖${city}的${prov}省级、联合科研资助共 ${items.length} 项，附官方通知与申请资格。`,
     intro: `汇总面向${city}市依托单位的市级专项（${cityOnly.length}项）以及覆盖${city}的${prov}省级与跨地区联合项目，共 ${items.length} 项。`,
@@ -879,7 +903,7 @@ for (const hub of COUNTRY_HUBS) {
   if (!items.length) continue;
   buildHubPage({
     urlPath: `/country/${hub.slug}/`,
-    title: `${hub.name}（${items.length}项）— ${hub.en}｜${SITE_NAME}`,
+    title: `${hub.name}（${items.length}项） | ${hub.en} | ${SITE_NAME}`,
     h1: hub.name,
     description: `${hub.desc} 共收录 ${items.length} 项，含资助金额、申请资格与官网链接。`,
     intro: `${hub.desc} 当前收录 ${items.length} 项，保留官方英文项目名称与官网入口，便于直接检索与对比。`,
@@ -904,7 +928,7 @@ for (const aud of AUDIENCE_HUBS) {
   if (!items.length) continue;
   buildHubPage({
     urlPath: `/audience/${aud.slug}/`,
-    title: `${aud.name}可申请的科研基金与资助项目（${items.length}项）｜${SITE_NAME}`,
+    title: `${aud.name}可申请的科研基金与资助项目（${items.length}项） | ${SITE_NAME}`,
     h1: `面向${aud.name}的科研基金与资助机会`,
     description: `${aud.desc} 共收录 ${items.length} 项国内外项目，附申请条件、资助额度与截止时间。`,
     intro: `${aud.desc} 本页汇集适用人群包含“${aud.match.join('”或“')}”的 ${items.length} 项国内外项目。`,
@@ -937,6 +961,23 @@ const activeMonthKeys = [...monthBuckets.keys()]
   })
   .sort();
 
+// The English edition has its own, smaller set of monthly pages; computed here so each Chinese
+// monthly page can point at its English counterpart where one exists.
+const enMonthBuckets = new Map();
+for (const d of enRecords) {
+  const dt = d.closing || d.opening;
+  if (!dt) continue;
+  const ym = dt.slice(0, 7);
+  if (!enMonthBuckets.has(ym)) enMonthBuckets.set(ym, []);
+  enMonthBuckets.get(ym).push(d);
+}
+const enActiveMonths = [...enMonthBuckets.keys()]
+  .filter(ym => {
+    const list = enMonthBuckets.get(ym);
+    return list.some(d => d.status === 'open' || d.status === 'upcoming') || (ym >= '2026-10' && list.length >= 2);
+  })
+  .sort();
+
 const monthPills = activeMonthKeys.map(ym => {
   const [y, m] = ym.split('-');
   return [`${y}年${Number(m)}月`, `/deadlines/${ym}/`, monthBuckets.get(ym).length];
@@ -948,7 +989,7 @@ for (const ym of activeMonthKeys) {
   const items = monthBuckets.get(ym).sort((a, b) => (a.closing || a.opening || '').localeCompare(b.closing || b.opening || ''));
   buildHubPage({
     urlPath: `/deadlines/${ym}/`,
-    title: `${mLabel}截止与开放的科研基金项目清单（${items.length}项）｜${SITE_NAME}`,
+    title: `${mLabel}截止与开放的科研基金项目清单（${items.length}项） | ${SITE_NAME}`,
     h1: `${mLabel}科研基金与人才项目申报日历`,
     description: `盘点 ${mLabel} 开放或截止的 ${items.length} 个国内外科研基金、青年人才、博士后与国际交流项目：谁能申、资助多少、何时截止。`,
     intro: `汇总 ${mLabel} 有明确官方开放或截止日期的 ${items.length} 项科研资助与人才机会。每条均核对官方通知原文，提醒注意所在单位的内部提前截止时间。`,
@@ -956,6 +997,7 @@ for (const ym of activeMonthKeys) {
     breadcrumbs: [['首页', '/'], ['月度截止日历', '/deadlines/'], [mLabel, `/deadlines/${ym}/`]],
     currentNav: '/deadlines/',
     relatedPills: monthPills,
+    altLangPath: enActiveMonths.includes(ym) ? `/en/deadlines/${ym}/` : '',
     priority: ym >= TODAY.slice(0, 7) ? '0.9' : '0.7',
   });
   hubLinks.deadlines.push([mLabel, `/deadlines/${ym}/`, items.length]);
@@ -979,7 +1021,7 @@ const deadlinesBody = `
 
 writeOut('deadlines/index.html', renderShell({
   lang: 'zh-CN',
-  title: `科研基金申报月度日历与截止时间汇总｜${SITE_NAME}`,
+  title: `科研基金申报月度日历与截止时间汇总 | ${SITE_NAME}`,
   description: `按月份查看 2026–2027 年国内外科研基金、青年人才与博士后项目的官方开放和截止日期，支持 iCalendar (.ics) 订阅。`,
   canonicalPath: '/deadlines/',
   currentNav: '/deadlines/',
@@ -1048,7 +1090,7 @@ ${sourceGroupOrder.map(g => `<section class="section-card">
 
 writeOut('sources/index.html', renderShell({
   lang: 'zh-CN',
-  title: `官方来源目录（${sourcesList.length}个资助机构与通知入口）｜${SITE_NAME}`,
+  title: `官方来源目录（${sourcesList.length}个资助机构与通知入口） | ${SITE_NAME}`,
   description: `完整列出科研基金雷达每周核查的 ${sourcesList.length} 个国家级部委、省市科技厅局、高校科研院及国际科研资助机构官方入口。`,
   canonicalPath: '/sources/',
   currentNav: '/sources/',
@@ -1116,7 +1158,7 @@ const aboutBody = `
 
 writeOut('about/index.html', renderShell({
   lang: 'zh-CN',
-  title: `关于与核验方法 · 开放科研基金数据｜${SITE_NAME} ${SITE_NAME_EN}`,
+  title: `关于与核验方法 · 开放科研基金数据 | ${SITE_NAME} ${SITE_NAME_EN}`,
   description: `了解科研基金雷达（SciGrant Radar）的每周官方核验流程、更新记录、开源仓库与 CC BY-NC 4.0 数据使用许可。`,
   canonicalPath: '/about/',
   currentNav: '/about/',
@@ -1219,7 +1261,7 @@ for (const d of enRecords) {
   const audienceText = d.audience.map(a => labelAudience(a, 'en')).join(', ');
   const [parentLabel, parentHref] = enParentHubFor(d);
 
-  const title = `${d.name} (${phaseLabel}) — Eligibility, Funding & Deadlines | ${SITE_NAME_EN}`;
+  const title = `${d.name} (${phaseLabel}) | Eligibility, Funding & Deadlines | ${SITE_NAME_EN}`;
   const description = clip(
     `${d.org} (${scope} · ${catEn}) for ${audienceText}. Status: ${dateSummary}. Funding: ${d.support}. Eligibility: ${d.eligibility} Verified ${d.verified}.`,
     160
@@ -1270,7 +1312,6 @@ for (const d of enRecords) {
       <a class="btn" href="${esc(d.sources[0].url)}" target="_blank" rel="noopener noreferrer">Official Call Notice ↗</a>
       <a class="btn btn-secondary" href="/en/#o=${esc(d.id)}">Open in Interactive Radar</a>
       <a class="btn btn-secondary" href="/en/grant/${esc(d.id)}/index.md">Markdown Summary (.md)</a>
-      <a class="btn btn-secondary" href="/grant/${esc(d.id)}/" hreflang="zh-CN" lang="zh-CN">中文版</a>
     </div>
   </header>
 
@@ -1438,7 +1479,7 @@ for (const [cat, info] of Object.entries(CATEGORY_SLUGS)) {
   const desc = EN_CATEGORY_DESC[info.slug] || info.en;
   buildHubPage({
     urlPath: `/en/category/${info.slug}/`,
-    title: `${info.en} (${items.length}) — Deadlines & Eligibility | ${SITE_NAME_EN}`,
+    title: `${info.en} (${items.length}) | Deadlines & Eligibility | ${SITE_NAME_EN}`,
     h1: info.en,
     description: `${desc} Tracking ${items.length} verified international opportunities.`,
     intro: `${desc} Browse ${items.length} weekly-verified programmes with eligibility rules, funding amounts, and direct funder portals.`,
@@ -1475,20 +1516,6 @@ for (const aud of EN_AUDIENCE_HUBS) {
 }
 
 // English Monthly Deadlines (/en/deadlines/ & /en/deadlines/YYYY-MM/)
-const enMonthBuckets = new Map();
-for (const d of enRecords) {
-  const dt = d.closing || d.opening;
-  if (!dt) continue;
-  const ym = dt.slice(0, 7);
-  if (!enMonthBuckets.has(ym)) enMonthBuckets.set(ym, []);
-  enMonthBuckets.get(ym).push(d);
-}
-const enActiveMonths = [...enMonthBuckets.keys()]
-  .filter(ym => {
-    const list = enMonthBuckets.get(ym);
-    return list.some(d => d.status === 'open' || d.status === 'upcoming') || (ym >= '2026-10' && list.length >= 2);
-  })
-  .sort();
 const enMonthPills = enActiveMonths.map(ym => {
   const [y, m] = ym.split('-');
   return [`${EN_MONTH_NAMES[Number(m) - 1]} ${y}`, `/en/deadlines/${ym}/`, enMonthBuckets.get(ym).length];
@@ -1692,9 +1719,9 @@ const enPreRenderedCards = enOpenAndUpcoming.slice(0, 24).map(d =>
 const enDirectoryHtml = `<section class="seo-directory" aria-labelledby="seo-directory-title"><div class="seo-directory-head"><div><span class="eyebrow">INDEX &amp; HUBS</span><h2 id="seo-directory-title">Browse by Destination, Funding Type &amp; Career Stage</h2><p>Tracking ${enRecords.length} weekly-verified international opportunities (${enOpenRecords.length} open · ${enUpcomingRecords.length} upcoming). Bookmarkable static hubs for direct search and sharing.</p></div></div><div class="seo-directory-groups"><div><h3>Live Calls &amp; Calendar</h3><ul><li><a href="/en/open/">Open &amp; Upcoming<span>${enOpenAndUpcoming.length}</span></a></li><li><a href="/en/deadlines/">Monthly Deadlines<span>${enHubLinks.deadlines.length} mos</span></a></li><li><a href="/en/sources/">Official Sources<span>${enSourceEntries.length}</span></a></li><li><a href="/en/about/">Verification Methodology</a></li></ul></div><div><h3>By Destination</h3><ul>${enHubLinks.countries.map(([l, h, n]) => `<li><a href="${h}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>By Funding Type</h3><ul>${enHubLinks.categories.map(([l, h, n]) => `<li><a href="${h}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>By Career Stage</h3><ul>${enHubLinks.audiences.map(([l, h, n]) => `<li><a href="${h}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>Open Data &amp; Feeds</h3><ul><li><a href="/en/feed.xml">Atom Feed</a></li><li><a href="/en/calendar.ics">Calendar Feed (.ics)</a></li><li><a href="/en/llms.txt">AI Summary (llms.txt)</a></li><li><a href="/en/llms-full.txt">Full Digest (llms-full.txt)</a></li></ul></div></div></section>`;
 
 const enInteractiveHtml = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><script src="/redirect.js"></script><link rel="canonical" href="${ORIGIN}/en/"><link rel="license" href="${LICENSE_URL_EN}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free, weekly-verified interactive directory of ${enRecords.length} international research grants, postdoctoral fellowships, early-career awards, and exchange schemes across Europe, UK, Singapore, Asia-Pacific, and global funders. No login required."><meta name="theme-color" content="#182e31"><title>SciGrant Radar — International Research Grants, Postdoc Fellowships &amp; Funding Deadlines</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/assets/radar-star.png"><link rel="apple-touch-icon" href="/assets/radar-star.png"><meta property="og:type" content="website"><meta property="og:site_name" content="SciGrant Radar"><meta property="og:title" content="SciGrant Radar — International Research Grants &amp; Postdoc Fellowships"><meta property="og:description" content="Filter ${enRecords.length} weekly-verified research grants, postdoc fellowships, and exchange calls across Europe, UK, Singapore, Japan, Hong Kong, Taiwan, and global funders."><meta property="og:url" content="${ORIGIN}/en/"><meta property="og:image" content="${SHARE_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SciGrant Radar — International Research Grants &amp; Postdoc Fellowships"><meta name="twitter:description" content="Weekly-verified directory of ${enRecords.length} international research grants, postdoctoral fellowships, and academic exchange calls. Free, no login."><meta name="twitter:image" content="${SHARE_IMAGE}"><link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/"><link rel="alternate" hreflang="en" href="${ORIGIN}/en/"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/"><link rel="alternate" type="application/atom+xml" title="SciGrant Radar · Atom Feed" href="${ORIGIN}/en/feed.xml"><link rel="alternate" type="text/markdown" title="SciGrant Radar AI Summary" href="${ORIGIN}/en/llms.txt"><script type="application/ld+json">${safeJsonLd(enHomeJsonLd)}</script><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/timeline.css"><link rel="stylesheet" href="/preferences.css"><script src="/i18n.js" defer></script><script src="/geography.js" defer></script><script src="/schedule.js" defer></script><script src="/timeline.js" defer></script><script src="/filter-logic.js" defer></script><script src="/share-logic.js" defer></script><script src="/app.js" defer></script><link rel="stylesheet" href="/appreciation.css"><script src="/appreciation.js" defer></script><link rel="stylesheet" href="/navigation.css"><script src="/navigation.js" defer></script></head><body>
+<html lang="en"><head><meta charset="utf-8"><script src="/redirect.js"></script><script src="/lang.js"></script><link rel="canonical" href="${ORIGIN}/en/"><link rel="license" href="${LICENSE_URL_EN}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free, weekly-verified interactive directory of ${enRecords.length} international research grants, postdoctoral fellowships, early-career awards, and exchange schemes across Europe, UK, Singapore, Asia-Pacific, and global funders. No login required."><meta name="theme-color" content="#182e31"><title>SciGrant Radar | International Research Grants, Postdoc Fellowships &amp; Funding Deadlines</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/assets/radar-star.png"><link rel="apple-touch-icon" href="/assets/radar-star.png"><meta property="og:type" content="website"><meta property="og:site_name" content="SciGrant Radar"><meta property="og:title" content="SciGrant Radar | International Research Grants &amp; Postdoc Fellowships"><meta property="og:description" content="Filter ${enRecords.length} weekly-verified research grants, postdoc fellowships, and exchange calls across Europe, UK, Singapore, Japan, Hong Kong, Taiwan, and global funders."><meta property="og:url" content="${ORIGIN}/en/"><meta property="og:image" content="${SHARE_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SciGrant Radar | International Research Grants &amp; Postdoc Fellowships"><meta name="twitter:description" content="Weekly-verified directory of ${enRecords.length} international research grants, postdoctoral fellowships, and academic exchange calls. Free, no login."><meta name="twitter:image" content="${SHARE_IMAGE}"><link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/"><link rel="alternate" hreflang="en" href="${ORIGIN}/en/"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/"><link rel="alternate" type="application/atom+xml" title="SciGrant Radar · Atom Feed" href="${ORIGIN}/en/feed.xml"><link rel="alternate" type="text/markdown" title="SciGrant Radar AI Summary" href="${ORIGIN}/en/llms.txt"><script type="application/ld+json">${safeJsonLd(enHomeJsonLd)}</script><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/timeline.css"><link rel="stylesheet" href="/preferences.css"><script src="/i18n.js" defer></script><script src="/geography.js" defer></script><script src="/schedule.js" defer></script><script src="/timeline.js" defer></script><script src="/filter-logic.js" defer></script><script src="/share-logic.js" defer></script><script src="/app.js" defer></script><link rel="stylesheet" href="/appreciation.css"><script src="/appreciation.js" defer></script><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/lang.css"><script src="/navigation.js" defer></script></head><body>
 <svg hidden><defs><symbol id="i-out" viewBox="0 0 16 16"><path d="M5.5 10.5 11 5M6.5 5H11v4.5"/></symbol><symbol id="i-reset" viewBox="0 0 16 16"><path d="M4.4 4.6A5 5 0 1 1 3 8"/><path d="M4.4 1.9v2.7h2.7"/></symbol><symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.3"/><path d="m10.2 10.2 3.3 3.3"/></symbol><symbol id="i-chevron" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol><symbol id="i-fund" viewBox="0 0 16 16"><path d="M8 1.8 14.2 8 8 14.2 1.8 8Z"/><path d="M8 5.5 10.5 8 8 10.5 5.5 8Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-talent" viewBox="0 0 16 16"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8 6.4 6.4Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-postdoc" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6" fill="currentColor" stroke="none"/></symbol><symbol id="i-international" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.7"/></symbol><symbol id="i-expert" viewBox="0 0 16 16"><path d="M8 1.8 14.2 8 8 14.2 1.8 8Z"/></symbol><symbol id="i-call" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1"/><path d="M2.5 6.2h11M2.5 9.8h11"/></symbol></defs></svg><a class="skip" href="#main">Skip to opportunities</a>
-<aside class="sidebar"><div class="sidebar-brand-row"><a class="brand" href="#top" aria-label="SciGrant Radar Home"><img class="brand-mark" src="/assets/radar-star.png" width="46" height="46" alt="" fetchpriority="high"><span class="brand-wordmark"><strong>SciGrant Radar</strong><small>RESEARCH FUNDING</small></span></a><button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar-panel"><svg class="mobile-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="menu-lines" d="M5 7h14M5 12h14M5 17h14"/><path class="menu-close" d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="sidebar-panel" class="sidebar-panel"><div class="lang-switch" role="navigation" aria-label="Language"><a href="/" hreflang="zh-CN" lang="zh-CN">中文</a><span aria-current="page">English</span></div><div class="divider"></div><div class="home-location"><div><span class="subnav-label">Your focus</span><button id="edit-preferences" class="location-edit">Set up</button></div><strong id="home-location-label">Not configured</strong><span id="home-preference-summary">Set your discipline &amp; career stage</span></div><nav aria-label="Primary navigation"><button class="nav-link active" data-view="all"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> All Opportunities <span class="nav-count" data-count="all">—</span></button><button class="nav-link" data-view="uk"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> United Kingdom <span class="nav-count" data-count="uk">—</span></button><button class="nav-link" data-view="germany"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Germany <span class="nav-count" data-count="germany">—</span></button><button class="nav-link" data-view="europe"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Europe &amp; EU <span class="nav-count" data-count="europe">—</span></button><button class="nav-link" data-view="singapore"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Singapore <span class="nav-count" data-count="singapore">—</span></button><button class="nav-link" data-view="apac-global"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></svg> Asia-Pacific &amp; Global <span class="nav-count" data-count="apac-global">—</span></button><div class="nav-separator"></div><button class="nav-link" data-view="home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="m14.2 9.8 4-4"/></svg> For You <span class="nav-count" data-count="home">—</span></button><button class="nav-link" data-view="saved"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4Z"/></svg> Saved <span id="saved-count" class="nav-count">0</span></button><button class="nav-link" data-view="settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg> Default Filters</button><a class="nav-link" href="#method"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M10 5H5v14h14v-5"/></svg> Official Portals</a></nav><div class="sidebar-support"><p id="sidebar-last-update" class="sidebar-last-update" aria-live="polite">Updated: ${esc(latestRunDate)}</p></div></div></aside><div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden aria-hidden="true"></div>
+<aside class="sidebar"><div class="sidebar-brand-row"><a class="brand" href="#top" aria-label="SciGrant Radar Home"><img class="brand-mark" src="/assets/radar-star.png" width="46" height="46" alt="" fetchpriority="high"><span class="brand-wordmark"><strong>SciGrant Radar</strong><small>RESEARCH FUNDING</small></span></a><button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar-panel"><svg class="mobile-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="menu-lines" d="M5 7h14M5 12h14M5 17h14"/><path class="menu-close" d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="sidebar-panel" class="sidebar-panel"><div class="divider"></div><div class="home-location"><div><span class="subnav-label">Your focus</span><button id="edit-preferences" class="location-edit">Set up</button></div><strong id="home-location-label">Not configured</strong><span id="home-preference-summary">Set your discipline &amp; career stage</span></div><nav aria-label="Primary navigation"><button class="nav-link active" data-view="all"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> All Opportunities <span class="nav-count" data-count="all">—</span></button><button class="nav-link" data-view="uk"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> United Kingdom <span class="nav-count" data-count="uk">—</span></button><button class="nav-link" data-view="germany"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Germany <span class="nav-count" data-count="germany">—</span></button><button class="nav-link" data-view="europe"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Europe &amp; EU <span class="nav-count" data-count="europe">—</span></button><button class="nav-link" data-view="singapore"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Singapore <span class="nav-count" data-count="singapore">—</span></button><button class="nav-link" data-view="apac-global"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></svg> Asia-Pacific &amp; Global <span class="nav-count" data-count="apac-global">—</span></button><div class="nav-separator"></div><button class="nav-link" data-view="home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="m14.2 9.8 4-4"/></svg> For You <span class="nav-count" data-count="home">—</span></button><button class="nav-link" data-view="saved"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4Z"/></svg> Saved <span id="saved-count" class="nav-count">0</span></button><button class="nav-link" data-view="settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg> Default Filters</button><a class="nav-link" href="#method"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M10 5H5v14h14v-5"/></svg> Official Portals</a></nav><div class="sidebar-support"><p id="sidebar-last-update" class="sidebar-last-update" aria-live="polite">Updated: ${esc(latestRunDate)}</p></div></div>${renderLangMenu({ isEnglish: true, altHref: '/' })}</aside><div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden aria-hidden="true"></div>
 <div class="page" id="top">
 <main id="main"><section id="preferences-page" class="preferences-page" aria-labelledby="preferences-title" hidden><div class="preferences-heading"><h2 id="preferences-title">Default Filters</h2><p>Save your target destinations and filters so they apply automatically on each visit.</p></div><form id="preferences-form"><section class="preference-block"><div class="preference-section-heading"><h2><span>01</span> Target Destinations</h2><p class="field-hint">Multi-select · Pick the destinations included in your For You feed</p></div><fieldset class="preference-choices coverage-choices"><legend class="sr-only">Target destinations</legend><label><input type="checkbox" data-pref-region value="uk" checked><span>United Kingdom</span></label><label><input type="checkbox" data-pref-region value="germany" checked><span>Germany</span></label><label><input type="checkbox" data-pref-region value="europe" checked><span>Europe &amp; EU</span></label><label><input type="checkbox" data-pref-region value="singapore" checked><span>Singapore</span></label><label><input type="checkbox" data-pref-region value="apac-global" checked><span>Asia-Pacific &amp; Global</span></label></fieldset></section><section class="preference-block"><div class="preference-section-heading"><h2><span>02</span> Default Filters</h2><p class="field-hint">OR within each group, AND across groups; leave blank for any</p></div><div id="preference-menus" class="filter-menus preference-filters" aria-label="Default filter criteria"></div></section><section class="preference-block"><div class="preference-section-heading"><h2><span>03</span> Default Layout</h2><p class="field-hint">Display mode · Single choice</p></div><fieldset class="preference-choices layout-choices"><legend class="sr-only">Display mode</legend><label><input type="radio" name="pref-layout" value="timeline" checked><span>Timeline</span></label><label><input type="radio" name="pref-layout" value="list"><span>List</span></label><label><input type="radio" name="pref-layout" value="cards"><span>Cards</span></label></fieldset></section><div class="preference-preview" aria-live="polite"><span>Your feed</span><div><strong id="preference-preview-text"></strong><p id="preference-preview-count"></p></div></div><div class="preference-actions"><button class="primary-button" type="submit">Save &amp; view opportunities →</button><button id="preferences-cancel" type="button" class="text-button">Cancel</button></div><p class="field-hint">Saved locally in this browser. Temporary filters will not overwrite your defaults.</p></form></section><div id="browse-page"><section class="hero"><div class="hero-heading"><div><h1 id="view-heading">International Research Grants &amp; Fellowships</h1><p class="hero-desc" id="view-description">Weekly-verified research grants, postdoctoral fellowships &amp; exchange calls across the UK, Europe, Singapore &amp; Asia-Pacific.</p></div></div><dl class="overview-summary" aria-label="Filtered opportunity counts"><div class="overview-total"><dt>Matching</dt><dd><strong id="stat-total">${enRecords.length}</strong><span>calls</span></dd></div><div><dt>Open</dt><dd id="stat-open">${enOpenRecords.length}</dd></div><div><dt>Upcoming</dt><dd id="stat-upcoming">${enUpcomingRecords.length}</dd></div><div><dt>Closed</dt><dd id="stat-closed">${enRecords.filter(d => d.status === 'closed').length}</dd></div><div><dt>To Verify</dt><dd id="stat-unverified">${enRecords.filter(d => d.status === 'verify').length}</dd></div></dl></section><div id="setup-hint" class="setup-hint" hidden><div class="setup-hint-text"><p class="site-intro">Weekly-verified directory of international research grants, postdoc fellowships, and academic exchanges — free, no login.</p><p>Save your discipline, career stage, and target destinations to customize your personal feed.</p></div><div class="setup-hint-actions"><button type="button" class="primary-button" data-open-settings>Configure defaults</button><button type="button" id="setup-hint-dismiss" class="text-button">Dismiss</button></div></div><div id="location-prompt" class="location-prompt" hidden></div><details class="next-dates"><summary><span>Upcoming Dates</span><span class="dates-hint">Expand</span></summary><div id="date-cards" class="date-cards"></div></details>
 <section id="opportunity-library" class="opportunities" aria-labelledby="list-title"><div class="section-heading"><div><span class="eyebrow">OPPORTUNITY LIBRARY</span><h2 id="list-title">Opportunity Directory</h2></div><div class="filter-actions"><button id="restore-defaults" class="text-button" hidden>Restore defaults</button><button id="reset" class="text-button">Clear filters <svg class="glyph" aria-hidden="true"><use href="#i-reset"/></svg></button></div></div><form id="filters" class="filters" role="search"><div class="filter-top"><label class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16L21 21"/></svg><span class="sr-only">Search programme, funder, field or eligibility</span><input id="search" type="search" placeholder="Search grants, funders, fields…"></label><div class="scope-context" id="scope-context"></div><button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-fold">Filters<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6L8 10L12 6"/></svg></button></div><div id="filter-fold" class="filter-fold" hidden><div id="filter-menus" class="filter-menus" aria-label="Opportunity filters"></div></div><div id="country-row" class="country-row" role="group" aria-label="Filter by destination" hidden></div><div id="active-filters" class="active-filters" aria-label="Active filters" hidden></div></form><div class="results-bar"><p id="result-count" role="status" aria-live="polite"></p><div class="view-tools"><label class="sort"><span class="sr-only">Sort</span><select id="sort" aria-label="Sort"><option value="priority">Open &amp; soonest first</option><option value="category">By funding type</option></select></label><div class="layout-switch" role="group" aria-label="Display layout"><button type="button" data-layout="timeline" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2V18M10 4H18M10 10H16M10 16H18"/><circle cx="5" cy="4" r="1.5"/><circle cx="5" cy="10" r="1.5"/><circle cx="5" cy="16" r="1.5"/></svg>Timeline</button><button type="button" data-layout="list" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4H18M6 10H18M6 16H18M2 4H3M2 10H3M2 16H3"/></svg>List</button><button type="button" data-layout="cards" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Cards</button></div></div></div><p id="coverage-note" class="coverage-note" hidden></p><div id="cards" class="cards list-layout timeline-layout">${enPreRenderedCards}</div><div id="empty" class="empty" hidden><span aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#i-search"/></svg></span><h3>No matching opportunities</h3><p>Try clearing a few filters or switching destinations in the sidebar.</p><button id="empty-reset" class="primary-button">Clear all filters</button></div><div id="load-error" class="error" hidden>Opportunity data could not be loaded. Please refresh or use the official portals below.</div></section>
@@ -2093,6 +2120,7 @@ const directoryHtml = `<section class="seo-directory" aria-labelledby="seo-direc
 
 if (!SKIP_INDEX) {
   indexHtml = replaceBetween(indexHtml, '<!-- SEO:HEAD:START -->', '<!-- SEO:HEAD:END -->', headSnippet);
+  indexHtml = replaceBetween(indexHtml, '<!-- SEO:LANG:START -->', '<!-- SEO:LANG:END -->', renderLangMenu({ isEnglish: false, altHref: 'en/' }));
   indexHtml = replaceBetween(indexHtml, '<!-- SEO:CARDS:START -->', '<!-- SEO:CARDS:END -->', preRenderedCards);
   indexHtml = replaceBetween(indexHtml, '<!-- SEO:DIRECTORY:START -->', '<!-- SEO:DIRECTORY:END -->', directoryHtml);
   fs.writeFileSync(indexPath, indexHtml, 'utf8');
