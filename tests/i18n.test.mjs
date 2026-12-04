@@ -175,9 +175,9 @@ test('English grant detail pages, hubs, mutual hreflang, and GEO feeds have no s
     assert.ok(fs.existsSync(path.join('site', rel)), 'missing EN hub: ' + rel);
   }
 
-  // Ensure /en/index.html contains no Chinese characters other than the single "中文" switcher link
+  // Ensure /en/index.html contains no Chinese characters other than the language menu's "简体中文" entry
   const cjkTokens = [...enHtml.matchAll(/[\u4e00-\u9fff]+/g)].map(m => m[0]);
-  assert.deepEqual([...new Set(cjkTokens)], ['中文']);
+  assert.deepEqual([...new Set(cjkTokens)], ['简体中文']);
 
   assert.match(fs.readFileSync('site/en/llms.txt', 'utf8'), /SciGrant Radar \(English Edition\)/);
   assert.match(fs.readFileSync('site/en/llms-full.txt', 'utf8'), /https:\/\/scigrantradar\.com\/en\/grant\//);

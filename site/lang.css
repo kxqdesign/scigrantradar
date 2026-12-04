@@ -1,0 +1,63 @@
+/* Language menu and the one-time "also available in…" notice. Shared by the interactive
+   radar (dark sidebar) and the static pages (dark header). */
+.lang-menu{position:relative;flex:none;font-size:14px;line-height:1.2;color:#d7e7dd}
+.lang-menu summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:38px;padding:7px 10px;border:1px solid #5e7b7166;border-radius:8px;color:inherit;cursor:pointer;user-select:none;white-space:nowrap;transition:background .15s,color .15s}
+.lang-menu summary::-webkit-details-marker{display:none}
+.lang-menu summary::marker{content:""}
+.lang-menu summary:hover,.lang-menu[open] summary{background:#2b494a;color:#fff}
+.lang-menu summary:focus-visible,.lang-options a:focus-visible,.lang-suggest a:focus-visible,.lang-suggest button:focus-visible{outline:3px solid #dfb65a;outline-offset:2px}
+.lang-globe,.lang-chevron,.lang-check{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lang-globe{width:18px;height:18px}
+.lang-chevron{width:14px;height:14px;margin-left:auto;transition:transform .15s}
+.lang-menu[open] .lang-chevron{transform:rotate(180deg)}
+.lang-short{display:none}
+.lang-sr{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.lang-options{position:absolute;top:calc(100% + 6px);right:0;z-index:60;min-width:200px;margin:0;padding:6px;list-style:none;background:#fff;color:#1d3336;border:1px solid #d3dcd5;border-radius:10px;box-shadow:0 12px 32px #0e292738}
+.lang-options li{margin:0}
+.lang-options a,.lang-options .lang-current{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;min-height:40px;padding:8px 10px;border-radius:7px;color:inherit;text-decoration:none;font-size:14px;line-height:1.3}
+.lang-options a:hover{background:#edf3ee}
+.lang-options .lang-current{font-weight:650;cursor:default}
+.lang-check{width:16px;height:16px;stroke:#1a5d59;stroke-width:2}
+.lang-options small{grid-column:1/-1;font-size:12px;font-weight:400;line-height:1.4;color:#5a6f69}
+
+/* Static pages: brand on the left, navigation, then the menu at the far right. */
+.header-inner .top-nav{margin-left:auto}
+@media(max-width:1020px){
+ .header-inner .lang-menu{order:2;margin-left:auto}
+ .header-inner .top-nav{order:3;flex-basis:100%;margin-left:0}
+}
+
+/* Interactive radar, desktop: last row of the sidebar, opening upwards. */
+.sidebar>.lang-menu{margin-top:14px}
+.sidebar>.lang-menu summary{min-height:40px}
+.sidebar>.lang-menu .lang-options{top:auto;bottom:calc(100% + 6px);left:0;right:0;min-width:0}
+.sidebar>.lang-menu .lang-chevron{transform:rotate(180deg)}
+.sidebar>.lang-menu[open] .lang-chevron{transform:none}
+
+/* Interactive radar, phone and tablet: compact button in the top bar, beside the menu button. */
+@media(max-width:900px){
+ .sidebar>.lang-menu{position:absolute;top:13px;right:calc(5% + 52px);margin:0}
+ .sidebar>.lang-menu summary{justify-content:center;gap:5px;width:66px;height:44px;padding:0;border-radius:10px;border-color:#5e7b714d}
+ .sidebar>.lang-menu .lang-name,.sidebar>.lang-menu .lang-chevron{display:none}
+ .sidebar>.lang-menu .lang-short{display:inline}
+ .sidebar>.lang-menu .lang-options{top:calc(100% + 8px);bottom:auto;left:auto;right:0;min-width:210px}
+ .sidebar .mobile-nav-toggle{margin-left:74px}
+}
+/* Narrow phones: the wordmark gives up a little size so brand, language and menu fit on one row. */
+@media(max-width:400px){html[lang="en"] .sidebar .brand-wordmark strong{font-size:18px}html[lang="en"] .sidebar .brand-wordmark small{font-size:11px}}
+@media(max-width:350px){
+ .sidebar .brand-wordmark strong{font-size:18px}.sidebar .brand-wordmark small{font-size:11px}
+ html[lang="en"] .sidebar .brand-wordmark strong{font-size:16px}html[lang="en"] .sidebar .brand-wordmark small{font-size:10px}
+ .sidebar>.lang-menu summary{width:44px}.sidebar>.lang-menu .lang-short{display:none}
+ .sidebar .mobile-nav-toggle{margin-left:52px}
+}
+
+.lang-suggest{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:90;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);padding:9px 8px 9px 16px;background:#182f32;color:#e9f0e9;border:1px solid #46615b;border-radius:12px;box-shadow:0 12px 36px #0e292755;font-size:14px;line-height:1.4;animation:lang-suggest-in .22s ease-out}
+.lang-suggest p{margin:0;min-width:0}
+.lang-suggest-go{flex:none;padding:8px 13px;border-radius:8px;background:#e8f2e2;color:#173b35;font-weight:650;text-decoration:none;white-space:nowrap}
+.lang-suggest-go:hover{background:#fff}
+.lang-suggest-close{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:transparent;color:#c2d4c9;font-size:22px;line-height:1;cursor:pointer}
+.lang-suggest-close:hover{background:#2b494a;color:#fff}
+@keyframes lang-suggest-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.lang-suggest{animation:none}.lang-chevron,.lang-menu summary{transition:none}}
+@media print{.lang-menu,.lang-suggest{display:none!important}}
