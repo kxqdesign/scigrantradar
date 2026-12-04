@@ -1,6 +1,137 @@
 {
   "runs": [
     {
+      "id": "research-2026-12-04-shenzhen-chongqing",
+      "kind": "research",
+      "date": "2026-12-04",
+      "at": "2026-12-04T13:04:58.000Z",
+      "outcome": "partial",
+      "summary": "补充深圳与重庆：新增10条。深圳市科技创新局网站对脚本返回521，改用浏览器逐页阅读通知与申请指南附件，新增青年项目、重点项目（第一批）、深港联合资助A类、深港澳C类、鲲鹏青年创新与科技战略研究6条；重庆市社科联官网新增社科规划年度项目、博士和培育项目、合作项目与协同研究基地项目4条，日期均按原文逐字核对。重庆市科技局等 cq.gov.cn 站点无法访问，重庆市自然科学基金未能核实，未收录。本次只核对新增记录。",
+      "added": 10,
+      "updated": 0,
+      "checkedIds": [
+        "shenzhen-nsf-youth-2026",
+        "shenzhen-nsf-key-2026-b1",
+        "shenzhen-hk-joint-a-2026",
+        "shenzhen-hkmo-c-2026",
+        "shenzhen-kunpeng-youth-innovation-2026",
+        "shenzhen-strategy-research-2026",
+        "chongqing-social-annual-2026",
+        "chongqing-social-phd-2026",
+        "chongqing-social-coop-2026",
+        "chongqing-xi-culture-base-2026"
+      ],
+      "checkedSources": [
+        {
+          "url": "https://stic.sz.gov.cn/xxgk/tzgg/content/post_12871215.html",
+          "label": "深圳市自然科学基金 · 青年项目 2026（A/B/C类与海外） · 2026年度青年项目申请指南发布通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/attachment/1/1727/1727784/12871215.docx",
+          "label": "深圳市自然科学基金 · 青年项目 2026（A/B/C类与海外） · 2026年度青年项目申请指南（附件1）",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/xxgk/tzgg/content/post_12807588.html",
+          "label": "深圳市自然科学基金 · 重点项目 2026（第一批） · 2026年度重点项目（第一批）申请指南发布通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/attachment/1/1721/1721894/12807588.docx",
+          "label": "深圳市自然科学基金 · 重点项目 2026（第一批） · 重点项目（第一批）申请指南（附件1）",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/xxgk/tzgg/content/post_13018864.html",
+          "label": "深圳市自然科学基金 · 深港联合资助A类项目 2026 · 2026年度深港联合资助A类项目申请指南发布通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/attachment/1/1760/1760124/13018864.doc",
+          "label": "深圳市自然科学基金 · 深港联合资助A类项目 2026 · 深港联合资助A类项目申请指南（附件1）",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/xxgk/tzgg/content/post_13047544.html",
+          "label": "深圳市自然科学基金 · 深港澳C类项目 2026 · 2026年度深港澳C类项目申请指南发布通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/attachment/1/1764/1764233/13047544.docx",
+          "label": "深圳市自然科学基金 · 深港澳C类项目 2026 · 深港澳C类项目申请指南（附件1）",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/xxgk/tzgg/content/post_12897403.html",
+          "label": "深圳鲲鹏青年创新项目 · 2026 · 2026年深圳鲲鹏青年创新项目申请指南发布通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/attachment/1/1732/1732492/12897403.docx",
+          "label": "深圳鲲鹏青年创新项目 · 2026 · 鲲鹏青年创新项目申请指南（附件1）",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/xxgk/tzgg/content/post_12900667.html",
+          "label": "深圳市科技战略研究项目 · 2026年度 · 2026年度科技战略研究项目申请指南发布通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/attachment/1/1732/1732703/12900667.docx",
+          "label": "深圳市科技战略研究项目 · 2026年度 · 科技战略研究项目申请指南（附件1）",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.cqskl.com/web/article/1527244608947949568/web/content_1527244608947949568.html",
+          "label": "重庆市社会科学规划 · 年度项目与中特理论项目 2026 · 2026年年度项目和中特理论项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.cqskl.com/web/article/1554509410430685184/web/content_1554509410430685184.html",
+          "label": "重庆市社会科学规划 · 博士项目与培育项目 2026 · 2026年度博士和培育项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.cqskl.com/web/article/1575536060735627264/web/content_1575536060735627264.html",
+          "label": "重庆市社会科学规划 · 合作项目 2026 · 2026年合作项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.cqskl.com/web/article/1578455161211138048/web/content_1578455161211138048.html",
+          "label": "习近平文化思想研究中心重庆市协同研究基地项目 · 2026 · 2026年协同研究基地项目申报公告",
+          "result": "checked"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/xxgk/tzgg/",
+          "label": "深圳市科技创新局 · 通知公告",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.cqskl.com/web/column/col1916345.html",
+          "label": "重庆市社会科学界联合会 · 通知公告",
+          "result": "checked"
+        }
+      ],
+      "issues": [
+        {
+          "url": "https://kjj.cq.gov.cn/",
+          "label": "重庆市科学技术局",
+          "message": "cq.gov.cn 各站点（科技局、市政府、人社局）连接超时，浏览器也无法打开；重庆市自然科学基金、博士后科研项目特别资助等未能读取原文，未收录。"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/xxgk/tzgg/",
+          "label": "深圳市科技创新局",
+          "message": "网站对普通脚本请求返回521，需在浏览器中阅读；每周自动更新时可能读取不到，需改用浏览器或人工复核。"
+        },
+        {
+          "url": "https://stic.sz.gov.cn/xxgk/tzgg/content/post_13022906.html",
+          "label": "深圳鲲鹏青年创业项目 2026",
+          "message": "面向创业项目，非科研资助，未收录；孔雀团队创业项目同理。"
+        }
+      ]
+    },
+    {
       "id": "research-2026-12-04-coverage",
       "kind": "research",
       "date": "2026-12-04",

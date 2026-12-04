@@ -94,6 +94,9 @@ const PROVINCE_SLUGS = {
   '黑龙江': 'heilongjiang',
   '湖南': 'hunan',
   '辽宁': 'liaoning',
+  '山东': 'shandong',
+  '福建': 'fujian',
+  '重庆': 'chongqing',
   '香港': 'hong-kong',
   '澳门': 'macao',
   '台湾': 'taiwan',
@@ -105,6 +108,7 @@ const CITY_SLUGS = {
   '广州': 'guangzhou', '深圳': 'shenzhen', '韶关': 'shaoguan',
   '合肥': 'hefei', '西安': 'xian', '武汉': 'wuhan', '成都': 'chengdu',
   '哈尔滨': 'harbin', '长沙': 'changsha', '沈阳': 'shenyang', '大连': 'dalian',
+  '济南': 'jinan', '青岛': 'qingdao', '福州': 'fuzhou', '厦门': 'xiamen',
 };
 
 const COUNTRY_HUBS = [
@@ -849,7 +853,7 @@ const provinceEntries = Object.keys(AREAS)
 const provincePills = provinceEntries.map(e => [`${e.prov}科研项目`, `/region/${e.slug}/`, e.items.length]);
 
 for (const { prov, slug, items } of provinceEntries) {
-  const isMunicipality = ['北京', '上海'].includes(prov);
+  const isMunicipality = ['北京', '上海', '重庆'].includes(prov);
   const label = isMunicipality ? `${prov}市` : `${prov}省`;
   buildHubPage({
     urlPath: `/region/${slug}/`,
