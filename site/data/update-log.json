@@ -1,6 +1,86 @@
 {
   "runs": [
     {
+      "id": "research-2026-12-04-fujian",
+      "kind": "research",
+      "date": "2026-12-04",
+      "at": "2026-12-04T13:19:05.000Z",
+      "outcome": "partial",
+      "summary": "补充福建：新增4条——医疗卫生领域科技创新联合资金、创新战略研究计划联合项目（省科协、福建社会科学院两批）、省教育科学规划课题，日期均按官方原文逐字核对。2027年度省自然科学基金通知截至今日尚未发布（上一轮发布于2025年11月17日）。省社科规划办与厦门、福州科技局网站无法访问，未收录。本次只核对新增记录。",
+      "added": 4,
+      "updated": 0,
+      "checkedIds": [
+        "fujian-health-joint-fund-2026",
+        "fujian-strategy-research-kx-2026",
+        "fujian-strategy-research-fass-2026",
+        "fujian-education-planning-2026"
+      ],
+      "checkedSources": [
+        {
+          "url": "https://kjt.fujian.gov.cn/xxgk/ghjhlm/ndjh/202606/t20260603_7156185.htm",
+          "label": "福建省医疗卫生领域科技创新联合资金项目 · 2026 · 2026年度医疗卫生领域联合资金申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.fujian.gov.cn/xxgk/ghjhlm/ndjh/202606/P020260603583055658578.docx",
+          "label": "福建省医疗卫生领域科技创新联合资金项目 · 2026 · 申报指南（闽科社〔2026〕3号）",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.fujian.gov.cn/xxgk/ghjhlm/ndjh/202605/t20260518_7149085.htm",
+          "label": "福建省创新战略研究计划联合项目（省科协）· 2026 · 2026年创新战略研究计划联合项目（省科协）申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.fujian.gov.cn/xxgk/tzgg/202609/t20260930_7220915.htm",
+          "label": "福建省创新战略研究计划联合项目（福建社会科学院）· 2026 · 2026年创新战略研究计划联合项目（福建社会科学院）申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://jyt.fujian.gov.cn/ztzl/fjsjykxyjs/tzgg/202606/t20260629_7169198.htm",
+          "label": "福建省教育科学规划课题 · 2026 · 2026年省教育科学规划课题申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kjt.fujian.gov.cn/xxgk/ghjhlm/ndjh/",
+          "label": "福建省科学技术厅 · 年度计划",
+          "result": "checked"
+        },
+        {
+          "url": "https://jyt.fujian.gov.cn/ztzl/fjsjykxyjs/tzgg/",
+          "label": "福建省教育科学研究所 · 通知公告（省教育科学规划）",
+          "result": "checked"
+        }
+      ],
+      "issues": [
+        {
+          "url": "https://www.fjskl.org.cn/",
+          "label": "福建省社会科学界联合会（省社科规划）",
+          "message": "网站连接超时，未找到可读取的2026年度省社科规划项目官方通知或权威转载，未收录。"
+        },
+        {
+          "url": "https://sti.xm.gov.cn/",
+          "label": "厦门市科学技术局",
+          "message": "网站连接超时；厦门市自然科学基金等未能读取原文，未收录。"
+        },
+        {
+          "url": "https://kjj.fuzhou.gov.cn/",
+          "label": "福州市科学技术局",
+          "message": "网站连接超时，未收录。"
+        },
+        {
+          "url": "https://kjt.fujian.gov.cn/xxgk/ghjhlm/ndjh/",
+          "label": "福建省自然科学基金 2027年度",
+          "message": "截至2026年12月4日省科技厅年度计划栏目未见2027年度省自然科学基金申报通知；发布后应新增记录。"
+        },
+        {
+          "url": "https://kjt.fujian.gov.cn/xxgk/tzgg/202604/P020260429368743027317.docx",
+          "label": "省创新战略研究定向项目（第三、四批）",
+          "message": "定向项目已指定承担单位，不对外公开申报，未收录。"
+        }
+      ]
+    },
+    {
       "id": "research-2026-12-04-shenzhen-chongqing",
       "kind": "research",
       "date": "2026-12-04",
