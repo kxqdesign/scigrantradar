@@ -109,7 +109,7 @@
     "dateLabel": "Spring review cutoff: Jan 22, 2027, 14:00 CET",
     "timeNote": "Applications accepted year-round; this date is the hard cutoff for the spring evaluation, requiring complete submission including references and host acceptance. Eligibility is calculated as of the actual submission date.",
     "summary": "Supports up to two years of international postdoctoral research in the life sciences, emphasizing a new research direction and mechanistic biological questions.",
-    "eligibility": "PhD required prior to start; degree holders must normally be within 2 years of PhD completion at submission and have a first-author accepted paper or eligible peer-reviewed preprint. Cross-border mobility is mandatory—applicants cannot return to their PhD country or PhD supervisor, and must not have lived/worked in the destination country for more than 6 months in the 18 months prior to submission. Host labs are limited to 1 fellow per round, and the project cannot directly continue doctoral work.",
+    "eligibility": "PhD required prior to start; degree holders must normally be within 2 years of PhD completion at submission and have a first-author accepted paper or eligible peer-reviewed preprint. Cross-border mobility is mandatory—applicants cannot return to their PhD country or PhD supervisor, and must not have lived/worked in the destination country for more than 6 months in the 18 months prior to submission. Host labs are limited to 1 fellow per round, and the project cannot directly continue doctoral work. Per the official notice, for applications submitted after 22 January 2027 at 14:00 CET, applicants may only submit once in their lifetime (reapplication is no longer permitted).",
     "support": "Up to 2 years of salary or stipend set according to host-country rates, plus relocation and eligible childcare support.",
     "prep": "Recommended 2–3 months ahead",
     "next": "Verify your PhD award date and 18-month country residence history, confirm the host lab's round quota, and arrange reference letters early.",
@@ -243,7 +243,7 @@
     "org": "The Royal Society",
     "fields": "Natural Sciences · Engineering · Medicine",
     "dateLabel": "Opens Jan 13, 2027 · Closes Mar 10, 2027",
-    "timeNote": "UK time; exact closing hour is not listed on the official page. Outcomes expected by Aug 23, 2027.",
+    "timeNote": "UK time; no exact closing time is stated on the official page. Outcomes are expected no later than 31 August 2027.",
     "summary": "Highly competitive two-year UK postdoctoral fellowship for non-UK early-career researchers (2025/26 success rate ~3%).",
     "eligibility": "Must hold a PhD or have passed the viva by the deadline, with no more than 5 years of full-time postdoctoral experience (excluding career breaks). Requires a UK co-applicant/sponsor, who may support only one application per round. Open to all non-UK nationalities; awardees qualify for the UK Global Talent Visa fast-track.",
     "support": "Up to £280,000 over two years covering salary and associated costs, research expenses, and relocation.",
@@ -374,8 +374,8 @@
     "name": "Royal Society Research Grants · 2027",
     "org": "The Royal Society",
     "fields": "Natural Sciences · Engineering · Mathematics",
-    "dateLabel": "2027 round expected Jan – late Mar · Official dates TBC",
-    "timeNote": "Official page gives indicative months only (opening Jan 2027, closing late Mar 2027), not confirmed dates. The 2026 round opened Jan 29, closed Mar 26, and announced outcomes by Jul 31.",
+    "dateLabel": "Opens Jan 28, 2027 · Closes Mar 25, 2027",
+    "timeNote": "Official dates: opens 28 January 2027, closes 25 March 2027 (no exact time listed), with outcomes expected by 16 August 2027. The 2026 round ran from 29 January to 26 March.",
     "summary": "Provides up to £30,000 in one-year seed funding for researchers newly appointed to their first independent research position in the UK.",
     "eligibility": "Must hold a PhD or equivalent; be within the first five years of a first independent research post (first permanent faculty post, first independent fellowship, or openly competed fixed-term post); be employed at an eligible UK institution and resident in the UK; and have independent lab space and authority to serve as primary PhD supervisor.",
     "support": "Up to £30,000 for up to 12 months.",
@@ -574,7 +574,7 @@
     "org": "The Royal Society / Wolfson Foundation",
     "fields": "Natural Sciences (Biomedical Sciences, Chemistry, Engineering, Mathematics & Physics)",
     "dateLabel": "Opens 9 December 2026; closes 10 February 2027 (nomination form due by 22 January 2027)",
-    "timeNote": "Exact cut-off time is not specified on the official page. The host institution must submit the nomination form by 22 January 2027, with outcomes announced no later than 12 July 2027. 2027 Round 2 opens 9 June, nomination closes 23 July, and full application closes 11 August.",
+    "timeNote": "No exact closing time stated on the official page. Host institutions must submit nomination forms by 22 January 2027, with outcomes by 31 July 2027. Round 2 of 2027 opens 9 June, nominations close 23 July, and applications close 11 August.",
     "summary": "Enables mid-career or senior researchers based overseas to take a sabbatical research visit to a UK university or research institution, well suited for faculty retaining their home-country posts.",
     "eligibility": "Open to established mid-career or senior researchers with a strong track record. Applicants must first be nominated by a representative of the UK host institution before completing the application themselves.",
     "support": "Up to £125,000 for a total visit of 12 months, taken either continuously full-time or flexibly in blocks (minimum 3 months each) over 24 months; visiting stipend up to £80,000/year full-time.",
@@ -590,7 +590,7 @@
     "org": "The Royal Society / Wolfson Foundation",
     "fields": "Natural Sciences",
     "dateLabel": "Opens 9 December 2026; closes 10 February 2027 (nomination due by 22 January 2027)",
-    "timeNote": "Exact cut-off time is not specified on the official page. Nominations close 22 January 2027. 2027 Round 2 opens 9 June and closes 11 August.",
+    "timeNote": "No exact closing time stated on the official page. Nominations close 22 January 2027, with outcomes by 31 July 2027. Round 2 of 2027 opens 9 June and closes 11 August.",
     "summary": "A five-year award helping UK universities recruit senior or exceptionally outstanding mid-career research leaders from overseas; candidates must be negotiating a long-term UK university post.",
     "eligibility": "Targeted at senior researchers or exceptionally strong mid-career leaders. Must be nominated by the Vice-Chancellor or Pro-Vice-Chancellor of the UK host institution and hold a formal appointment there upon award. Transfers between UK institutions are not eligible.",
     "support": "Up to 5 years and up to £300,000; salary enhancement capped at 20% of salary; relocation and visa costs may be requested on top of the award cap.",
@@ -753,8 +753,8 @@
     "name": "DLR-DAAD Research Fellowships",
     "org": "German Academic Exchange Service (DAAD) / German Aerospace Center (DLR)",
     "fields": "Aeronautics · Space · Energy · Transport · Digitalisation · Security",
-    "dateLabel": "Positions posted year-round with varying deadlines · First-come, first-served",
-    "timeNote": "No single unified deadline: each position under \"DLR-DAAD Fellowships – Current offers\" specifies its own closing date, and slots are awarded on a first-come, first-served basis.",
+    "dateLabel": "Main programme page currently marked unavailable · Check \"Current offers\" for open vacancies",
+    "timeNote": "The DAAD programme overview currently states \"Currently you cannot apply for this programme\"; individual vacancy deadlines are listed separately under \"DLR-DAAD Fellowships – Current offers\" on a first-come, first-served basis.",
     "summary": "A joint DAAD and German Aerospace Center fellowship programme tied to specific project openings published by DLR institutes, spanning four tracks from doctoral students to senior visiting scientists.",
     "eligibility": "Doctoral track: degree obtained no more than 6 years ago; postdoctoral track: PhD obtained no more than 2 years ago; additional tracks for Senior Scientists and Visiting Researchers. Applications must target a specific listed opening.",
     "support": "Doctoral students: €1,760/month for 36 months; postdocs: €2,400/month for 7–24 months; senior scientists: €2,760/month for 1–3 months; visiting researchers: €1,760 or €2,400/month for 1–6 months.",
@@ -900,13 +900,13 @@
     "name": "Royal Society Career Development Fellowship · 2027",
     "org": "The Royal Society",
     "fields": "Natural Sciences (excluding clinical research, social sciences, and humanities)",
-    "dateLabel": "Open, closes 18 November 2026",
-    "timeNote": "Closing time is not specified on the official page. Results will be announced no later than 30 June 2027. The 2028 round is expected to open in September 2027 and close in November 2027, exact dates TBA.",
+    "dateLabel": "Closed on Nov 18, 2026",
+    "timeNote": "The 2027 round ran from 22 September to 18 November 2026 (no exact closing time stated), with outcomes by 30 June 2027. The 2028 round is listed to open 21 September 2027 and close 17 November 2027 (outcomes by 30 June 2028).",
     "summary": "A pilot four-year fellowship supporting early-career postdoctoral researchers from Black heritage backgrounds to conduct research at UK institutions, awarding up to 8 fellowships annually.",
     "eligibility": "Less than 24 months of full-time postdoctoral experience as of 18 November 2026; must hold a PhD or obtain it before the fellowship starts. Applicants must independently secure a UK academic sponsor (the Royal Society does not assist with matching). Shortlisted candidates must attend an in-person interview.",
     "support": "Four years, up to £703,800: salary and indirect costs funded at 80%, research expenses at 100%, with at least £30,000 per year for research expenses plus up to £5,000 per year for training; relocation and visa costs may be requested outside the cap.",
     "prep": "Recommended 3–4 months ahead; very tight for the current round",
-    "next": "The current deadline is imminent; eligible candidates may prepare for the 2028 round by first securing a UK sponsor and host institution.",
+    "next": "The 2027 round has closed; eligible applicants can prepare for the 2028 round (opening 21 September 2027) and secure a UK sponsor and host institution early.",
     "geographyNote": "Pilot scheme exclusively for researchers who self-identify as being from a Black heritage background under the 2021 England and Wales Census classification; applicants must be UK nationals, have completed part of their education in the UK, or have previously held a postdoctoral position in the UK. Must be carried out at a UK institution.",
     "sourceLabels": [
       "Royal Society · Career Development Fellowship",
@@ -1323,14 +1323,14 @@
     "name": "Lise Meitner Excellence Program · 2027",
     "org": "Max Planck Society",
     "fields": "All Max Planck Society sections",
-    "dateLabel": "Next call expected spring 2027; exact dates TBA",
-    "timeNote": "The official page states only that the next call is scheduled for spring 2027.",
+    "dateLabel": "New unified tenure-track call expected Autumn 2027 (exact dates TBA)",
+    "timeNote": "Official Max Planck page announces that the Lise Meitner Excellence Program is evolving into a unified tenure-track programme open to all genders, with the first call expected in Autumn 2027 (superseding the earlier Spring 2027 schedule); exact dates have not been announced.",
     "summary": "Provides outstanding early-career scientists (primarily women) with their own research group at a Max Planck Institute and guaranteed access to a W2 tenure-track evaluation.",
     "eligibility": "Ideally no more than 9 years post-PhD. Requires two referees; some sections also require a letter of acceptance from a Max Planck Institute director.",
     "support": "Own research group plus personnel and operating funds; guaranteed entry into a W2 tenure-track procedure evaluated within 5 years. Exact funding amounts are not listed on the page.",
     "prep": "Recommended 4–6 months ahead",
-    "next": "Watch for the spring 2027 call announcement and contact prospective host institutes early.",
-    "geographyNote": "Open to all nationalities and current locations; primarily aimed at outstanding female scientists, though the official call notes that applications from all genders are welcome.",
+    "next": "Monitor the Max Planck Society announcement for the Autumn 2027 tenure-track call and contact prospective host institutes early.",
+    "geographyNote": "Open to all nationalities and current places of residence; transitioning from a women-focused excellence scheme into a unified tenure-track programme open to all genders.",
     "sourceLabels": [
       "Max Planck Society · Lise Meitner Excellence Program"
     ]
@@ -1437,8 +1437,8 @@
     "name": "MSCA Doctoral Networks · 2026",
     "org": "European Commission / Marie Skłodowska-Curie Actions",
     "fields": "All disciplines",
-    "dateLabel": "Open; closes November 24, 2026",
-    "timeNote": "The consulted official page does not specify a cutoff time.",
+    "dateLabel": "Closed on Nov 24, 2026",
+    "timeNote": "The European Research Executive Agency (REA) page confirms that the MSCA Doctoral Networks 2026 call closed on 24 November 2026 (no exact closing time listed).",
     "summary": "Funds consortia of universities, research institutions, and enterprises to train doctoral candidates; for prospective students, it is a major source of salaried PhD positions.",
     "eligibility": "Institutions apply as a consortium. Doctoral candidates: mobility rule requires having resided or carried out main activity in the recruiting country for no more than 12 months in the 36 months prior to recruitment.",
     "support": "Networks run up to 4 years (5 years for Joint Doctorates); doctoral fellowships last 3–36 months (up to 48 months for Joint Doctorates).",
@@ -1926,8 +1926,8 @@
     "name": "A*STAR Graduate Scholarship (AGS) · 2027",
     "org": "Agency for Science, Technology and Research (A*STAR)",
     "fields": "Science and Engineering: STEM · Semiconductors · Quantum · Computing",
-    "dateLabel": "Opens 15 December 2026; closes 1 February 2027",
-    "timeNote": "No closing time is stated on the official page; another section of the same page states \"1 November to 1 February\"—follow the year-stamped dates. A second annual cycle opens on 1 June and closes on 10 August.",
+    "dateLabel": "Recurring Dec 15 – Feb 1 pattern listed without confirmed year",
+    "timeNote": "The official page lists a recurring annual cycle without a specific year and contains two conflicting opening dates (15 December vs 1 November); exact confirmed dates await official publication. A second round is listed as 1 June to 10 August.",
     "summary": "Supports students pursuing a PhD at a Singapore Autonomous University while conducting research at an A*STAR research institute for up to 4 years.",
     "eligibility": "At least a Second-Class (Upper) Honours degree; in the final semester of study; must obtain PhD admission to a Singapore Autonomous University. A mid-term track is also available for current PhD students who have completed at least one semester.",
     "support": "Up to 4 years; full tuition fees; monthly stipend of SGD 4,500 / 4,100 / 3,600 (Singapore Citizen / Permanent Resident / International Student) for the STEM track, or SGD 6,200 / 5,600 / 5,000 for specialized tracks; plus an overseas research attachment of up to 12 months.",
@@ -2210,6 +2210,119 @@
     "sourceNote": "Eligibility and terms are sourced from NTU's programme page.",
     "sourceLabels": [
       "NTU · Lee Kuan Yew Postdoctoral Fellowship"
+    ]
+  },
+  "ukri-policy-fellowships-2027": {
+    "name": "UKRI Sector Transition: UKRI Policy Fellowships · 2027",
+    "org": "UK Research and Innovation (UKRI)",
+    "fields": "All UKRI Research Remits",
+    "dateLabel": "Opened Nov 17, 2026 · Closes Feb 16, 2027, 16:00 UK time",
+    "timeNote": "The UKRI \"Closes\" header states 16 February 2027, 16:00 UK time (the \"How to apply\" text appears to contain a typo reading 2026; check the official UKRI page). Shortlisting expected by 21 May 2027, interviews late June, outcomes in July, and start from 1 October 2027.",
+    "summary": "Funds early- and mid-career researchers for 18-month policy placements embedded within UK government or policy organisations.",
+    "eligibility": "Early- and mid-career researchers with a PhD or equivalent research experience employed at and resident in the UK through a UKRI-eligible organisation; submitted by the host research office via the UKRI Funding Service. Past or current UKRI Policy Fellows are ineligible.",
+    "support": "80% full economic cost (fEC): up to £180,000 for core fellowships, or up to £220,000 for What Works Innovation and Natural Hazards & Resilience tracks, plus a mandatory £15,000 flexible fund.",
+    "prep": "Recommended 3 months ahead",
+    "next": "Contact your UK host research office to confirm internal cut-offs and submit via the UKRI Funding Service.",
+    "geographyNote": "Restricted to researchers employed at a UKRI-eligible UK organisation and based in the UK; overseas institutions are not eligible.",
+    "sourceLabels": [
+      "UKRI · Sector transition: UKRI policy fellowships 2027"
+    ]
+  },
+  "gerda-henkel-research-scholarships-2027-05": {
+    "name": "Gerda Henkel Research Scholarships · May 2027 deadline",
+    "org": "Gerda Henkel Foundation",
+    "fields": "Historical Humanities: Archaeology · History · Art History · Historical Islamic Studies · History of Science · Legal History · Prehistory",
+    "dateLabel": "Applications must arrive by May 25, 2027",
+    "timeNote": "Official guidelines require applications to reach the foundation office by 25 May 2027 (no exact time listed). Decisions are made at the December 2027 committee meeting, with funding starting no earlier than January 2028. The following deadline falls in November 2027 (date TBA).",
+    "summary": "Individual research scholarships for postdoctoral and habilitated scholars in the historical humanities, with no requirement for a German institutional link.",
+    "eligibility": "Under rules effective 20 November 2026: postdoctoral applicants must be within 8 years of PhD completion; habilitated applicants within 5 years of Habilitation. The doctoral thesis must be published in full by a publisher (cumulative dissertations do not qualify), and the proposed topic must clearly diverge from the PhD thesis. Applicants receiving a concurrent salary are ineligible; simplified short-term fellowships were discontinued as of 1 July 2026.",
+    "support": "1–24 months; consult the official foundation page for current rates (prior round: €2,760/month for postdocs, €3,720/month for habilitated scholars).",
+    "prep": "Recommended 4–8 weeks ahead",
+    "next": "Verify the updated eligibility rules (8-year window and full thesis publication requirement), submit via the online form, and arrange referee uploads.",
+    "geographyNote": "Open to scholars of all nationalities worldwide, with no requirement for a host institution or residence in Germany.",
+    "sourceLabels": [
+      "Gerda Henkel Foundation · Research Scholarships"
+    ]
+  },
+  "hfsp-research-grants-2028": {
+    "name": "HFSP Research Grants (Program and Early Career) · 2028",
+    "org": "Human Frontier Science Program (HFSP)",
+    "fields": "Frontier Interdisciplinary Life Sciences",
+    "dateLabel": "Letter of Intent closes Mar 24, 2027, 09:00 US Eastern",
+    "timeNote": "Applicants must initiate a Letter of Intent ID by 16 March 2027, 09:00 US Eastern and submit by 24 March 2027, 09:00 US Eastern. System opening is described as mid-to-late January (unconfirmed). The 2028 guidelines release in December 2026; invited full proposals are expected around mid-September 2027.",
+    "summary": "Funds international teams of 2–4 laboratories for three years of innovative collaborative research across Early Career and Program tracks.",
+    "eligibility": "Teams of 2–4 independent investigators. Early Career track: all members must lead independent groups, be within 10 years of a PhD/MD, and within 5 years of starting an independent position. Program track: open to independent investigators at any career stage.",
+    "support": "Three years; fixed award amount scaled by team size (see official guidelines).",
+    "prep": "Recommended 4–6 months ahead",
+    "next": "Assemble an international team early and verify eligibility details once the December 2026 guidelines are published.",
+    "geographyNote": "The Principal Applicant's laboratory must be located in an HFSP Member country; co-investigators' laboratories may be located in any country worldwide.",
+    "sourceLabels": [
+      "HFSP · Research Grants"
+    ]
+  },
+  "hfsp-postdoctoral-2028": {
+    "name": "HFSP Postdoctoral Fellowships · 2028",
+    "org": "Human Frontier Science Program (HFSP)",
+    "fields": "Basic Life Sciences · Interdisciplinary Biology · Physics/Computing/Engineering to Life Sciences",
+    "dateLabel": "Opens Mar 10, 2027 · LOI closes May 11, 2027, 09:00 US Eastern",
+    "timeNote": "Online portal opens 10 March 2027; Letters of Intent must be initiated by 4 May 2027, 09:00 US Eastern and submitted by 11 May 2027, 09:00 US Eastern. Invitations go out mid-to-late August; invited full proposals close 21 September 2027, 09:00 US Eastern. Official 2028 guidelines release in December 2026.",
+    "summary": "Funds three years of high-risk, interdisciplinary basic life-science research across Long-Term (biology PhDs) and Cross-Disciplinary (non-biology PhDs) tracks.",
+    "eligibility": "Requires changing research field and relocating internationally; Long-Term track targets life-science PhDs, while Cross-Disciplinary track targets PhDs outside biology with minimal prior life-science training. Confirm exact PhD-year cut-offs in the December 2026 guidelines.",
+    "support": "36 months of living, research, and travel allowances scaled by host country (see official guidelines).",
+    "prep": "Recommended 3–4 months ahead",
+    "next": "Identify a new basic life-science research question and international host supervisor, then verify final eligibility in the December 2026 guidelines.",
+    "geographyNote": "International mobility required: applicants of any nationality may apply to work in an HFSP Member country, or nationals of HFSP Member countries may apply to work in any country worldwide; confirm final rules in the 2028 guidelines.",
+    "sourceLabels": [
+      "HFSP · Postdoctoral Fellowships & Eligibility"
+    ]
+  },
+  "sg-lky-postdoctoral-fellowship-2027": {
+    "name": "Lee Kuan Yew Postdoctoral Fellowship · 2027",
+    "org": "Lee Kuan Yew Endowment Fund (Hosted by NTU & NUS)",
+    "fields": "Engineering · Science · Medicine",
+    "dateLabel": "Open Nov 25, 2026 – Feb 10, 2027 (NTU window)",
+    "timeNote": "NTU lists the application window as 25 November 2026 to 10 February 2027 (no exact closing time stated); NUS dates should be checked separately.",
+    "summary": "A prestigious three-year postdoctoral fellowship for recent PhD graduates in engineering, science, or medicine, accompanied by an independent research grant.",
+    "eligibility": "Recent PhD graduates or researchers with at most one prior postdoctoral appointment. Application package requires a cover letter, CV with full publication list, research proposal, three international reference letters, three representative publications, and degree certificates.",
+    "support": "Three-year appointment with up to SGD 180,000 in research funding plus salary (exact salary figure not listed on the call page).",
+    "prep": "Recommended 2–3 months ahead",
+    "next": "Prepare your research proposal and three international references and submit online via the NTU portal (check NUS separately if applying there).",
+    "geographyNote": "Tenable at Nanyang Technological University (NTU) or National University of Singapore (NUS); dates in this record reflect the NTU call. No nationality restrictions are stated on the page.",
+    "sourceNote": "Criteria and application window taken from the NTU programme page.",
+    "sourceLabels": [
+      "NTU · Lee Kuan Yew Postdoctoral Fellowship"
+    ]
+  },
+  "vw-momentum-2027": {
+    "name": "Volkswagen Foundation Momentum · 2027",
+    "org": "Volkswagen Foundation",
+    "fields": "All Disciplines",
+    "dateLabel": "Closes Apr 6, 2027, 12:00 (timezone unspecified)",
+    "timeNote": "Official call page lists a deadline of 6 April 2027 at 12:00, with the subsequent round closing 4 April 2028; opening date and timezone are not specified.",
+    "summary": "Supports newly tenured professors at German universities (3–5 years post-tenure) to strategically develop their research profile and academic leadership rather than funding a single research project.",
+    "eligibility": "Professors in their first permanent/tenured professorship at a German university (including universities of arts/music and Baden-Württemberg universities of education) held for 3 to 5 years. Universities of applied sciences (HAW/FH) and non-university research institutes are ineligible.",
+    "support": "Up to €850,000 over 4 years in Phase 1, plus up to €200,000 over 2 years in Phase 2.",
+    "prep": "Recommended 2–3 months ahead",
+    "next": "Verify your tenure-date window and submit via the Volkswagen Foundation Funding Platform.",
+    "geographyNote": "Grants are awarded exclusively to German universities for professors holding their first tenured chair there; open to eligible faculty regardless of nationality.",
+    "sourceLabels": [
+      "Volkswagen Foundation · Momentum"
+    ]
+  },
+  "vw-circularity-critical-metals-2027": {
+    "name": "Volkswagen Foundation Circularity of Critical Metals · Collaborative Projects",
+    "org": "Volkswagen Foundation",
+    "fields": "Engineering & Natural Sciences (with optional Computer Science or Economics/Management)",
+    "dateLabel": "Closes Feb 15, 2027, 14:00 (timezone unspecified)",
+    "timeNote": "Official page lists an online Q&A session on 14 January 2027 at 10:30; opening date and timezone are not specified.",
+    "summary": "Funds interdisciplinary collaborative projects led by 2–3 principal investigators addressing the circularity of critical metals, with mandatory engagement with industry or stakeholders.",
+    "eligibility": "Principal investigators must hold a PhD and form an interdisciplinary collaboration of 2–3 PIs.",
+    "support": "Up to €1.2 million per project for up to 3 years; approximately 7 projects funded.",
+    "prep": "Recommended 2–3 months ahead",
+    "next": "Attend the Q&A session, assemble a German-led interdisciplinary team with stakeholder links, and submit via the Funding Platform.",
+    "geographyNote": "Funding is administered through German universities or research institutions, which normally lead the consortium; international partners may participate collaboratively.",
+    "sourceLabels": [
+      "Volkswagen Foundation · Circularity of Critical Metals"
     ]
   }
 }
