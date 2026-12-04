@@ -1,6 +1,82 @@
 {
   "runs": [
     {
+      "id": "research-2026-12-04-xiamen-fuzhou",
+      "kind": "research",
+      "date": "2026-12-04",
+      "at": "2026-12-04T13:30:08.000Z",
+      "outcome": "partial",
+      "summary": "补充厦门与福州：新增5条——厦门“习近平在厦门”第五批专项课题与2026年度社会科学调研课题，福州“科技副总”支持项目与“榕创之星”人才遴选，以及经厦门社科网转载的福建省社科基金专项项目。日期均按原文逐字核对。厦门市科技局与福州市科技局独立站点无法访问，福州科技局通知改从福州市政府门户读取；厦门市自然科学基金已并入省自然科学基金（见福建省自然科学基金记录）。本次只核对新增记录。",
+      "added": 5,
+      "updated": 0,
+      "checkedIds": [
+        "xiamen-xi-in-xiamen-5th-2026",
+        "xiamen-social-research-2026",
+        "fujian-ssf-xi-party-building-2026",
+        "fuzhou-tech-vice-president-2026",
+        "fuzhou-rongchuang-star-2026"
+      ],
+      "checkedSources": [
+        {
+          "url": "https://www.xmsk.cn/a/4-1512.html",
+          "label": "“习近平在厦门”系列理论研究 · 第五批专项课题 2026 · 第五批专项课题申报通知（厦门社科网）",
+          "result": "checked"
+        },
+        {
+          "url": "https://skc.xmu.edu.cn/info/1051/29121.htm",
+          "label": "厦门市社会科学调研课题 · 2026年度 · 厦门大学社科处转发通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://kyb.xujc.com/2026/0225/c1232a167592/page.htm",
+          "label": "厦门市社会科学调研课题 · 2026年度 · 厦门大学嘉庚学院转发通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.xmsk.cn/a/4-1462.html",
+          "label": "福建省社科基金专项项目 · “研究阐释习近平党建思想” 2026 · 申报公告（厦门社科网转载福建省社科联公告）",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.fuzhou.gov.cn/zgfzzt/skjj/kjzl/tzgg/202611/t20261112_5392595.htm",
+          "label": "福州市“科技副总”支持项目 · 2026年度 · 2026年度“科技副总”支持项目申报通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.fuzhou.gov.cn/zgfzzt/skjj/kjzl/tzgg/202607/t20260706_5343124.htm",
+          "label": "福州市“榕创之星”人才遴选 · 2026年度 · 2026年度“榕创之星”人才遴选通知",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.xmsk.cn/t/3.html",
+          "label": "厦门社科网 · 公告通知",
+          "result": "checked"
+        },
+        {
+          "url": "http://www.fuzhou.gov.cn/zgfzzt/skjj/kjzl/tzgg/",
+          "label": "福州市科学技术局 · 通知公告",
+          "result": "checked"
+        }
+      ],
+      "issues": [
+        {
+          "url": "https://sti.xm.gov.cn/",
+          "label": "厦门市科学技术局",
+          "message": "网站连接超时，浏览器也无法打开；厦门市科技计划、留学人员科研项目择优资助等未能读取原文，未收录。"
+        },
+        {
+          "url": "https://www.xmsk.cn/t/3.html",
+          "label": "厦门市社会科学调研课题 2026",
+          "message": "厦门社科网未检索到本轮申报通知原文，记录据两所高校转发通知整理；截止时点只见于厦门大学转发通知（3月6日18时），未能与原文核对，记录未写入时点字段。"
+        },
+        {
+          "url": "http://www.fuzhou.gov.cn/zgfzzt/skjj/kjzl/tzgg/202609/t20260910_5369995.htm",
+          "label": "福州市“人才飞地” 2026",
+          "message": "资助对象为单位建设的人才飞地平台，非个人科研资助，未收录。"
+        }
+      ]
+    },
+    {
       "id": "research-2026-12-04-fujian",
       "kind": "research",
       "date": "2026-12-04",
