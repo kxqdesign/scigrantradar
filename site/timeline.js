@@ -65,13 +65,25 @@ function renderTimeline(rows,today,lang){
 // irregular call would otherwise sit on next year's axis as if it were expected again. Each programme appears once, at the month of its latest round's date. A past round's dates are
 // shown as history for planning, never as next year's date: the record still says what the official notice confirmed.
 const RHYTHM_MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-// "建议提前 2–3 个月" → 3; "建议提前 6–8 周" → 2; a few days → 1. Without a stated lead time, two months.
-function leadMonths(prep){
-  const m=String(prep||'').match(/(\d+)\s*(?:[–-]\s*(\d+))?\s*(天|周|个月|days?|weeks?|months?)/i);
-  if(!m)return 2;
-  const n=Number(m[2]||m[1]);
-  if(/天|day/i.test(m[3]))return 1;
-  return /周|week/i.test(m[3])?Math.max(1,Math.ceil(n/4.3)):Math.max(1,n);
+// A record's `lead` is its suggested preparation time in a fixed form: "2-3 months", "6-8 weeks", "1-3 days", "6+ months".
+// The `prep` sentence beside it is for reading; nothing is worked out from its wording.
+function leadParts(lead){
+  const m=String(lead||'').match(/^(\d+)(?:-(\d+))?(\+)?\s(day|week|month)s?$/);
+  return m?{min:Number(m[1]),max:Number(m[2]||m[1]),more:!!m[3],unit:m[4]}:null;
+}
+// How many months of the planner's axis the preparation bar covers. Without a lead, two months.
+function leadMonths(lead){
+  const p=leadParts(lead);
+  if(!p)return 2;
+  return p.unit==='day'?1:p.unit==='week'?Math.max(1,Math.ceil(p.max/4.3)):Math.max(1,p.max);
+}
+// The lead as a row shows it: "提前 2–3 个月", "6–8 wk ahead". A record without one shows nothing.
+function leadShort(lead,en){
+  const p=leadParts(lead);
+  if(!p)return '';
+  const n=(p.min===p.max?p.min:p.min+'–'+p.max)+(p.more?'+':'');
+  const unit=p.unit==='day'?(en?' d':' 天'):p.unit==='week'?(en?' wk':' 周'):(en?' mo':' 个月');
+  return en?n+unit+' ahead':'提前 '+n+unit;
 }
 function rhythmItems(rows,today){
   const dateOf=d=>d.closing||d.opening;
@@ -88,21 +100,12 @@ function rhythmItems(rows,today){
   const current=Number(today.slice(5,7));
   const items=[...pick.values()].map(d=>{
     const date=dateOf(d),month=Number(date.slice(5,7)),confirmed=live(d);
-    const ahead=(month-current+12)%12,lead=leadMonths(d.prep);
+    const ahead=(month-current+12)%12,lead=leadMonths(d.lead);
     // Worth starting now: the month falls within the lead time, and this month's date has not already passed.
     const prepare=ahead>0?ahead<=lead:confirmed;
     return {d,date,kind:d.closing?'closing':'opening',month,ahead,confirmed,lead,prepare};
   });
   return {items,undated,skipped};
-}
-// Short lead time for one row: "建议提前 2–3 个月" → "提前 2–3 个月", "Start 6–8 weeks ahead" → "6–8 wk ahead".
-// Advice that names no span ("建议立即联系…") gives nothing here; the full sentence stays on the detail page and in the hover text.
-function leadShort(prep,en){
-  const m=String(prep||'').match(/(\d+(?:\s*[–-]\s*\d+)?\+?)\s*(天|周|个月|days?|weeks?|months?)(\s*以上)?/i);
-  if(!m)return '';
-  const n=m[1].replace(/\s+/g,'')+(m[3]&&!m[1].endsWith('+')?'+':''),u=m[2].toLowerCase();
-  const unit=/天|day/.test(u)?(en?' d':' 天'):/周|week/.test(u)?(en?' wk':' 周'):(en?' mo':' 个月');
-  return en?n+unit+' ahead':'提前 '+n+unit;
 }
 // Programmes of one family that land in the same month fold into one row: "国家公派 · …", or a leading acronym such as MSCA.
 function seriesName(name,en){
@@ -146,7 +149,7 @@ function renderRhythm(rows,today,lang,opts){
   const referenceNote=it=>en?'From the '+it.date.slice(0,4)+' round, for planning. The next round follows the official notice.':'参考 '+it.date.slice(0,4)+' 轮，仅供规划；下一轮以官方通知为准';
   const dateSpan=it=>'<span class="rhythm-date'+(it.confirmed?'':' is-reference')+'"'+(it.confirmed?'':' title="'+safeText(referenceNote(it))+'"')+'>'+safeText(rhythmDateText(it,today,en))+'</span>';
   const row=it=>{
-    const lead=leadShort(it.d.prep,en);
+    const lead=leadShort(it.d.lead,en);
     return '<li class="rhythm-row'+(it.confirmed?' is-confirmed':'')+(it.prepare?' is-prepare':'')+'" data-type="'+safeText(typeOf(it.d))+'">'+
       '<div class="rhythm-label"><a href="'+href(it.d)+'" title="'+safeText(typeName(it.d)+(it.d.prep?' · '+it.d.prep:''))+'">'+safeText(it.d.name)+'</a>'+
       '<span class="rhythm-meta">'+dateSpan(it)+(lead?'<span class="rhythm-lead">'+safeText(lead)+'</span>':'')+'</span></div>'+

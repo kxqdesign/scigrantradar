@@ -101,6 +101,9 @@ export function validateRecord(d, today) {
   else if (d.deadlineTime != null && !d.deadline) fail('deadline-time', '填写 deadlineTime 时必须同时有 deadline');
   if (!CYCLES.includes(d.cycle)) fail('cycle', 'cycle 必须是 recurring（每年按固定时间举办）、irregular（会再有但时间不固定、隔数年一轮，或尚无先例）或 once（单次专项）');
   if (d.series != null && (!isText(d.series, 120) || !/^[a-z0-9][a-z0-9_-]*$/.test(d.series))) fail('series', 'series 只能由小写字母、数字、连字符和下划线组成，且不超过 120 个字符');
+  const lead = typeof d.lead === 'string' ? d.lead.match(/^(\d+)(?:-(\d+))?\+? (?:day|week|month)s?$/) : null;
+  if (d.lead != null && (!lead || (lead[2] && Number(lead[2]) <= Number(lead[1])))) fail('lead', 'lead 须写成固定格式的建议准备时长：数字或范围、可加 +、空格、单位 days / weeks / months，例如 "2-3 months"、"6-8 weeks"、"6+ months"');
+  else if (d.lead == null && /\d\s*(?:[–-]\s*\d+)?\+?\s*(?:天|周|个月)/.test(d.prep || '')) fail('lead-missing', 'prep 写了具体的准备时长，但缺少对应的 lead');
   if (d.closesWhenFull != null && typeof d.closesWhenFull !== 'boolean') fail('closes-when-full', 'closesWhenFull 只能是 true 或 false');
 
   if (['province', 'city'].includes(d.scope) && !d.jurisdiction?.province) fail('province', '省级和市级项目必须填写 jurisdiction.province');

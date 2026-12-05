@@ -10,7 +10,7 @@ const { withSchedule, programmeKey, leadMonths, leadShort, seriesName, rhythmIte
 
 const TODAY = '2026-12-04';
 const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-const at = d => withSchedule({ name: d.id, dateLabel: '存档', category: '科研基金', prep: '建议提前 2–3 个月', cycle: 'recurring', ...d }, TODAY);
+const at = d => withSchedule({ name: d.id, dateLabel: '存档', category: '科研基金', prep: '建议提前 2–3 个月', lead: '2-3 months', cycle: 'recurring', ...d }, TODAY);
 
 test('rounds of one programme share a key', () => {
   assert.equal(programmeKey('hfsp-postdoctoral-2027'), 'hfsp-postdoctoral');
@@ -20,13 +20,15 @@ test('rounds of one programme share a key', () => {
   assert.equal(programmeKey('nsfc-annual'), 'nsfc-annual');
 });
 
-test('lead time is read from the preparation advice', () => {
-  assert.equal(leadMonths('建议提前 2–3 个月'), 3);
-  assert.equal(leadMonths('建议提前 6–8 周'), 2);
-  assert.equal(leadMonths('建议提前 1–2 周'), 1);
-  assert.equal(leadMonths('Recommended 3–4 months ahead'), 4);
-  assert.equal(leadMonths('建议立即联系单位科研管理部门'), 2);
-  assert.equal(leadMonths('整理材料建议 1–3 天'), 1);
+test('the preparation bar is sized from the lead field, never from the wording of the advice', () => {
+  assert.equal(leadMonths('2-3 months'), 3);
+  assert.equal(leadMonths('6-8 weeks'), 2);
+  assert.equal(leadMonths('1-2 weeks'), 1);
+  assert.equal(leadMonths('6+ months'), 6);
+  assert.equal(leadMonths('1-3 days'), 1);
+  assert.equal(leadMonths('1 week'), 1);
+  assert.equal(leadMonths(undefined), 2, 'advice that names no span gets two months');
+  assert.equal(leadMonths('建议提前 8–12 个月'), 2, 'a sentence is not a lead');
 });
 
 test('each programme appears once, preferring a confirmed round ahead over a past one', () => {
@@ -81,12 +83,14 @@ test('names are escaped and link to the static detail page', () => {
   assert.doesNotMatch(html, /<b>x<\/b>/);
 });
 
-test('the lead time is shortened for a row, and advice without a span is left out', () => {
-  assert.equal(leadShort('建议提前 2–3 个月', false), '提前 2–3 个月');
-  assert.equal(leadShort('联合体建议提前 6 个月以上', false), '提前 6+ 个月');
-  assert.equal(leadShort('建议立即组织团队与推荐渠道', false), '');
-  assert.equal(leadShort('Start 6–8 weeks ahead', true), '6–8 wk ahead');
+test('a row shows the lead in short form, and nothing where there is none', () => {
+  assert.equal(leadShort('2-3 months', false), '提前 2–3 个月');
+  assert.equal(leadShort('6+ months', false), '提前 6+ 个月');
+  assert.equal(leadShort('1-3 days', false), '提前 1–3 天');
+  assert.equal(leadShort(undefined, false), '');
+  assert.equal(leadShort('6-8 weeks', true), '6–8 wk ahead');
   assert.equal(leadShort('3+ months', true), '3+ mo ahead');
+  assert.equal(leadShort('1 week', true), '1 wk ahead');
 });
 
 test('programmes of one family in the same month fold into one row', () => {

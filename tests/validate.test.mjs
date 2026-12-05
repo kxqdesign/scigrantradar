@@ -62,6 +62,10 @@ test('record rules', async t => {
   await bad('a missing cycle', 'cycle', d => { delete d.cycle; });
   await bad('a cycle outside the allowed values', 'cycle', d => { d.cycle = 'annual'; });
   await bad('a series that is not a slug', 'series', d => { d.series = 'NSFC 青年'; });
+  await bad('a lead that is not in the fixed form', 'lead', d => { d.lead = '2–3 个月'; });
+  await bad('a lead whose range runs backwards', 'lead', d => { d.lead = '6-4 weeks'; });
+  await bad('advice that names a span but has no lead', 'lead-missing', d => { d.prep = '建议提前 2–3 个月'; delete d.lead; });
+  await t.test('advice without a span needs no lead', () => assert.deepEqual(validateRecord({ ...good, prep: '建议立即联系单位科研管理部门', lead: undefined }, TODAY), []));
   await bad('closesWhenFull that is not a boolean', 'closes-when-full', d => { d.closesWhenFull = 'yes'; });
   await t.test('a deadline time with a zone and a cap flag are accepted', () => assert.deepEqual(validateRecord({ ...good, deadline: '2026-12-07', deadlineTime: '17:00 JST', closesWhenFull: true }, TODAY), []));
   await bad('unknown scope', 'scope', d => { d.scope = 'planet'; });
