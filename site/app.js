@@ -173,26 +173,35 @@ function renderDates(rows){
   $('.next-dates').hidden=!next.length;
   $('#date-cards').innerHTML=next.map(e=>'<a class="date-card" href="#'+esc(e.d.id)+'" data-jump="'+esc(e.d.id)+'"><time datetime="'+e.date+'"><strong>'+(IS_EN?EN_MONTHS_SHORT[Number(e.date.slice(5,7))-1]+' '+Number(e.date.slice(8,10)):e.date.slice(5).replace('-',' / '))+'</strong><span>'+e.date.slice(0,4)+'</span></time><div><h3>'+esc(e.d.name)+'</h3><small><span>'+[e.kind==='opening'?_t('dateKindOpening'):_t('dateKindClosing'),esc(other(e))].filter(Boolean).join(' · ')+'</span> <span>· '+esc(_cat(e.d.category))+'</span></small></div><span class="date-arrow" aria-hidden="true">'+glyph('out')+'</span></a>').join('');
 }
+// Year planner: the type layers drive the ordinary type filter, counted per programme as the planner shows them.
+let yearPrepareOnly=false;
+function yearOptions(layerRows,f){
+  const items=rhythmItems(layerRows,today).items;
+  return {prepareOnly:yearPrepareOnly,layers:Object.keys(TYPE).map(v=>({value:v,label:_cat(v),type:TYPE[v][0],count:items.filter(it=>it.d.category===v).length,on:f.category.includes(v)})).filter(l=>l.count||l.on)};
+}
 function render(){
   if(today!==shanghaiToday())reschedule();
   syncSidebar();document.body.dataset.mode=view;
   $('#preferences-page').hidden=view!=='settings';$('#browse-page').hidden=view==='settings';
   if(view==='settings')return;
   const base=scopeRows(),f=filters(),sort=$('#sort').value;
-  let rows;
+  let rows,inScope=()=>true;
   if(IS_EN){
     $('#country-row').hidden=true;$('#filter-toggle').hidden=false;
     rows=base.filter(d=>matches(d,f));
   }else{
     const overseas=view==='overseas',tabs=overseas?countryTabs(base):[];
     if(!overseas||country&&country!=='其他'&&!tabs.includes(country))country='';
-    rows=base.filter(d=>matches(d,f)&&inCountry(d,country,tabs));
+    inScope=d=>inCountry(d,country,tabs);
+    rows=base.filter(d=>matches(d,f)&&inScope(d));
     renderCountryRow(base.filter(d=>matches(d,f)),tabs,overseas);
   }
   rows.sort((a,b)=>(sort==='category'?_cat(a.category).localeCompare(_cat(b.category),IS_EN?'en':'zh-CN'):0)||PRIORITY[a.status]-PRIORITY[b.status]||(a.nextDate||'9999').localeCompare(b.nextDate||'9999'));
   const expanded=new Set(Array.from(document.querySelectorAll('.card details[open]')).map(el=>el.closest('.card').id));
   const historyOpen=$('.timeline-history')?.open;
-  $('#cards').innerHTML=rows.length?(layout==='timeline'?renderTimeline(rows,today):layout==='year'?renderRhythm(rows,today):groupCards(rows)):'';
+  const openSeries=new Set(Array.from(document.querySelectorAll('.rhythm-series[open]')).map(el=>el.dataset.series));
+  $('#cards').innerHTML=rows.length?(layout==='timeline'?renderTimeline(rows,today):layout==='year'?renderRhythm(rows,today,undefined,yearOptions(base.filter(d=>matches(d,{...f,category:[]})&&inScope(d)),f)):groupCards(rows)):'';
+  document.querySelectorAll('.rhythm-series').forEach(el=>{if(openSeries.has(el.dataset.series))el.open=true});
   if(historyOpen!==undefined&&$('.timeline-history'))$('.timeline-history').open=historyOpen;
   expanded.forEach(id=>{const el=document.getElementById(id);if(el)el.querySelector('details').open=true});
   const [heading,description]=titles();$('#view-heading').textContent=heading;$('#view-description').textContent=description;
@@ -367,6 +376,13 @@ if($('#explore-set-home'))$('#explore-set-home').addEventListener('click',()=>{i
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>goView(b.dataset.view)));
 if($('#nav-toggle'))$('#nav-toggle').addEventListener('click',()=>{const open=$('#nav-toggle').getAttribute('aria-expanded')!=='true';$('#nav-toggle').setAttribute('aria-expanded',String(open));$('#nav-toggle').setAttribute('aria-label',open?_t('collapseRelated'):_t('expandRelated'));$('#opportunity-subnav').hidden=!open});
 document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{layout=b.dataset.layout;render()}));
+$('#cards').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rhythm-type]');if(!b)return;
+  const v=b.dataset.rhythmType,selected=filters().category;
+  setFilter('category',selected.includes(v)?selected.filter(x=>x!==v):[...selected,v]);render();
+  Array.from(document.querySelectorAll('[data-rhythm-type]')).find(el=>el.dataset.rhythmType===v)?.focus();
+});
+$('#cards').addEventListener('change',e=>{if(!e.target.matches('[data-rhythm-prepare]'))return;yearPrepareOnly=e.target.checked;render();$('[data-rhythm-prepare]')?.focus()});
 $('#filters').addEventListener('submit',e=>e.preventDefault());$('#filters').addEventListener('input',e=>{if(e.target.id==='search')render()});$('#filters').addEventListener('change',render);$('#sort').addEventListener('change',render);
 $('#restore-defaults').addEventListener('click',()=>{applyDefaults();render()});
 $('#reset').addEventListener('click',clearFilters);$('#empty-reset').addEventListener('click',clearFilters);

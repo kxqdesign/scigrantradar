@@ -71,9 +71,19 @@ If time or access runs out before all of this is done, say so plainly in `summar
 
 ## Record format
 
-Use an existing record as the model. Required fields: `id`, `name`, `org`, `category`, `region` (国内/国际), `audience` (array), `fields`, `status` (open/upcoming/closed/verify), `dateLabel`, `summary`, `eligibility`, `support`, `prep`, `next`, `sources` (non-empty list of `label`/`url`), `verified` (YYYY-MM-DD), `disciplines` (array of natural/social), `scope` (national/province/city/joint/hmt/overseas).
+Use an existing record as the model. Required fields: `id`, `name`, `org`, `category`, `region` (国内/国际), `audience` (array), `fields`, `status` (open/upcoming/closed/verify), `dateLabel`, `summary`, `eligibility`, `support`, `prep`, `next`, `sources` (non-empty list of `label`/`url`), `verified` (YYYY-MM-DD), `disciplines` (array of natural/social), `scope` (national/province/city/joint/hmt/overseas), `cycle` (recurring/irregular/once).
 
 `date`, `opensOn` and `deadline` are YYYY-MM-DD or null. `date` is the opening date while `status` is `upcoming` and no `opensOn` is given, and the deadline otherwise. Optional `deadlineTime` is the confirmed closing time on the `deadline` date, as HH:MM, followed by a space and a short zone when it is not Beijing time (`17:00`, `17:00 JST`); leave it out when the notice gives no time. Optional `closesWhenFull` is `true` only for a call that closes on reaching an application cap rather than on a date. `jurisdiction` holds `province` and `city` for local programmes; joint programmes list `eligibleAreas`. Programmes hosted in Hong Kong, Macao or Taiwan use `region` 国内, `scope` `hmt` and `jurisdiction.province` 香港, 澳门 or 台湾; they are listed with the national programmes, never as overseas. Overseas records need `jurisdiction.country`: the destination country's usual Chinese name as existing records spell it (英国, 德国, 日本, 新加坡 …), `欧洲` for EU-wide or pan-European programmes, `多国` when there is no single destination. The overseas page shows fixed tabs for 英国, 德国, 欧洲 and 新加坡; the 欧洲 tab also lists national programmes of other European countries (record them under their own country, e.g. 瑞士, 荷兰), and every remaining destination goes under 其他; a new country gets its own tab only when the owner adds it to `COUNTRY_TABS` in `site/geography.js`. Give overseas records their official English programme name as `name`, with the year or round after ` · `. Preserve `geographyNote`, `timeNote`, `sourceNote` and any other existing fields.
+
+### `cycle`: does the programme come back on a calendar?
+
+The year planner draws only `recurring` programmes, and shows a closed round's dates as a guide to when the next one is likely. A special call marked `recurring` by mistake would tell visitors to expect it again next year, so decide this from evidence, not from the name.
+
+- `recurring`: the same call has been issued on a regular cycle at roughly the same time of year: every year, or several fixed rounds a year. Use it when you can find the same call's notices from at least two earlier years, or the funder states the cycle. A long-running annual programme in its first round under a new name still counts.
+- `irregular`: it comes back, but not on a dependable calendar: batches issued as needed, national key R&D or major special guides whose month changes from year to year, bilateral joint calls without a fixed schedule, a programme that runs only every two or three years (the planner covers twelve months and would show it every year), a co-funded scheme with a limited number of calls, or a new programme with no earlier round and no official statement that it will be annual.
+- `once`: a single special call tied to one event, theme or document, for example a call to study one named plenum or one policy topic. A funder that issues a different themed special every year is still `once` for each special.
+
+When in doubt between `recurring` and `irregular`, choose `irregular`. A new round of an existing programme keeps the earlier round's value unless a source shows the pattern has changed; say so in the pull request when you change it.
 
 ## Sources
 
@@ -103,6 +113,6 @@ Read full official notices and attachments, not search snippets alone. An author
 
 ## What the checks enforce
 
-`npm run validate` rejects, among other things: duplicate or malformed IDs, missing required fields, unsafe or malformed source links, dates that do not exist, a verification date in the future, an opening date after the deadline, status or geography values outside the allowed sets, an overseas record without a country, a Hong Kong, Macao or Taiwan record without its place, a removed or renamed record (unless a new owner correction lists it in `removedIds`), a changed record that is not tied to a logged run as described above, a rewritten earlier log entry, and `added`/`updated` counts that do not match what actually changed.
+`npm run validate` rejects, among other things: duplicate or malformed IDs, missing required fields, unsafe or malformed source links, dates that do not exist, a verification date in the future, an opening date after the deadline, status, geography or `cycle` values outside the allowed sets, an overseas record without a country, a Hong Kong, Macao or Taiwan record without its place, a removed or renamed record (unless a new owner correction lists it in `removedIds`), a changed record that is not tied to a logged run as described above, a rewritten earlier log entry, and `added`/`updated` counts that do not match what actually changed.
 
 Passing the checks means the data is well-formed. It does not mean the facts are right; that depends on the research.

@@ -31,6 +31,8 @@ const EN_EXCLUDED_OVERSEAS = new Set([
 ]);
 const STATUSES = ['open', 'upcoming', 'closed', 'verify'];
 const SCOPES = ['national', 'province', 'city', 'joint', 'hmt', 'overseas'];
+// How dependably a programme comes back. Only `recurring` ones are drawn in the year planner.
+const CYCLES = ['recurring', 'irregular', 'once'];
 const HMT = ['香港', '澳门', '台湾'];
 const REGIONS = ['国内', '国际'];
 const DISCIPLINES = ['natural', 'social'];
@@ -97,6 +99,7 @@ export function validateRecord(d, today) {
   if (isRealDate(d.opensOn) && isRealDate(d.deadline) && d.opensOn > d.deadline) fail('interval', '开放日期晚于截止日期');
   if (d.deadlineTime != null && (typeof d.deadlineTime !== 'string' || !/^\d{1,2}:\d{2}( \S.{0,15})?$/.test(d.deadlineTime))) fail('deadline-time', 'deadlineTime 须为 HH:MM，非北京时间时在其后加空格和简短时区，例如 17:00 或 17:00 JST');
   else if (d.deadlineTime != null && !d.deadline) fail('deadline-time', '填写 deadlineTime 时必须同时有 deadline');
+  if (!CYCLES.includes(d.cycle)) fail('cycle', 'cycle 必须是 recurring（每年按固定时间举办）、irregular（会再有但时间不固定、隔数年一轮，或尚无先例）或 once（单次专项）');
   if (d.closesWhenFull != null && typeof d.closesWhenFull !== 'boolean') fail('closes-when-full', 'closesWhenFull 只能是 true 或 false');
 
   if (['province', 'city'].includes(d.scope) && !d.jurisdiction?.province) fail('province', '省级和市级项目必须填写 jurisdiction.province');
