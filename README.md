@@ -70,4 +70,4 @@ The curated data is licensed [CC BY-NC 4.0](https://creativecommons.org/licenses
 
 The site is free. If it saves you time, you are welcome to leave a tip with the WeChat code shown above.
 
-The site is plain static files in `site/` with no build step and no dependencies. `npm run preview` serves it locally; `npm test` and `npm run validate` run the checks.
+The site is static files in `site/` with no dependencies. `npm run build` generates the detail pages, hub pages, sitemap and feeds from `site/data/`; the host and the checks run it on every change. `npm run preview` serves the site locally; `npm test` and `npm run validate` run the checks.

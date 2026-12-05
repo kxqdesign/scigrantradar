@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const context = vm.createContext({});
-vm.runInContext(['schedule.js', 'timeline.js'].map(f => fs.readFileSync('site/' + f, 'utf8')).join('\n')
+vm.runInContext(['schedule.js', 'record-links.js', 'timeline.js'].map(f => fs.readFileSync('site/' + f, 'utf8')).join('\n')
   + '\nglobalThis.api={withSchedule,programmeKey,leadMonths,leadShort,seriesName,rhythmItems,renderRhythm};', context);
 const { withSchedule, programmeKey, leadMonths, leadShort, seriesName, rhythmItems, renderRhythm } = context.api;
 

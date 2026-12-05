@@ -1,0 +1,32 @@
+name: 补充新项目 / Suggest a programme
+description: 还没有收录的科研基金、青年人才、博士后或交流项目 / A funding, early-career, postdoctoral or exchange programme that is not listed yet
+title: "[新项目] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢补充。本站只收录有官方通知的科研基金、青年人才、博士后、专家与交流合作机会，不收录单所高校仅面向本校岗位的项目。**Issue 是公开的，请不要填写个人信息。**
+
+        Thank you. The site lists research funding, early-career, postdoctoral, expert and exchange opportunities that have an official notice; programmes one university runs for its own positions are left out. **Issues are public: please leave out personal details.**
+  - type: input
+    id: name
+    attributes:
+      label: 项目名称 / Programme name
+    validations:
+      required: true
+  - type: input
+    id: org
+    attributes:
+      label: 发布机构 / Funder or organisation
+  - type: input
+    id: source
+    attributes:
+      label: 官方通知链接 / Link to the official notice
+      description: 请给发布机构自己的页面；没有官方链接的项目无法收录 / The funder's own page, please; a programme cannot be listed without one
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 你知道的其他信息（可不填）/ Anything else you know (optional)
+      placeholder: 例如：开放和截止日期、面向哪类申请人、是否每年都有。

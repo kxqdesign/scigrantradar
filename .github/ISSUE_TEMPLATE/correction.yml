@@ -1,0 +1,35 @@
+name: 报告更正 / Report a correction
+description: 某条项目信息有误、官方通知已更新或链接失效 / A record is wrong, outdated or has a broken link
+title: "[更正] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢帮忙纠错。只需要说清哪里不对，并附上官方通知的链接。**Issue 是公开的，请不要填写个人信息。**
+
+        Thank you. Say what is wrong and link the official notice. **Issues are public: please leave out personal details.**
+  - type: input
+    id: record
+    attributes:
+      label: 项目 ID 或名称 / Record ID or name
+      description: 从详情页点进来时已自动填好 / Filled in already when you come from a programme page
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 页面链接 / Page link
+  - type: textarea
+    id: problem
+    attributes:
+      label: 哪里不对，应该是什么 / What is wrong, and what should it say
+      placeholder: 例如：截止日期写的是 3 月 20 日，官方通知是 3 月 18 日 16:00。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 官方依据链接 / Link to the official notice
+      description: 没有官方链接的更正无法核实 / A correction cannot be checked without an official link
+    validations:
+      required: true

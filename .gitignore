@@ -24,3 +24,5 @@ site/llms.txt
 site/llms-full.txt
 site/feed.xml
 site/calendar.ics
+site/sitemap.xml
+site/data/update-summary.json

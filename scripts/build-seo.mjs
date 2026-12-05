@@ -28,14 +28,14 @@ const TODAY = todayArg && /^\d{4}-\d{2}-\d{2}$/.test(todayArg)
   ? todayArg
   : new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' });
 
-// Reuse site/i18n.js, site/schedule.js, and site/geography.js directly so status, dates, and labels match app.js 1:1.
+// Reuse site/i18n.js, site/geography.js, site/schedule.js and site/record-links.js directly so status, dates, and labels match app.js 1:1.
 const sharedContext = vm.createContext({ Date, Intl, Math, Object, Array, String, Number, RegExp });
 const {
-  withSchedule, datesText, PHASE, scopeLabel, countryTab, AREAS,
+  withSchedule, datesText, PHASE, scopeLabel, countryTab, AREAS, seriesKey, icsEvents, icsCalendar, reportUrl, NEW_PROGRAMME_URL, runSummary,
   localizeRecord, labelScope, labelCategory, labelAudience, labelPhase, labelDiscipline, enDestKey, enDestGroup, EN_DEST_LABELS,
 } = vm.runInContext(
-  ['i18n.js', 'geography.js', 'schedule.js'].map(f => fs.readFileSync(path.join(SITE_DIR, f), 'utf8')).join('\n')
-  + '\n;({ withSchedule, datesText, PHASE, scopeLabel, countryTab, AREAS, localizeRecord, labelScope, labelCategory, labelAudience, labelPhase, labelDiscipline, enDestKey, enDestGroup, EN_DEST_LABELS })',
+  ['i18n.js', 'geography.js', 'schedule.js', 'record-links.js'].map(f => fs.readFileSync(path.join(SITE_DIR, f), 'utf8')).join('\n')
+  + '\n;({ withSchedule, datesText, PHASE, scopeLabel, countryTab, AREAS, seriesKey, icsEvents, icsCalendar, reportUrl, NEW_PROGRAMME_URL, runSummary, localizeRecord, labelScope, labelCategory, labelAudience, labelPhase, labelDiscipline, enDestKey, enDestGroup, EN_DEST_LABELS })',
   sharedContext,
 );
 
@@ -48,8 +48,12 @@ const updateLog = JSON.parse(fs.readFileSync(path.join(SITE_DIR, 'data', 'update
 const runs = Array.isArray(updateLog.runs) ? updateLog.runs : [];
 const latestRunDate = runs[0]?.date || TODAY;
 const latestRunIso = runs[0]?.at || `${TODAY}T00:00:00.000Z`;
+const icsStamp = latestRunIso.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
 
 const PRIORITY = { open: 0, upcoming: 1, verify: 2, closed: 3 };
+
+// site/data/update-summary.json: what the page shows of each run. The full log stays the record of what was checked.
+fs.writeFileSync(path.join(SITE_DIR, 'data', 'update-summary.json'), JSON.stringify({ runs: runs.map(runSummary) }) + '\n');
 const DISCIPLINE_LABEL = { natural: '自然科学', social: '社会科学（含人文）' };
 const DISCIPLINE_LABEL_EN = { natural: 'Natural Sciences & Engineering', social: 'Social Sciences & Humanities' };
 const PHASE_EN = { open: 'Open', soon: 'Closing Soon', upcoming: 'Upcoming', verify: 'To Verify', closed: 'Closed' };
@@ -427,6 +431,40 @@ function renderFaqSection(faqs, heading = '常见问题') {
 
 // Track all generated HTML pages for sitemap.xml
 const sitemapEntries = [];
+function renderRounds(d, all, en = false) {
+  const key = seriesKey(d), when = x => x.closing || x.opening || '';
+  const rounds = all.filter(x => seriesKey(x) === key).sort((a, b) => when(b).localeCompare(when(a)) || b.id.localeCompare(a.id));
+  if (rounds.length < 2) return '';
+  const cell = v => v ? `<time datetime="${v}">${v}</time>` : `<span class="cell-muted">${en ? 'Not confirmed' : '未核实'}</span>`;
+  const rows = rounds.map(x => `<tr>
+      <td>${x.id === d.id ? `<strong>${esc(x.name)}</strong><span class="cell-muted">${en ? 'This page' : '本页'}</span>` : `<a class="grant-link" href="${en ? '/en' : ''}/grant/${esc(x.id)}/">${esc(x.name)}</a>`}</td>
+      <td>${cell(x.opening)}</td>
+      <td>${cell(x.closing)}</td>
+      <td>${statusBadgeHtml(x, en)}</td>
+      <td>${esc(x.verified)}</td>
+    </tr>`).join('');
+  return `
+  <section class="section-card">
+    <h2>${en ? 'Rounds on Record' : '历年轮次参考'}</h2>
+    <p class="meta-note">${en
+      ? 'Confirmed official dates of every round of this programme on record, for planning. The dates of a round that has not been announced are never predicted.'
+      : '本站已核实的同一项目各轮官方日期，可用来了解往年节奏。尚未公布的轮次不作预测，以官方通知为准。'}</p>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>${en ? 'Round' : '轮次'}</th><th>${en ? 'Opened' : '开放'}</th><th>${en ? 'Closed / closes' : '截止'}</th><th>${en ? 'Status' : '状态'}</th><th>${en ? 'Verified' : '核验日期'}</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+  </section>`;
+}
+
+function renderReportRow(d, en = false) {
+  return `<p class="meta-note">${en ? 'Wrong, outdated or a broken link? Know a programme that is missing?' : '信息有误、官方通知已更新或链接失效？知道一个还没收录的项目？'}</p>
+    <div class="cta-row">
+      <a class="btn btn-secondary" href="${esc(reportUrl(d, en ? 'en' : 'zh'))}" target="_blank" rel="noopener noreferrer">${en ? 'Report a correction ↗' : '报告更正 ↗'}</a>
+      <a class="btn btn-secondary" href="${esc(NEW_PROGRAMME_URL)}" target="_blank" rel="noopener noreferrer">${en ? 'Suggest a programme ↗' : '补充新项目 ↗'}</a>
+    </div>
+    <p class="meta-note">${en ? 'Both open a short form on GitHub with this programme already filled in. A GitHub account is needed and the report is public.' : '两者都会打开 GitHub 上的简短表单，本项目已自动填好。需要 GitHub 账号，提交内容公开可见。'}</p>`;
+}
+
 function registerUrl(urlPath, lastmod, priority = '0.7', changefreq = 'weekly') {
   sitemapEntries.push({ loc: `${ORIGIN}${urlPath}`, lastmod: lastmod || latestRunDate, priority, changefreq });
 }
@@ -520,6 +558,8 @@ for (const d of records) {
   ];
 
   const related = findRelated(d);
+  const grantEvents = icsEvents(d, TODAY, 'zh');
+  if (grantEvents.length) writeOut(`grant/${d.id}/calendar.ics`, icsCalendar(grantEvents, { lang: 'zh', stamp: icsStamp, name: d.name, desc: `${d.org} · ${SITE_NAME}`, remind: true }));
 
   const bodyHtml = `
 <article>
@@ -535,6 +575,7 @@ for (const d of records) {
     <p class="tldr-box">${tldr}</p>
     <div class="cta-row">
       <a class="btn" href="${esc(d.sources[0].url)}" target="_blank" rel="noopener noreferrer">查看官方通知原文 ↗</a>
+      ${grantEvents.length ? `<a class="btn btn-secondary" href="/grant/${esc(d.id)}/calendar.ics">加入日历 (.ics)</a>` : ''}
       <a class="btn btn-secondary" href="/#o=${esc(d.id)}">在交互式雷达中打开</a>
       <a class="btn btn-secondary" href="/grant/${esc(d.id)}/index.md">Markdown 摘要 (.md)</a>
     </div>
@@ -561,13 +602,15 @@ for (const d of records) {
     </table>
   </section>
 
+${renderRounds(d, records)}
+
   <section class="section-card">
     <h2>官方来源链接</h2>
     <ul class="source-list">
       ${d.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a><span class="cell-muted">${esc(new URL(s.url).hostname)}</span></li>`).join('')}
     </ul>
     ${d.sourceNote ? `<p class="meta-note">来源说明：${esc(d.sourceNote)}</p>` : ''}
-    <p class="meta-note">如官方指南已更新或链接变动，欢迎在 <a href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 附官方链接反馈。</p>
+    ${renderReportRow(d)}
   </section>
 
   ${renderFaqSection(faqs, '常见问题（FAQ）')}
@@ -1323,6 +1366,8 @@ for (const d of enRecords) {
   ];
 
   const related = findRelatedEn(d);
+  const grantEvents = icsEvents(d, TODAY, 'en');
+  if (grantEvents.length) writeOut(`en/grant/${d.id}/calendar.ics`, icsCalendar(grantEvents, { lang: 'en', stamp: icsStamp, name: d.name, desc: `${d.org} · ${SITE_NAME_EN}`, remind: true }));
 
   const bodyHtml = `
 <article>
@@ -1338,6 +1383,7 @@ for (const d of enRecords) {
     <p class="tldr-box">${tldr}</p>
     <div class="cta-row">
       <a class="btn" href="${esc(d.sources[0].url)}" target="_blank" rel="noopener noreferrer">Official Call Notice ↗</a>
+      ${grantEvents.length ? `<a class="btn btn-secondary" href="/en/grant/${esc(d.id)}/calendar.ics">Add to Calendar (.ics)</a>` : ''}
       <a class="btn btn-secondary" href="/en/#o=${esc(d.id)}">Open in Interactive Radar</a>
       <a class="btn btn-secondary" href="/en/grant/${esc(d.id)}/index.md">Markdown Summary (.md)</a>
     </div>
@@ -1364,13 +1410,15 @@ for (const d of enRecords) {
     </table>
   </section>
 
+${renderRounds(d, enRecords, true)}
+
   <section class="section-card">
     <h2>Official Sources</h2>
     <ul class="source-list">
       ${d.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a><span class="cell-muted">${esc(new URL(s.url).hostname)}</span></li>`).join('')}
     </ul>
     ${d.sourceNote ? `<p class="meta-note">Source note: ${esc(d.sourceNote)}</p>` : ''}
-    <p class="meta-note">Spotted an updated notice or broken link? Report it via <a href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> with the official URL.</p>
+    ${renderReportRow(d, true)}
   </section>
 
   ${renderFaqSection(faqs, 'Frequently Asked Questions')}
@@ -1747,7 +1795,7 @@ const enPreRenderedCards = enOpenAndUpcoming.slice(0, 24).map(d =>
 const enDirectoryHtml = `<section class="seo-directory" aria-labelledby="seo-directory-title"><div class="seo-directory-head"><div><span class="eyebrow">INDEX &amp; HUBS</span><h2 id="seo-directory-title">Browse by Destination, Funding Type &amp; Career Stage</h2><p>Tracking ${enRecords.length} weekly-verified international opportunities (${enOpenRecords.length} open · ${enUpcomingRecords.length} upcoming). Bookmarkable static hubs for direct search and sharing.</p></div></div><div class="seo-directory-groups"><div><h3>Live Calls &amp; Calendar</h3><ul><li><a href="/en/open/">Open &amp; Upcoming<span>${enOpenAndUpcoming.length}</span></a></li><li><a href="/en/deadlines/">Monthly Deadlines<span>${enHubLinks.deadlines.length} mos</span></a></li><li><a href="/en/sources/">Official Sources<span>${enSourceEntries.length}</span></a></li><li><a href="/en/about/">Verification Methodology</a></li></ul></div><div><h3>By Destination</h3><ul>${enHubLinks.countries.map(([l, h, n]) => `<li><a href="${h}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>By Funding Type</h3><ul>${enHubLinks.categories.map(([l, h, n]) => `<li><a href="${h}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>By Career Stage</h3><ul>${enHubLinks.audiences.map(([l, h, n]) => `<li><a href="${h}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>Open Data &amp; Feeds</h3><ul><li><a href="/en/feed.xml">Atom Feed</a></li><li><a href="/en/calendar.ics">Calendar Feed (.ics)</a></li><li><a href="/en/llms.txt">AI Summary (llms.txt)</a></li><li><a href="/en/llms-full.txt">Full Digest (llms-full.txt)</a></li></ul></div></div></section>`;
 
 const enInteractiveHtml = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><script src="/redirect.js"></script><script src="/lang.js"></script><link rel="canonical" href="${ORIGIN}/en/"><link rel="license" href="${LICENSE_URL_EN}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free, weekly-verified interactive directory of ${enRecords.length} international research grants, postdoctoral fellowships, early-career awards, and exchange schemes across Europe, UK, Singapore, Asia-Pacific, and global funders. No login required."><meta name="theme-color" content="#182e31"><title>SciGrant Radar | International Research Grants, Postdoc Fellowships &amp; Funding Deadlines</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/assets/radar-star.png"><link rel="apple-touch-icon" href="/assets/radar-star.png"><meta property="og:type" content="website"><meta property="og:site_name" content="SciGrant Radar"><meta property="og:title" content="SciGrant Radar | International Research Grants &amp; Postdoc Fellowships"><meta property="og:description" content="Filter ${enRecords.length} weekly-verified research grants, postdoc fellowships, and exchange calls across Europe, UK, Singapore, Japan, Hong Kong, Taiwan, and global funders."><meta property="og:url" content="${ORIGIN}/en/"><meta property="og:image" content="${SHARE_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SciGrant Radar | International Research Grants &amp; Postdoc Fellowships"><meta name="twitter:description" content="Weekly-verified directory of ${enRecords.length} international research grants, postdoctoral fellowships, and academic exchange calls. Free, no login."><meta name="twitter:image" content="${SHARE_IMAGE}"><link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/"><link rel="alternate" hreflang="en" href="${ORIGIN}/en/"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/"><link rel="alternate" type="application/atom+xml" title="SciGrant Radar · Atom Feed" href="${ORIGIN}/en/feed.xml"><link rel="alternate" type="text/markdown" title="SciGrant Radar AI Summary" href="${ORIGIN}/en/llms.txt"><script type="application/ld+json">${safeJsonLd(enHomeJsonLd)}</script><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/timeline.css"><link rel="stylesheet" href="/preferences.css"><script src="/i18n.js" defer></script><script src="/geography.js" defer></script><script src="/schedule.js" defer></script><script src="/timeline.js" defer></script><script src="/filter-logic.js" defer></script><script src="/share-logic.js" defer></script><script src="/app.js" defer></script><link rel="stylesheet" href="/appreciation.css"><script src="/appreciation.js" defer></script><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/lang.css"><script src="/navigation.js" defer></script></head><body>
+<html lang="en"><head><meta charset="utf-8"><script src="/redirect.js"></script><script src="/lang.js"></script><link rel="canonical" href="${ORIGIN}/en/"><link rel="license" href="${LICENSE_URL_EN}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free, weekly-verified interactive directory of ${enRecords.length} international research grants, postdoctoral fellowships, early-career awards, and exchange schemes across Europe, UK, Singapore, Asia-Pacific, and global funders. No login required."><meta name="theme-color" content="#182e31"><title>SciGrant Radar | International Research Grants, Postdoc Fellowships &amp; Funding Deadlines</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/assets/radar-star.png"><link rel="apple-touch-icon" href="/assets/radar-star.png"><meta property="og:type" content="website"><meta property="og:site_name" content="SciGrant Radar"><meta property="og:title" content="SciGrant Radar | International Research Grants &amp; Postdoc Fellowships"><meta property="og:description" content="Filter ${enRecords.length} weekly-verified research grants, postdoc fellowships, and exchange calls across Europe, UK, Singapore, Japan, Hong Kong, Taiwan, and global funders."><meta property="og:url" content="${ORIGIN}/en/"><meta property="og:image" content="${SHARE_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SciGrant Radar | International Research Grants &amp; Postdoc Fellowships"><meta name="twitter:description" content="Weekly-verified directory of ${enRecords.length} international research grants, postdoctoral fellowships, and academic exchange calls. Free, no login."><meta name="twitter:image" content="${SHARE_IMAGE}"><link rel="alternate" hreflang="zh-CN" href="${ORIGIN}/"><link rel="alternate" hreflang="en" href="${ORIGIN}/en/"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/"><link rel="alternate" type="application/atom+xml" title="SciGrant Radar · Atom Feed" href="${ORIGIN}/en/feed.xml"><link rel="alternate" type="text/markdown" title="SciGrant Radar AI Summary" href="${ORIGIN}/en/llms.txt"><script type="application/ld+json">${safeJsonLd(enHomeJsonLd)}</script><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/timeline.css"><link rel="stylesheet" href="/preferences.css"><script src="/i18n.js" defer></script><script src="/geography.js" defer></script><script src="/schedule.js" defer></script><script src="/record-links.js" defer></script><script src="/timeline.js" defer></script><script src="/filter-logic.js" defer></script><script src="/share-logic.js" defer></script><script src="/app.js" defer></script><link rel="stylesheet" href="/appreciation.css"><script src="/appreciation.js" defer></script><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/lang.css"><script src="/navigation.js" defer></script></head><body>
 <svg hidden><defs><symbol id="i-out" viewBox="0 0 16 16"><path d="M5.5 10.5 11 5M6.5 5H11v4.5"/></symbol><symbol id="i-reset" viewBox="0 0 16 16"><path d="M4.4 4.6A5 5 0 1 1 3 8"/><path d="M4.4 1.9v2.7h2.7"/></symbol><symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.3"/><path d="m10.2 10.2 3.3 3.3"/></symbol><symbol id="i-chevron" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol><symbol id="i-fund" viewBox="0 0 16 16"><path d="M8 1.8 14.2 8 8 14.2 1.8 8Z"/><path d="M8 5.5 10.5 8 8 10.5 5.5 8Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-talent" viewBox="0 0 16 16"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8 6.4 6.4Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-postdoc" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6" fill="currentColor" stroke="none"/></symbol><symbol id="i-international" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.7"/></symbol><symbol id="i-expert" viewBox="0 0 16 16"><path d="M8 1.8 14.2 8 8 14.2 1.8 8Z"/></symbol><symbol id="i-call" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1"/><path d="M2.5 6.2h11M2.5 9.8h11"/></symbol></defs></svg><a class="skip" href="#main">Skip to opportunities</a>
 <aside class="sidebar"><div class="sidebar-brand-row"><a class="brand" href="#top" aria-label="SciGrant Radar Home"><img class="brand-mark" src="/assets/radar-star.png" width="46" height="46" alt="" fetchpriority="high"><span class="brand-wordmark"><strong>SciGrant Radar</strong><small>RESEARCH FUNDING</small></span></a><button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar-panel"><svg class="mobile-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="menu-lines" d="M5 7h14M5 12h14M5 17h14"/><path class="menu-close" d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="sidebar-panel" class="sidebar-panel"><div class="divider"></div><div class="home-location"><div><span class="subnav-label">Your focus</span><button id="edit-preferences" class="location-edit">Set up</button></div><strong id="home-location-label">Not configured</strong><span id="home-preference-summary">Set your discipline &amp; career stage</span></div><nav aria-label="Primary navigation"><button class="nav-link active" data-view="all"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> All Opportunities <span class="nav-count" data-count="all">—</span></button><button class="nav-link" data-view="uk"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> United Kingdom <span class="nav-count" data-count="uk">—</span></button><button class="nav-link" data-view="germany"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Germany <span class="nav-count" data-count="germany">—</span></button><button class="nav-link" data-view="europe"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Europe &amp; EU <span class="nav-count" data-count="europe">—</span></button><button class="nav-link" data-view="singapore"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Singapore <span class="nav-count" data-count="singapore">—</span></button><button class="nav-link" data-view="north-america"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> North America <span class="nav-count" data-count="north-america">—</span></button><button class="nav-link" data-view="apac-global"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></svg> Asia-Pacific &amp; Global <span class="nav-count" data-count="apac-global">—</span></button><div class="nav-separator"></div><button class="nav-link" data-view="home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="m14.2 9.8 4-4"/></svg> For You <span class="nav-count" data-count="home">—</span></button><button class="nav-link" data-view="saved"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4Z"/></svg> Saved <span id="saved-count" class="nav-count">0</span></button><button class="nav-link" data-view="settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg> Default Filters</button><a class="nav-link" href="#method"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M10 5H5v14h14v-5"/></svg> Official Portals</a></nav><div class="sidebar-support"><p id="sidebar-last-update" class="sidebar-last-update" aria-live="polite">Updated: ${esc(latestRunDate)}</p></div></div>${renderLangMenu({ isEnglish: true, altHref: '/' })}</aside><div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden aria-hidden="true"></div>
 <div class="page" id="top">
@@ -1862,52 +1910,12 @@ ${enFeedItems.map(d => `  <entry>
 `;
 writeOut('en/feed.xml', enFeedXml);
 
-const enIcsEvents = [];
-for (const d of enRecords) {
-  if (d.status === 'closed') continue;
-  if (d.opening && d.opening >= TODAY) {
-    enIcsEvents.push({
-      uid: `${d.id}-open-en@scigrantradar.com`,
-      date: d.opening,
-      summary: `[Opens] ${d.name}`,
-      desc: `${d.org} | ${labelScope(d, 'en')} | ${datesText(d, 'en')} | Details: ${ORIGIN}/en/grant/${d.id}/ | Official: ${d.sources[0].url}`,
-      url: `${ORIGIN}/en/grant/${d.id}/`,
-    });
-  }
-  if (d.closing && d.closing >= TODAY) {
-    enIcsEvents.push({
-      uid: `${d.id}-close-en@scigrantradar.com`,
-      date: d.closing,
-      summary: `[Deadline] ${d.name}`,
-      desc: `${d.org} | ${labelScope(d, 'en')} | ${datesText(d, 'en')} | Funding: ${d.support} | Details: ${ORIGIN}/en/grant/${d.id}/ | Official: ${d.sources[0].url}`,
-      url: `${ORIGIN}/en/grant/${d.id}/`,
-    });
-  }
-}
-enIcsEvents.sort((a, b) => a.date.localeCompare(b.date) || a.uid.localeCompare(b.uid));
-const enCalendarIcs = [
-  'BEGIN:VCALENDAR',
-  'VERSION:2.0',
-  'PRODID:-//SciGrant Radar//scigrantradar.com//EN',
-  'CALSCALE:GREGORIAN',
-  'METHOD:PUBLISH',
-  'X-WR-CALNAME:SciGrant Radar — International Research Grants',
-  'X-WR-CALDESC:Weekly-verified opening and closing dates for international research grants and postdoctoral fellowships',
-  'X-WR-TIMEZONE:UTC',
-  ...enIcsEvents.flatMap(ev => [
-    'BEGIN:VEVENT',
-    `UID:${ev.uid}`,
-    `DTSTAMP:${dtstamp}`,
-    `DTSTART;VALUE=DATE:${compactDate(ev.date)}`,
-    `DTEND;VALUE=DATE:${nextCalDay(ev.date)}`,
-    `SUMMARY:${icsEsc(ev.summary)}`,
-    `DESCRIPTION:${icsEsc(ev.desc)}`,
-    `URL:${ev.url}`,
-    'END:VEVENT',
-  ]),
-  'END:VCALENDAR',
-  '',
-].join('\r\n');
+const enIcsEvents = enRecords.flatMap(d => icsEvents(d, TODAY, 'en'));
+const enCalendarIcs = icsCalendar(enIcsEvents, {
+  lang: 'en', stamp: dtstamp,
+  name: 'SciGrant Radar — International Research Grants',
+  desc: 'Weekly-verified opening and closing dates for international research grants and postdoctoral fellowships',
+});
 writeOut('en/calendar.ics', enCalendarIcs);
 
 // ---------------------------------------------------------------------------
@@ -2031,53 +2039,12 @@ ${feedItems.map(d => `  <entry>
 writeOut('feed.xml', feedXml);
 
 // iCalendar feed (/calendar.ics) — confirmed upcoming opens & deadlines
-const icsEvents = [];
-for (const d of records) {
-  if (d.status === 'closed') continue;
-  if (d.opening && d.opening >= TODAY) {
-    icsEvents.push({
-      uid: `${d.id}-open@scigrantradar.com`,
-      date: d.opening,
-      summary: `[开放] ${d.name}`,
-      desc: `${d.org} | ${scopeLabel(d)} | ${datesText(d)} | 详情：${ORIGIN}/grant/${d.id}/ | 官方：${d.sources[0].url}`,
-      url: `${ORIGIN}/grant/${d.id}/`,
-    });
-  }
-  if (d.closing && d.closing >= TODAY) {
-    icsEvents.push({
-      uid: `${d.id}-close@scigrantradar.com`,
-      date: d.closing,
-      summary: `[截止] ${d.name}`,
-      desc: `${d.org} | ${scopeLabel(d)} | ${datesText(d)} | 资助：${d.support} | 详情：${ORIGIN}/grant/${d.id}/ | 官方：${d.sources[0].url}`,
-      url: `${ORIGIN}/grant/${d.id}/`,
-    });
-  }
-}
-icsEvents.sort((a, b) => a.date.localeCompare(b.date) || a.uid.localeCompare(b.uid));
-
-const calendarIcs = [
-  'BEGIN:VCALENDAR',
-  'VERSION:2.0',
-  'PRODID:-//SciGrant Radar//scigrantradar.com//ZH',
-  'CALSCALE:GREGORIAN',
-  'METHOD:PUBLISH',
-  'X-WR-CALNAME:科研基金雷达 · SciGrant Radar',
-  'X-WR-CALDESC:国内外科研基金、青年人才、博士后与交流合作项目官方开放与截止日期',
-  'X-WR-TIMEZONE:Asia/Shanghai',
-  ...icsEvents.flatMap(ev => [
-    'BEGIN:VEVENT',
-    `UID:${ev.uid}`,
-    `DTSTAMP:${dtstamp}`,
-    `DTSTART;VALUE=DATE:${compactDate(ev.date)}`,
-    `DTEND;VALUE=DATE:${nextCalDay(ev.date)}`,
-    `SUMMARY:${icsEsc(ev.summary)}`,
-    `DESCRIPTION:${icsEsc(ev.desc)}`,
-    `URL:${ev.url}`,
-    'END:VEVENT',
-  ]),
-  'END:VCALENDAR',
-  '',
-].join('\r\n');
+const zhIcsEvents = records.flatMap(d => icsEvents(d, TODAY, 'zh'));
+const calendarIcs = icsCalendar(zhIcsEvents, {
+  lang: 'zh', stamp: dtstamp,
+  name: '科研基金雷达 · SciGrant Radar',
+  desc: '国内外科研基金、青年人才、博士后与交流合作项目官方开放与截止日期',
+});
 writeOut('calendar.ics', calendarIcs);
 
 // ---------------------------------------------------------------------------
@@ -2184,5 +2151,5 @@ writeOut('sitemap.xml', sitemapXml);
 console.log(`Built SEO & GEO assets for ${ORIGIN} (today=${TODAY}, lastRun=${latestRunDate}):`);
 console.log(`  - Grant detail pages: ${records.length} ZH + ${enRecords.length} EN (HTML & Markdown)`);
 console.log(`  - Total sitemap URLs: ${dedupedSitemapUrls.length}`);
-console.log(`  - Calendar events:    ${icsEvents.length} ZH + ${enIcsEvents.length} EN`);
+console.log(`  - Calendar events:    ${zhIcsEvents.length} ZH + ${enIcsEvents.length} EN`);
 console.log(`  - Atom feed entries:  ${feedItems.length} ZH + ${enFeedItems.length} EN`);

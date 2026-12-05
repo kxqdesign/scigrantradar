@@ -121,6 +121,7 @@
 .share-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .grant-detail-link{font-size:14px;color:var(--teal);text-decoration:none;font-weight:500}
 .grant-detail-link:hover{text-decoration:underline}
+.saved-export{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:0 0 14px;padding:10px 14px;font-size:14px;color:var(--muted);background:#f1f7f5;border:1px solid #d3e5de;border-radius:8px}
 .seo-directory{margin:24px 0 36px;padding:24px 26px;background:#fff;border:1px solid var(--line);border-radius:10px}
 .seo-directory-head h2{font-size:20px;margin:6px 0 8px;font-weight:600}
 .seo-directory-head p{margin:0 0 18px;font-size:15px;color:var(--muted)}

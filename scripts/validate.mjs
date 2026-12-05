@@ -100,6 +100,7 @@ export function validateRecord(d, today) {
   if (d.deadlineTime != null && (typeof d.deadlineTime !== 'string' || !/^\d{1,2}:\d{2}( \S.{0,15})?$/.test(d.deadlineTime))) fail('deadline-time', 'deadlineTime 须为 HH:MM，非北京时间时在其后加空格和简短时区，例如 17:00 或 17:00 JST');
   else if (d.deadlineTime != null && !d.deadline) fail('deadline-time', '填写 deadlineTime 时必须同时有 deadline');
   if (!CYCLES.includes(d.cycle)) fail('cycle', 'cycle 必须是 recurring（每年按固定时间举办）、irregular（会再有但时间不固定、隔数年一轮，或尚无先例）或 once（单次专项）');
+  if (d.series != null && (!isText(d.series, 120) || !/^[a-z0-9][a-z0-9_-]*$/.test(d.series))) fail('series', 'series 只能由小写字母、数字、连字符和下划线组成，且不超过 120 个字符');
   if (d.closesWhenFull != null && typeof d.closesWhenFull !== 'boolean') fail('closes-when-full', 'closesWhenFull 只能是 true 或 false');
 
   if (['province', 'city'].includes(d.scope) && !d.jurisdiction?.province) fail('province', '省级和市级项目必须填写 jurisdiction.province');
@@ -288,6 +289,10 @@ function main(argv) {
 
   let records, log, enTranslations = null;
   try {
+    // Mixed line endings make a one-line edit look like a rewrite of the whole file.
+    for (const file of [RECORDS_PATH, LOG_PATH, EN_I18N_PATH, 'site/data/sources.json']) {
+      if (fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes('\r')) { console.error(`[files:line-endings] ${file} 含有 Windows 换行符（CRLF）；数据文件统一使用 LF`); return 1; }
+    }
     records = readJson(RECORDS_PATH);
     log = readJson(LOG_PATH);
     if (fs.existsSync(EN_I18N_PATH)) enTranslations = readJson(EN_I18N_PATH);

@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "node scripts/build-seo.mjs",
+    "pretest": "node scripts/build-seo.mjs --skip-index",
     "test": "node --test",
     "validate": "node scripts/validate.mjs",
     "preview": "node scripts/preview.mjs",

@@ -1,5 +1,6 @@
 'use strict';
 const IS_EN=typeof SITE_LANG!=='undefined'&&SITE_LANG==='en';
+const LANG=IS_EN?'en':'zh';
 const KEY='china-research-radar-v1';
 const EN_PREFS_KEY='scigrantradar-en-prefs-v1';
 const EN_REGIONS=['uk','germany','europe','singapore','north-america','apac-global'];
@@ -51,7 +52,7 @@ function card(d,line){
   const discText=d.disciplines.map(v=>DISCIPLINE[v]).join(' / ');
   const isSaved=saved.includes(d.id);
   const saveAria=(isSaved?_t('unsave'):_t('save'))+(IS_EN?': ':'：')+d.name;
-  return `<article class="card${line===undefined?'':' is-node'}" data-type="${(TYPE[d.category]||['fund'])[0]}" id="${esc(d.id)}" data-opportunity="${esc(d.id)}"><div class="card-top"><div class="card-labels"><span class="tag type-tag">${glyph((TYPE[d.category]||['fund','fund'])[1])}${esc(_cat(d.category))}</span><span class="tag region">${esc(scopeText)}</span><span class="tag discipline">${esc(discText)}</span></div><button class="save-button" data-save="${esc(d.id)}" aria-label="${esc(saveAria)}" aria-pressed="${isSaved}">${isSaved?'★':'☆'}</button></div><div class="card-title"><h5>${esc(d.name)}</h5><p class="org">${esc(d.org)}<span class="scope-label">${esc(_scope(d))}</span><span class="timeline-only timeline-context">${esc(_scope(d))} · ${esc(discText)}</span></p>${line?`<p class="node-line">${line}</p>`:''}</div><p class="card-summary">${esc(d.summary)}</p><div class="card-meta">${d.audience.map(a=>`<span>${esc(_aud(a))}</span>`).join('')}</div><div class="status-row phase-${d.phase}"><span class="status-badge status-${d.phase}">${esc(_phase(d.phase))}</span><span class="date-text">${statusLine(d,today)}</span></div><p class="prep-row">${esc(_t('prepRowPrefix'))}<strong>${esc(d.prep)}</strong></p><details><summary aria-label="${esc(_t('viewDetailsAria',d.name))}"><span class="card-summary-label">${esc(_t('cardSummaryLabel'))}</span><span class="list-only">${esc(_t('detailsShort'))}</span></summary><div class="details-content"><p class="list-summary">${esc(d.summary)}</p><dl><dt class="list-only">${esc(_t('dtAudience'))}</dt><dd class="list-only">${d.audience.map(a=>esc(_aud(a))).join(' · ')}</dd><dt class="list-only">${esc(_t('dtPrep'))}</dt><dd class="list-only">${esc(d.prep)}</dd><dt>${esc(_t('dtFields'))}</dt><dd>${esc(d.fields)}</dd><dt>${esc(_t('dtGeography'))}</dt><dd>${esc(d.geographyNote||_t('dtGeographyFallback'))}</dd><dt>${esc(_t('dtEligibility'))}</dt><dd>${esc(d.eligibility)}</dd><dt>${esc(_t('dtSupport'))}</dt><dd>${esc(d.support)}</dd><dt>${esc(_t('dtTimeNote'))}</dt><dd>${esc(d.timeNote||d.dateLabel)}</dd><dt>${esc(_t('dtNext'))}</dt><dd>${esc(d.next)}</dd></dl><div class="sources">${d.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ${glyph('out')}<span class="sr-only">${esc(_t('newTabSr'))}</span></a>`).join('')}</div><p class="share-row"><button type="button" class="text-button" data-share="${esc(d.id)}">${esc(_t('shareButton'))}</button><a class="grant-detail-link" href="${grantPath(d.id)}">${esc(_t('detailLink'))}</a></p>${d.sourceNote?`<p class="verified">${esc(_t('sourceNotePrefix')+d.sourceNote)}</p>`:''}<p class="verified">${esc(_t('verifiedRow',d.verified))}</p></div></details></article>`;
+  return `<article class="card${line===undefined?'':' is-node'}" data-type="${(TYPE[d.category]||['fund'])[0]}" id="${esc(d.id)}" data-opportunity="${esc(d.id)}"><div class="card-top"><div class="card-labels"><span class="tag type-tag">${glyph((TYPE[d.category]||['fund','fund'])[1])}${esc(_cat(d.category))}</span><span class="tag region">${esc(scopeText)}</span><span class="tag discipline">${esc(discText)}</span></div><button class="save-button" data-save="${esc(d.id)}" aria-label="${esc(saveAria)}" aria-pressed="${isSaved}">${isSaved?'★':'☆'}</button></div><div class="card-title"><h5>${esc(d.name)}</h5><p class="org">${esc(d.org)}<span class="scope-label">${esc(_scope(d))}</span><span class="timeline-only timeline-context">${esc(_scope(d))} · ${esc(discText)}</span></p>${line?`<p class="node-line">${line}</p>`:''}</div><p class="card-summary">${esc(d.summary)}</p><div class="card-meta">${d.audience.map(a=>`<span>${esc(_aud(a))}</span>`).join('')}</div><div class="status-row phase-${d.phase}"><span class="status-badge status-${d.phase}">${esc(_phase(d.phase))}</span><span class="date-text">${statusLine(d,today)}</span></div><p class="prep-row">${esc(_t('prepRowPrefix'))}<strong>${esc(d.prep)}</strong></p><details><summary aria-label="${esc(_t('viewDetailsAria',d.name))}"><span class="card-summary-label">${esc(_t('cardSummaryLabel'))}</span><span class="list-only">${esc(_t('detailsShort'))}</span></summary><div class="details-content"><p class="list-summary">${esc(d.summary)}</p><dl><dt class="list-only">${esc(_t('dtAudience'))}</dt><dd class="list-only">${d.audience.map(a=>esc(_aud(a))).join(' · ')}</dd><dt class="list-only">${esc(_t('dtPrep'))}</dt><dd class="list-only">${esc(d.prep)}</dd><dt>${esc(_t('dtFields'))}</dt><dd>${esc(d.fields)}</dd><dt>${esc(_t('dtGeography'))}</dt><dd>${esc(d.geographyNote||_t('dtGeographyFallback'))}</dd><dt>${esc(_t('dtEligibility'))}</dt><dd>${esc(d.eligibility)}</dd><dt>${esc(_t('dtSupport'))}</dt><dd>${esc(d.support)}</dd><dt>${esc(_t('dtTimeNote'))}</dt><dd>${esc(d.timeNote||d.dateLabel)}</dd><dt>${esc(_t('dtNext'))}</dt><dd>${esc(d.next)}</dd></dl><div class="sources">${d.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ${glyph('out')}<span class="sr-only">${esc(_t('newTabSr'))}</span></a>`).join('')}</div><p class="share-row"><button type="button" class="text-button" data-share="${esc(d.id)}">${esc(_t('shareButton'))}</button><a class="grant-detail-link" href="${grantPath(d.id)}">${esc(_t('detailLink'))}</a>${icsEvents(d,today,LANG).length?`<button type="button" class="text-button" data-ics="${esc(d.id)}">${esc(_t('addToCalendar'))}</button>`:''}<a class="grant-detail-link" href="${esc(reportUrl(d,LANG))}" target="_blank" rel="noopener noreferrer">${esc(_t('reportCorrection'))}<span class="sr-only">${esc(_t('newTabSr'))}</span></a></p>${d.sourceNote?`<p class="verified">${esc(_t('sourceNotePrefix')+d.sourceNote)}</p>`:''}<p class="verified">${esc(_t('verifiedRow',d.verified))}</p></div></details></article>`;
 }
 const ALL_FILTERS={
   discipline:{label:IS_EN?'Discipline':'学科',all:IS_EN?'All disciplines':'全部学科',options:()=>Object.entries(DISCIPLINE)},
@@ -202,6 +203,8 @@ function render(){
   const openSeries=new Set(Array.from(document.querySelectorAll('.rhythm-series[open]')).map(el=>el.dataset.series));
   $('#cards').innerHTML=rows.length?(layout==='timeline'?renderTimeline(rows,today):layout==='year'?renderRhythm(rows,today,undefined,yearOptions(base.filter(d=>matches(d,{...f,category:[]})&&inScope(d)),f)):groupCards(rows)):'';
   document.querySelectorAll('.rhythm-series').forEach(el=>{if(openSeries.has(el.dataset.series))el.open=true});
+  const savedDates=view==='saved'?rows.flatMap(d=>icsEvents(d,today,LANG)).length:0;
+  if(savedDates)$('#cards').insertAdjacentHTML('afterbegin','<p class="saved-export"><button type="button" class="text-button" data-ics="saved">'+esc(_t('exportSaved',savedDates))+'</button><span>'+esc(_t('exportSavedNote'))+'</span></p>');
   if(historyOpen!==undefined&&$('.timeline-history'))$('.timeline-history').open=historyOpen;
   expanded.forEach(id=>{const el=document.getElementById(id);if(el)el.querySelector('details').open=true});
   const [heading,description]=titles();$('#view-heading').textContent=heading;$('#view-description').textContent=description;
@@ -391,6 +394,10 @@ $('#active-filters').addEventListener('click',e=>{const b=e.target.closest('[dat
 // "details" control. Left alone: links and buttons (they do their own thing), the native
 // summary (the browser toggles it), the opened details text, and a drag that selected text,
 // so a programme name can still be copied.
+function downloadIcs(text,filename){
+  const url=URL.createObjectURL(new Blob([text],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function cardToToggle(target,selectedText){
   if(!target||typeof target.closest!=='function')return null;
   if(String(selectedText||'').trim())return null;
@@ -399,6 +406,13 @@ function cardToToggle(target,selectedText){
 }
 $('#cards').addEventListener('click',e=>{
   if(e.target.closest('[data-past-jump]')){const history=$('.timeline-history');history.open=true;history.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const ics=e.target.closest('[data-ics]');
+  if(ics){
+    const all=ics.dataset.ics==='saved',picked=all?data.filter(d=>saved.includes(d.id)):data.filter(d=>d.id===ics.dataset.ics);
+    const name=all?(IS_EN?'SciGrant Radar — Saved':'科研基金雷达 · 我的收藏'):picked[0].name;
+    downloadIcs(icsCalendar(picked.flatMap(d=>icsEvents(d,today,LANG)),{lang:LANG,stamp:new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z'),name,desc:IS_EN?'SciGrant Radar':'科研基金雷达',remind:true}),(all?'scigrantradar-saved':picked[0].id)+'.ics');
+    return;
+  }
   const share=e.target.closest('[data-share]');
   if(share){
     const d=data.find(x=>x.id===share.dataset.share),hash=shareHash(d.id),gp=grantPath(d.id),basePath=location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/'),url=gp.startsWith('/')?location.origin+gp:location.origin+basePath+gp;
@@ -485,10 +499,12 @@ $('#preferences-form').addEventListener('click',e=>{
   if(summary)document.querySelectorAll('.filter-menu[open]').forEach(menu=>{if(menu!==summary.parentElement)menu.open=false});
 });
 
-recordsLoaded.then(()=>IS_EN?fetch('/data/update-log.json'):fetch('data/update-log.json')).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(log=>{
+// The build writes a short summary of the log; without a build (local preview) the full log is read instead.
+const dataFile=name=>fetch((IS_EN?'/':'')+name).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()});
+recordsLoaded.then(()=>dataFile('data/update-summary.json').catch(()=>dataFile('data/update-log.json'))).then(log=>{
  const fmt=t=>new Date(t).toLocaleString(IS_EN?'en-GB':'zh-CN',{timeZone:IS_EN?'UTC':'Asia/Shanghai',hour12:false});
- const runs=Array.isArray(log.runs)?log.runs:[];
- const checked=runs.find(run=>run.kind==='research'&&(run.checkedSources||[]).some(c=>c.result==='checked'));
+ const runs=(Array.isArray(log.runs)?log.runs:[]).map(runSummary);
+ const checked=runs.find(run=>run.kind==='research'&&run.sourcesChecked>0);
  const last=checked?checked.at:null;
  const sidebarDate=last?new Date(last).toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'}):null;
  const tzLabel=IS_EN?' UTC':_t('tzSuffix');
@@ -497,7 +513,7 @@ recordsLoaded.then(()=>IS_EN?fetch('/data/update-log.json'):fetch('data/update-l
  $('#data-update-status').textContent=_t('updateStatusPrefix')+(last?_t('lastCheckedPrefix')+fmt(last)+(IS_EN?' UTC':''):_t('noRoutineCheck'));
  const title=run=>run.kind==='initialize'?_t('runInit'):run.kind==='correction'?_t('runCorrection'):run.outcome==='partial'?_t('runPartial'):_t('runDone');
  const counts=run=>IS_EN
-   ?((run.checkedSources||[]).filter(s=>s.result==='checked').length+' official portals inspected')
-   :(run.kind==='correction'?_t('runCountsCorrection',Number(run.updated||0)):_t('runCountsResearch',Number(run.added||0),Number(run.updated||0),(run.checkedIds||[]).length));
+   ?(run.sourcesChecked+' official portals inspected')
+   :(run.kind==='correction'?_t('runCountsCorrection',Number(run.updated||0)):_t('runCountsResearch',Number(run.added||0),Number(run.updated||0),run.checkedCount));
  $('#update-log-content').innerHTML=runs.length?runs.map(run=>'<article><strong>'+esc(title(run))+'</strong><span>'+esc(fmt(run.at))+esc(tzLabel)+'</span>'+(IS_EN?'':'<p>'+esc(run.kind==='initialize'?_t('runInitSummary',data.length):run.summary)+'</p>')+'<p>'+esc(counts(run))+'</p>'+((run.issues||[]).length&&!IS_EN?'<ul>'+run.issues.map(x=>'<li>'+esc(x.label||x.url)+'：'+esc(x.message)+'</li>').join('')+'</ul>':'')+'</article>').join(''):_t('noUpdateLog');
 }).catch(()=>{$('#sidebar-last-update').textContent=_t('lastUpdatePrefix')+'2026-11-10';$('#data-update-status').textContent=_t('updateUnavailable');$('#update-log-content').textContent=_t('updateReadError');});
