@@ -5,12 +5,12 @@ import vm from 'node:vm';
 
 const context = vm.createContext({});
 vm.runInContext(['schedule.js', 'timeline.js'].map(f => fs.readFileSync('site/' + f, 'utf8')).join('\n')
-  + '\nglobalThis.api={withSchedule,programmeKey,leadMonths,rhythmItems,renderRhythm};', context);
-const { withSchedule, programmeKey, leadMonths, rhythmItems, renderRhythm } = context.api;
+  + '\nglobalThis.api={withSchedule,programmeKey,leadMonths,leadShort,seriesName,rhythmItems,renderRhythm};', context);
+const { withSchedule, programmeKey, leadMonths, leadShort, seriesName, rhythmItems, renderRhythm } = context.api;
 
 const TODAY = '2026-12-04';
 const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-const at = d => withSchedule({ name: d.id, dateLabel: '存档', category: '科研基金', prep: '建议提前 2–3 个月', ...d }, TODAY);
+const at = d => withSchedule({ name: d.id, dateLabel: '存档', category: '科研基金', prep: '建议提前 2–3 个月', cycle: 'recurring', ...d }, TODAY);
 
 test('rounds of one programme share a key', () => {
   assert.equal(programmeKey('hfsp-postdoctoral-2027'), 'hfsp-postdoctoral');
@@ -26,6 +26,7 @@ test('lead time is read from the preparation advice', () => {
   assert.equal(leadMonths('建议提前 1–2 周'), 1);
   assert.equal(leadMonths('Recommended 3–4 months ahead'), 4);
   assert.equal(leadMonths('建议立即联系单位科研管理部门'), 2);
+  assert.equal(leadMonths('整理材料建议 1–3 天'), 1);
 });
 
 test('each programme appears once, preferring a confirmed round ahead over a past one', () => {
@@ -48,11 +49,13 @@ test('each programme appears once, preferring a confirmed round ahead over a pas
 });
 
 test('a past round reads as history and never as next year\'s date', () => {
-  const html = plain(renderRhythm([at({ id: 'p-2026', status: 'closed', opensOn: '2026-01-15', deadline: '2026-03-11' })], TODAY, 'zh'));
-  assert.match(html, /往年 1\/15 – 3\/11 开放（参考 2026 轮）/);
-  assert.doesNotMatch(html, /2027/);
+  const raw = renderRhythm([at({ id: 'p-2026', status: 'closed', opensOn: '2026-01-15', deadline: '2026-03-11' })], TODAY, 'zh');
+  assert.match(plain(raw), /~1\/15 – 3\/11 开放/);
+  assert.match(raw, /class="rhythm-date is-reference" title="参考 2026 轮/);
+  assert.match(raw, /class="rhythm-dot is-reference"/);
+  assert.doesNotMatch(raw, /2027/);
   const en = plain(renderRhythm([at({ id: 'p-2026', status: 'closed', deadline: '2026-03-11' })], TODAY, 'en'));
-  assert.match(en, /Last round closed Mar 11 \(2026 round, for planning\)/);
+  assert.match(en, /~Mar 11 closed/);
 });
 
 test('months run from the current one, and a programme inside its lead time is flagged', () => {
@@ -76,4 +79,66 @@ test('names are escaped and link to the static detail page', () => {
   const html = renderRhythm([at({ id: 'a-2026', name: '<b>x</b>', status: 'closed', deadline: '2026-03-01' })], TODAY, 'en');
   assert.match(html, /href="\/en\/grant\/a-2026\/"/);
   assert.doesNotMatch(html, /<b>x<\/b>/);
+});
+
+test('the lead time is shortened for a row, and advice without a span is left out', () => {
+  assert.equal(leadShort('建议提前 2–3 个月', false), '提前 2–3 个月');
+  assert.equal(leadShort('联合体建议提前 6 个月以上', false), '提前 6+ 个月');
+  assert.equal(leadShort('建议立即组织团队与推荐渠道', false), '');
+  assert.equal(leadShort('Start 6–8 weeks ahead', true), '6–8 wk ahead');
+  assert.equal(leadShort('3+ months', true), '3+ mo ahead');
+});
+
+test('programmes of one family in the same month fold into one row', () => {
+  assert.equal(seriesName('国家公派 · 高级研究学者', false), '国家公派');
+  assert.equal(seriesName('MSCA COFUND · 2027', true), 'MSCA');
+  assert.equal(seriesName('Royal Society Research Grants', true), '');
+  const rows = [
+    at({ id: 'csc-a-2026', name: '国家公派 · 甲项目', status: 'closed', deadline: '2026-04-10' }),
+    at({ id: 'csc-b-2026', name: '国家公派 · 乙项目', status: 'closed', deadline: '2026-04-30' }),
+    at({ id: 'csc-c-2026', name: '国家公派 · 丙项目', status: 'closed', deadline: '2026-07-30' }),
+  ];
+  const html = renderRhythm(rows, TODAY, 'zh');
+  assert.equal((html.match(/<details class="rhythm-series"/g) || []).length, 1);
+  assert.match(plain(html), /国家公派 2 项 甲项目、乙项目 ~4\/10 – 4\/30/);
+  assert.equal((html.match(/href="\/grant\//g) || []).length, 3, 'every programme still has its own link');
+});
+
+test('the prepare-only switch narrows the year, and type layers are drawn from the options', () => {
+  const rows = [
+    at({ id: 'feb-2026', status: 'closed', deadline: '2026-02-20' }),
+    at({ id: 'aug-2026', status: 'closed', deadline: '2026-08-20' }),
+  ];
+  const layers = [{ value: '科研基金', label: '科研基金', type: 'fund', count: 2, on: true }];
+  const all = renderRhythm(rows, TODAY, 'zh', { layers });
+  assert.match(all, /data-rhythm-type="科研基金" data-type="fund" aria-pressed="true"/);
+  assert.match(all, /class="rhythm-row is-prepare"/, 'inside its lead time: marked by the stronger bar, with no label');
+  assert.doesNotMatch(all, /该准备了/);
+  assert.match(all, /href="\/grant\/aug-2026\/"/);
+  const only = renderRhythm(rows, TODAY, 'zh', { prepareOnly: true });
+  assert.match(only, /data-rhythm-prepare checked/);
+  assert.match(only, /href="\/grant\/feb-2026\/"/);
+  assert.doesNotMatch(only, /href="\/grant\/aug-2026\/"/);
+});
+
+test('a row draws its preparation time up to the date on the twelve-month axis', () => {
+  const html = renderRhythm([at({ id: 'jun-2026', status: 'closed', deadline: '2026-06-16' })], TODAY, 'zh');
+  // June is six months after December; the 16th is half-way through; three months of lead is a quarter of the axis.
+  assert.match(html, /class="rhythm-prep" data-type="fund" style="left:29\.17%;width:25\.00%"/);
+  assert.match(html, /class="rhythm-dot is-reference" data-type="fund" style="left:54\.17%"/);
+});
+
+test('only programmes on a regular cycle are drawn; one-off and irregular calls are counted, not shown', () => {
+  const rows = [
+    at({ id: 'yearly-2026', status: 'closed', deadline: '2026-03-20' }),
+    at({ id: 'special-2026', status: 'closed', deadline: '2026-03-25', cycle: 'once' }),
+    at({ id: 'batch-2027', status: 'open', deadline: '2026-12-20', cycle: 'irregular' }),
+    at({ id: 'unmarked-2026', status: 'closed', deadline: '2026-06-01', cycle: undefined }),
+  ];
+  const { items, skipped } = rhythmItems(rows, TODAY);
+  assert.equal(items.map(it => it.d.id).join(), 'yearly-2026');
+  assert.equal(skipped.map(d => d.id).join(), 'special-2026,batch-2027,unmarked-2026');
+  const html = renderRhythm(rows, TODAY, 'zh');
+  assert.doesNotMatch(html, /special-2026|batch-2027/);
+  assert.match(plain(html), /另有 3 项单次或不定期举办的项目未纳入/);
 });
