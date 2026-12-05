@@ -65,7 +65,6 @@ function renderTimeline(rows,today,lang){
 // irregular call would otherwise sit on next year's axis as if it were expected again. Each programme appears once, at the month of its latest round's date. A past round's dates are
 // shown as history for planning, never as next year's date: the record still says what the official notice confirmed.
 const RHYTHM_MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function programmeKey(id){return String(id).replace(/-20\d\d(?:-20\d\d)?(?=-|$)/g,'')}
 // "建议提前 2–3 个月" → 3; "建议提前 6–8 周" → 2; a few days → 1. Without a stated lead time, two months.
 function leadMonths(prep){
   const m=String(prep||'').match(/(\d+)\s*(?:[–-]\s*(\d+))?\s*(天|周|个月|days?|weeks?|months?)/i);

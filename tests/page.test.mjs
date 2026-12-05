@@ -72,7 +72,7 @@ function loadPage({ hash = '' } = {}) {
 const cardsIn = markup => (markup.match(/<article class="card/g) || []).length;
 
 test('the page lists the scripts this test expects to load', () => {
-  for (const file of ['geography.js', 'schedule.js', 'timeline.js', 'filter-logic.js', 'share-logic.js', 'app.js']) {
+  for (const file of ['geography.js', 'schedule.js', 'record-links.js', 'timeline.js', 'filter-logic.js', 'share-logic.js', 'app.js']) {
     assert.ok(scripts.includes(file), 'index.html no longer loads ' + file);
   }
 });

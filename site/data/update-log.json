@@ -1,6 +1,23 @@
 {
   "runs": [
     {
+      "id": "correction-2026-12-05-series-field",
+      "kind": "correction",
+      "date": "2026-12-05",
+      "at": "2026-12-05T13:45:40.679Z",
+      "outcome": "success",
+      "summary": "按站点所有者要求，新增可选字段 series，用于把同一项目的不同轮次关联起来，在详情页列出“历年轮次参考”。ID 只差年份的轮次自动关联，无需填写；本次只为 Gerda Henkel 研究奖学金的两个截止期（2026 年 11 月、2027 年 5 月）填写了相同的 series，因为它们的 ID 还带有月份。日期、状态、资格与核验日期均未改动。",
+      "added": 0,
+      "updated": 2,
+      "checkedIds": [],
+      "checkedSources": [],
+      "issues": [],
+      "correctedIds": [
+        "gerda-henkel-research-scholarships-2026-11",
+        "gerda-henkel-research-scholarships-2027-05"
+      ]
+    },
+    {
       "id": "correction-2026-12-05-cycle-field",
       "kind": "correction",
       "date": "2026-12-05",

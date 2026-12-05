@@ -15,7 +15,8 @@ const TEXT = new Set(['.html', '.js', '.mjs', '.css', '.json', '.md', '.yml', '.
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    // Dot-folders other than .github hold local tool settings, not project files.
+    if (entry.name === 'node_modules' || (entry.name.startsWith('.') && entry.isDirectory() && entry.name !== '.github')) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full, out); else out.push(full);
   }
@@ -46,7 +47,8 @@ test('the page talks to static files only', () => {
   }
   const app = fs.readFileSync('site/app.js', 'utf8');
   assert.match(app, /fetch\('data\/opportunities\.json'\)/);
-  assert.match(app, /fetch\('data\/update-log\.json'\)/);
+  // The log is read as the build's short summary, or in full where no build has run.
+  assert.ok(app.includes("dataFile('data/update-summary.json').catch(()=>dataFile('data/update-log.json'))"));
 });
 
 test('nothing refers to the previous host, payment code or any vendor-specific tooling', () => {

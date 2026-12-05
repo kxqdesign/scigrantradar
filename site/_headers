@@ -28,3 +28,11 @@
 /calendar.ics
   Content-Type: text/calendar; charset=utf-8
   Cache-Control: public, max-age=3600
+
+/grant/:id/calendar.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/en/grant/:id/calendar.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600

@@ -129,3 +129,31 @@ test('GEO feeds (llms.txt, llms-full.txt, feed.xml, calendar.ics) and HTTP 301 r
   const redirects = fs.readFileSync('site/_redirects', 'utf8');
   assert.match(redirects, /https:\/\/www\.scigrantradar\.com\/\* https:\/\/scigrantradar\.com\/:splat 301!/);
 });
+
+test('detail pages offer a calendar file, the other rounds on record and a pre-filled correction form', () => {
+  const page = id => fs.readFileSync(path.join('site', 'grant', id, 'index.html'), 'utf8');
+  const soon = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
+  const ahead = records.find(d => ['open', 'upcoming'].includes(d.status) && d.deadline && d.deadline > soon);
+  assert.ok(ahead, 'expected at least one record with a deadline ahead');
+  const ics = fs.readFileSync(path.join('site', 'grant', ahead.id, 'calendar.ics'), 'utf8');
+  assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n'));
+  assert.ok(ics.includes('UID:' + ahead.id + '-close@scigrantradar.com'));
+  assert.ok(ics.includes('BEGIN:VALARM'));
+  assert.ok(page(ahead.id).includes('href="/grant/' + ahead.id + '/calendar.ics"'));
+
+  const closed = records.find(d => d.status === 'closed' && d.deadline);
+  assert.ok(!fs.existsSync(path.join('site', 'grant', closed.id, 'calendar.ics')), 'a closed round has no calendar file');
+  assert.ok(!page(closed.id).includes('/grant/' + closed.id + '/calendar.ics'));
+
+  // Two HFSP rounds are linked by ID; the two Gerda Henkel deadlines by their series.
+  for (const [a, b] of [['hfsp-postdoctoral-2027', 'hfsp-postdoctoral-2028'], ['gerda-henkel-research-scholarships-2026-11', 'gerda-henkel-research-scholarships-2027-05']]) {
+    assert.ok(page(a).includes('<h2>历年轮次参考</h2>'), a);
+    assert.ok(page(a).includes('href="/grant/' + b + '/"'), a + ' links to ' + b);
+    assert.ok(page(b).includes('href="/grant/' + a + '/"'), b + ' links to ' + a);
+  }
+  assert.ok(!page('nsfc-annual').includes('历年轮次参考'), 'a programme with one round on record shows no table');
+
+  assert.ok(page('nsfc-annual').includes('issues/new?template=correction.yml&amp;title='));
+  assert.ok(page('nsfc-annual').includes('&amp;record=nsfc-annual&amp;page='));
+  assert.ok(page('nsfc-annual').includes('issues/new?template=new-programme.yml'));
+});

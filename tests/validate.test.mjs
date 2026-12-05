@@ -61,6 +61,7 @@ test('record rules', async t => {
   await bad('deadline time without a deadline', 'deadline-time', d => { d.deadlineTime = '17:00'; d.deadline = null; });
   await bad('a missing cycle', 'cycle', d => { delete d.cycle; });
   await bad('a cycle outside the allowed values', 'cycle', d => { d.cycle = 'annual'; });
+  await bad('a series that is not a slug', 'series', d => { d.series = 'NSFC 青年'; });
   await bad('closesWhenFull that is not a boolean', 'closes-when-full', d => { d.closesWhenFull = 'yes'; });
   await t.test('a deadline time with a zone and a cap flag are accepted', () => assert.deepEqual(validateRecord({ ...good, deadline: '2026-12-07', deadlineTime: '17:00 JST', closesWhenFull: true }, TODAY), []));
   await bad('unknown scope', 'scope', d => { d.scope = 'planet'; });
