@@ -69,6 +69,8 @@ function canonical(value) {
   return JSON.stringify(value);
 }
 const same = (a, b) => canonical(a) === canonical(b);
+// Earlier log entries are history, but their display wording (title, summary) may be reworded; the facts may not.
+const wording = run => isObject(run) ? Object.fromEntries(Object.entries(run).filter(([k]) => k !== 'title' && k !== 'summary')) : run;
 
 export function validateRecord(d, today) {
   if (!isObject(d)) return ['[record:shape] 记录必须是一个对象'];
@@ -127,6 +129,7 @@ export function validateRun(run, today) {
   else if (run.date > today) fail('date-future', `运行日期 ${run.date} 晚于今天（北京时间 ${today}）`);
   if (typeof run.at !== 'string' || Number.isNaN(Date.parse(run.at))) fail('at', 'at 必须是 ISO 时间');
   if (!isText(run.summary, 2000)) fail('summary', '缺少摘要，或摘要过长');
+  if (run.title != null && !isText(run.title, 30)) fail('title', 'title 是可选的简短标题，不超过 30 个字符');
   if (!OUTCOMES.includes(run.outcome)) fail('outcome', 'outcome 必须是 success 或 partial');
   if (!isCount(run.added) || !isCount(run.updated)) fail('counts', 'added 和 updated 必须是非负整数');
 
@@ -242,7 +245,7 @@ function compareWithBase({ records, runs, baseRecords, baseRuns }) {
   const declaredRemoved = new Set(newRuns.filter(run => run.kind === 'correction').flatMap(run => Array.isArray(run.removedIds) ? run.removedIds : []));
   for (const id of before.keys()) if (!current.has(id) && !declaredRemoved.has(id)) errors.push(`[base:removed-id] ${id}：已有记录不能删除或改名；人工删除须在新的更正记录的 removedIds 中列出`);
   const kept = runs.slice(newRuns.length);
-  if (runs.slice(0, newRuns.length).some(run => baseRunIds.has(run?.id)) || kept.length > baseRuns.length || kept.some((run, i) => !same(run, baseRuns[i]))) {
+  if (runs.slice(0, newRuns.length).some(run => baseRunIds.has(run?.id)) || kept.length > baseRuns.length || kept.some((run, i) => !same(wording(run), wording(baseRuns[i])))) {
     errors.push('[base:history] 已有的运行记录不能修改或调换顺序；新记录加在最前面，只能从最旧的一端删减');
   }
 

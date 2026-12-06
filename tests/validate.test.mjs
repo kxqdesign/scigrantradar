@@ -184,7 +184,8 @@ test('accepted changes', async t => {
     const longBase = { runs: [{ ...baseLog.runs[0], id: 'newer', at: '2026-11-12T00:00:00.000Z' }, ...baseLog.runs] };
     accepts({ records: baseRecords, log: { runs: [longBase.runs[0]] }, baseRecords, baseLog: longBase, today: TODAY });
   });
-  await t.test('files that did not exist at the base are treated as new', () => accepts({ records: baseRecords, log: baseLog, baseRecords: null, baseLog: null, today: TODAY }));
+  await t.test('an earlier run is reworded or given a title', () => accepts(update((_, log) => { log.runs[1].summary = '改写措辞'; log.runs[1].title = '短标题'; })));
+  await t.test('files that did not exist at the base are treated as new',() => accepts({ records: baseRecords, log: baseLog, baseRecords: null, baseLog: null, today: TODAY }));
 });
 
 test('rejected changes', async t => {
@@ -208,7 +209,7 @@ test('rejected changes', async t => {
   await t.test('a correction run that does not list the edited record', () => rejects(update((records, log) => {
     log.runs[0] = { id: 'fix', kind: 'correction', date: TODAY, at: TODAY + 'T09:00:00.000Z', outcome: 'success', summary: '更正', added: 0, updated: 1, checkedIds: [], checkedSources: [], issues: [], correctedIds: [records[1].id] };
   }), 'base:unverified-change'));
-  await t.test('an earlier run is rewritten', () => rejects(update((_, log) => { log.runs[1].summary = '改写历史'; }), 'base:history'));
+  await t.test('an earlier run is rewritten', () => rejects(update((_, log) => { log.runs[1].added = 99; }), 'base:history'));
   await t.test('a new run is inserted below an earlier one', () => rejects(update((_, log) => { log.runs.reverse(); }), 'base:history'));
   await t.test('counts in the run do not match what changed', () => rejects(update((_, log) => { log.runs[0].updated = 5; }), 'base:counts'));
   await t.test('verification date in the future', () => rejects(update((records, log) => { records[0].verified = '2026-11-16'; log.runs[0].date = '2026-11-16'; }), 'record:verified-future'));
