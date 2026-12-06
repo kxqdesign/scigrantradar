@@ -55,8 +55,8 @@
     "name": "Humboldt Research Fellowship",
     "org": "Alexander von Humboldt Foundation",
     "fields": "All Disciplines · Research in Germany",
-    "dateLabel": "Next round opens Nov 15 · Closes upon reaching cap",
-    "timeNote": "Current round is closed at capacity; the next round opens Nov 15, 2026 and closes immediately once 800 applications are received, with no guaranteed fixed deadline. Corresponds to the Jul 2027 selection meeting, with earliest start in Sep 2027.",
+    "dateLabel": "Next round opens Mar 15, 2027 · Closes upon reaching cap",
+    "timeNote": "The official page states that the maximum number of applications for the current call has been reached and no new applications can be created at present; the next call opens on 15 March 2027 and closes once the cap is reached, with no guaranteed fixed deadline. The 15 November 2026 call is already full. Corresponds to the July 2027 selection meeting.",
     "summary": "Supports mid- to long-term research stays in Germany for researchers from abroad, conducted at a German host institution.",
     "eligibility": "Postdoctoral researchers are normally within 4 years of PhD completion and experienced researchers within 12 years; requires a German host, two expert reviews, and compliance with recent German residence and independent research track-record rules.",
     "support": "€3,000/month for postdocs (6–24 months); €3,600/month for experienced researchers (6–18 months), with additional allowances subject to conditions.",
@@ -210,13 +210,13 @@
     "name": "A*STAR Research Attachment Programme (ARAP)",
     "org": "Agency for Science, Technology and Research (A*STAR), Singapore",
     "fields": "Biomedical Sciences · Physical Sciences · Engineering · Infocomm & Related Fields",
-    "dateLabel": "Current round nomination deadline: Dec 1, 2026",
-    "timeNote": "Two rounds per year with nomination deadlines on Jun 1 and Dec 1 (submissions accepted year-round); attachment start date must be at least 6 months after the deadline. No exact cutoff time specified.",
+    "dateLabel": "Nomination round closed on Dec 1, 2026; next deadline on Jun 1 each year",
+    "timeNote": "Two rounds per year with nomination deadlines on Jun 1 and Dec 1; the official page gives no year, so the next exact date is not recorded. Attachment start date must be at least 6 months after the deadline. No exact cutoff time specified.",
     "summary": "Enables PhD students from overseas universities to conduct collaborative research in Singapore co-supervised by an A*STAR researcher and home advisor, with living and housing allowances.",
     "eligibility": "Current PhD students (or those holding PhD admission offers) at universities outside Singapore, holding at least Second-Class Upper Honours or equivalent bachelor's credentials and a strong research foundation; must be nominated via form by an A*STAR researcher.",
     "support": "Monthly living stipend of S$3,600 and housing allowance of S$300, plus one-time airfare, medical insurance, conference, and IT allowances; home-university tuition is not covered.",
     "prep": "Recommended 1–2 months ahead",
-    "next": "Agree on a joint research project with a prospective supervisor at an A*STAR research institute so they can submit your nomination before the deadline.",
+    "next": "Agree on a joint research project with a prospective supervisor at an A*STAR research institute so they can submit your nomination before the next deadline (stated on the page as 1 June).",
     "geographyNote": "1–2 year research attachment at A*STAR research institutes for PhD students from universities outside Singapore, nominated by an A*STAR researcher.",
     "sourceLabels": [
       "A*STAR · ARAP Program Overview"
@@ -375,7 +375,7 @@
     "org": "The Royal Society",
     "fields": "Natural Sciences · Engineering · Mathematics",
     "dateLabel": "Opens Jan 28, 2027 · Closes Mar 25, 2027",
-    "timeNote": "Official dates: opens 28 January 2027, closes 25 March 2027 (no exact time listed), with outcomes expected by 16 August 2027. The 2026 round ran from 29 January to 26 March.",
+    "timeNote": "Official dates: opens 28 January 2027, closes 25 March 2027 (no exact time listed), with decisions by 31 August 2027. The 2026 round ran from 29 January to 26 March.",
     "summary": "Provides up to £30,000 in one-year seed funding for researchers newly appointed to their first independent research position in the UK.",
     "eligibility": "Must hold a PhD or equivalent; be within the first five years of a first independent research post (first permanent faculty post, first independent fellowship, or openly competed fixed-term post); be employed at an eligible UK institution and resident in the UK; and have independent lab space and authority to serve as primary PhD supervisor.",
     "support": "Up to £30,000 for up to 12 months.",
@@ -737,8 +737,8 @@
     "name": "International Climate Protection Fellowship · 2027 call",
     "org": "Alexander von Humboldt Foundation",
     "fields": "Climate Protection & Climate-Related Resource Conservation (All Disciplines)",
-    "dateLabel": "Opens 7 December 2026 · Closes once 120 applications are received",
-    "timeNote": "No fixed closing date: the portal closes as soon as 120 applications are received (90 for prospective leaders and 30 for postdoctoral researchers), so submission within the first few days after opening is advised. Host statements are due by 1 March, selection takes place in September 2027, and fellowships begin in March 2028. An online information session is scheduled for 17 November 2026.",
+    "dateLabel": "Opens 7 December 2026 · Closes once 140 applications are received",
+    "timeNote": "No fixed closing date: the portal closes as soon as 140 applications are received (105 for prospective leaders and 35 for postdoctoral researchers), so submission within the first few days after opening is advised. Host statements are due by 1 March, selection takes place in September 2027, and fellowships begin in March 2028. An online information session is scheduled for 17 November 2026.",
     "summary": "Supports postdoctoral researchers and prospective leaders from developing and transition countries working in climate protection to spend one to two years collaborating with a host in Germany.",
     "eligibility": "Postdoctoral track: PhD awarded within 4 years prior to application. Prospective leaders track: first academic degree obtained within the past 12 years, plus relevant professional experience in climate protection. A German host is required.",
     "support": "Postdoctoral fellows receive €3,000/month for 12–24 months; prospective leaders receive €2,500–€3,000/month for 1 year; German hosts receive an additional €500–€800/month allowance.",
@@ -769,16 +769,18 @@
     "name": "Helmholtz Investigator Groups",
     "org": "Helmholtz Association",
     "fields": "Helmholtz Research Areas (Primarily Natural Sciences, Engineering & Health)",
-    "dateLabel": "24th call published; closing date to be verified",
-    "timeNote": "The programme page links only to the \"current call\" without listing dates; a date appearing in the 24th call document could not be confirmed as the official deadline and is therefore not reported. Internal pre-selection deadlines at individual Helmholtz Centres fall earlier. The last confirmed deadline was 30 April 2025 for the 22nd call.",
+    "dateLabel": "24th call: preliminary application to centres by ~11 Feb 2027 · full documents 3 May 2027",
+    "timeNote": "Per the 24th call PDF: binding preliminary application to the chosen Helmholtz Centre by 11 February 2027; complete documents via ProMeta by 3 May 2027; selection meetings June/July 2027. Centres may set their own internal deadlines. A stray \"05.03.2027\" on the web page is ambiguous and was not used.",
     "summary": "Supports outstanding early-career postdocs to establish and lead their own five-year research group at a Helmholtz Centre, with a tenure-track pathway to a permanent position upon positive evaluation.",
     "eligibility": "Academic age of no more than 6 years after PhD completion.",
     "support": "At least €1.75 million over 5 years, with a permanent position offered following positive evaluation.",
     "prep": "Recommended 4–6 months ahead",
-    "next": "Contact your target Helmholtz Centre directly to enquire about its internal pre-selection timeline and application requirements.",
+    "next": "Contact the Helmholtz Centre you wish to join directly and confirm its internal pre-selection timetable; submit the preliminary application by 11 February 2027 at the latest.",
     "geographyNote": "Open to candidates in Germany and abroad with no nationality restrictions; applications must be directed to the intended Helmholtz Centre, which pre-selects and nominates candidates.",
     "sourceLabels": [
-      "Helmholtz · Helmholtz Investigator Groups"
+      "Helmholtz · Helmholtz Investigator Groups",
+      "Helmholtz · 24th call (HIG/HIEG)",
+      "Helmholtz · 24th call PDF"
     ]
   },
   "esrc-postdoctoral-fellowships-2027": {
@@ -1014,7 +1016,7 @@
     "org": "The Royal Society",
     "fields": "Natural Sciences",
     "dateLabel": "2027 Round 1 closed on 16 September 2026",
-    "timeNote": "Closing time is not specified on the official page; outcomes will be announced no later than 31 March 2027. Next-round dates have not been announced.",
+    "timeNote": "Closing time is not specified on the official page; outcomes will be announced no later than 31 March 2027. Next round (2027 Round 2): opens 3 February 2027, closes 31 March 2027, decision by 31 July 2027.",
     "summary": "Supports academic scientists working on a collaborative project with industry, or industry scientists working with an academic institution, promoting two-way mobility.",
     "eligibility": "Must hold a permanent post or open-ended contract.",
     "support": "Two years full-time (or extended pro rata), up to £168,000 covering basic salary and up to £4,000 per year in research expenses.",
@@ -1800,7 +1802,7 @@
     "dateLabel": "Rolling applications · Five decision meetings per year",
     "timeNote": "Official guidelines state rolling submission with five funding decision meetings per year.",
     "summary": "Supports recent PhD graduates in leading an independent three-year research project at an Austrian institution.",
-    "eligibility": "Up to 5 years post-PhD at the time of application.",
+    "eligibility": "Up to 4 years post-PhD at the time of application.",
     "support": "36 months; applicant's own salary at the senior postdoc rate, plus a €45,000 lump-sum research grant (extendable to €75,000 with sufficient justification).",
     "prep": "Recommended 2–3 months ahead",
     "next": "Secure an Austrian host institution and mentor first, then submit via the FWF portal.",
@@ -2645,6 +2647,54 @@
     "sourceLabels": [
       "JST Strategic Basic Research call page",
       "JST ACT-X programme page"
+    ]
+  },
+  "rs-industry-fellowships-2027-r2": {
+    "name": "Royal Society Industry Fellowships · 2027 Round 2",
+    "org": "The Royal Society",
+    "fields": "Natural Sciences",
+    "dateLabel": "Opens 3 February 2027 · Closes 31 March 2027",
+    "timeNote": "Official page dates: opens 3 February 2027, closes 31 March 2027, decision by 31 July 2027. No closing time is stated.",
+    "summary": "Supports academic scientists working on a collaborative project with industry, or industry scientists working with an academic institution, promoting two-way mobility.",
+    "eligibility": "Must hold a permanent post or open-ended contract.",
+    "support": "Two years full-time (or extended pro rata), up to £168,000 covering basic salary and up to £4,000 per year in research expenses (as stated for Round 1; check the Round 2 scheme notes).",
+    "prep": "Recommended 3–4 months ahead",
+    "next": "Prepare the collaboration and apply via Flexi-Grant once the round opens.",
+    "geographyNote": "Must hold a permanent post or open-ended contract at a UK university, non-profit research organisation, or UK-based company; open to all nationalities.",
+    "sourceLabels": [
+      "Royal Society · Industry Fellowships"
+    ]
+  },
+  "humboldt-research-professorship-2028": {
+    "name": "Humboldt Research Professorship · 2028 call",
+    "org": "Alexander von Humboldt Foundation",
+    "fields": "All Disciplines",
+    "dateLabel": "Nominations open 15 May 2027 · Close 15 October 2027",
+    "timeNote": "Selection 2028: shortlisting in March 2028, final decision in October 2028. Closing time is not specified officially; funding is subject to approval.",
+    "summary": "A five-year research professorship under the Global Minds Initiative supporting German universities in recruiting researchers from abroad.",
+    "eligibility": "Up to 18 years post-PhD or at a subsequent career stage; must have worked primarily outside Germany for the past five years (as stated for the 2026 call; check the 2028 call text).",
+    "support": "Five years: €1.5 million for theoretical disciplines, €3 million for experimental disciplines (as stated for the 2026 call).",
+    "prep": "Recommended 4–6 months ahead for nomination dossier",
+    "next": "Discuss a nomination with a German university before the call opens.",
+    "geographyNote": "Open to researchers who have worked primarily outside Germany for at least five years and are not currently employed in Germany; nominated by a German university; self-nominations are not accepted.",
+    "sourceLabels": [
+      "Humboldt Foundation · Humboldt Research Professorship"
+    ]
+  },
+  "ahrc-international-placement-scheme-2027": {
+    "name": "AHRC International Placement Scheme · 2027",
+    "org": "Arts and Humanities Research Council (UKRI)",
+    "fields": "Arts and Humanities",
+    "dateLabel": "Opened 2 November 2026 · Closes 9 March 2027, 16:00 UK time",
+    "timeNote": "Closing 16:00 UK time on 9 March 2027. Webinars: 2 December 2026 (Africa), 13 January 2027 (US), 14 January 2027 (Asia). Placements of 2–4 months must start by 1 February 2028 and 5-month placements by 1 November 2027.",
+    "summary": "Funds AHRC-funded doctoral students and early-career researchers employed by UK research organisations to undertake 2–5 month international research placements.",
+    "eligibility": "Limited to AHRC-funded doctoral students and researchers employed by eligible UK research organisations; applications are submitted by the UK research office via the UKRI Funding Service.",
+    "support": "Awards of £3,927–£18,500 for 2–5 month placements; total scheme budget £391,074.",
+    "prep": "Recommended 6–8 weeks ahead",
+    "next": "Applicants based at UK institutions should contact their research office.",
+    "geographyNote": "Open only to people funded or employed by UK research organisations; researchers based in China are generally not eligible, but the scheme funds placements at host institutions in the US, Japan, China and South Africa.",
+    "sourceLabels": [
+      "UKRI · International Placement Scheme 2027"
     ]
   }
 }
