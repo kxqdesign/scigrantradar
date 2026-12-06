@@ -58,6 +58,8 @@ If time or access runs out before all of this is done, say so plainly in `summar
 ```
 
 - `id` is unique across the log. `date` is the run's calendar day in Asia/Shanghai; `at` is the moment the run finished.
+- `summary` starts with what was checked or changed. Do not open it with who asked for the run.
+- `title` is optional: a short Chinese headline (at most about 15 characters, e.g. `补充福建`) shown in the site footer's update list. Give one when the run is a targeted batch rather than the routine weekly check; leave it out for the weekly check, which the site describes from its counts.
 - `checkedIds` lists records you actually checked against a source in this run, whether or not they changed.
 - `checkedSources` lists the exact official URLs you inspected. `result` is `checked` when you read the content, `unavailable` when you could not.
 - `added` and `updated` must equal the number of records this run added and modified.

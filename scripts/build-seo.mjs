@@ -145,11 +145,11 @@ const COUNTRY_HUBS = [
 ];
 
 const AUDIENCE_HUBS = [
+  { slug: 'master', name: '硕士生', match: ['硕士生'], desc: '面向在读硕士研究生开放的科研资助、野外研究基金及学术交流项目。' },
   { slug: 'phd', name: '博士生与应届博士', match: ['博士生', '应届博士'], desc: '适合在读博士生与应届毕业博士申请的奖学金、暑期科研、联合培养与博士后起步资助。' },
   { slug: 'postdoc', name: '博士后研究者', match: ['博士后'], desc: '适合在站及拟进站博士后申请的中国博士后科学基金、省市补贴及海外博士后奖学金。' },
   { slug: 'early-career', name: '青年研究者', match: ['青年研究者'], desc: '面向高校青年教师、助理教授与科研新锐的青年科学基金、青年人才托举与独立课题资助。' },
   { slug: 'faculty', name: '在职科研人员与团队负责人', match: ['在职科研人员', '团队负责人'], desc: '面向高校与科研院所在职研究者及 PI 的面上、重点、重大、国际合作及指南征集项目。' },
-  { slug: 'master', name: '硕士生', match: ['硕士生'], desc: '面向在读硕士研究生开放的科研资助、野外研究基金及学术交流项目。' },
 ];
 
 const GENERATED_DIRS = [
@@ -1181,7 +1181,8 @@ writeOut('sources/index.html', renderShell({
 registerUrl('/sources/', latestRunDate, '0.8', 'weekly');
 
 // /about/ page (Methodology, E-E-A-T, Update Log, License)
-const recentRuns = runs.slice(0, 10);
+const RUN_TYPE_ZH = { initialize: '初始收录', correction: '人工更正', routine: '例行核查', additions: '新增收录' };
+const runChanges = s => [s.added ? `新增 ${s.added} 条` : '', s.updated ? `修改 ${s.updated} 条` : '', s.type === 'routine' ? `核查 ${s.sourcesChecked}/${s.sourcesTried} 个来源` : ''].filter(Boolean).join(' · ') || '—';
 const aboutBody = `
 <section class="hero-card">
   <h1>关于科研基金雷达 · 核验方法与开放数据说明</h1>
@@ -1204,18 +1205,17 @@ const aboutBody = `
   </ul>
 </section>
 
-<section class="section-card">
-  <h2>最近更新与核查记录（共 ${runs.length} 次）</h2>
+<section class="section-card" id="updates">
+  <h2>更新记录（共 ${runs.length} 次）</h2>
   <div class="table-wrap"><table class="data-table">
-    <thead><tr><th>日期</th><th>类型</th><th>结果</th><th>变更与核验</th><th>摘要</th></tr></thead>
+    <thead><tr><th>日期</th><th>类型</th><th>内容</th><th>变更</th></tr></thead>
     <tbody>
-      ${recentRuns.map(r => `<tr>
-        <td>${esc(r.date)}</td>
-        <td>${esc(r.kind === 'initialize' ? '初始收录' : r.kind === 'correction' ? '人工更正' : '例行核查')}</td>
-        <td>${esc(r.outcome === 'success' ? '完成' : '部分完成')}</td>
-        <td>新增 ${Number(r.added || 0)} · 更新 ${Number(r.updated || 0)} · 核验 ${(r.checkedIds || []).length} 项</td>
-        <td>${esc(r.summary)}</td>
-      </tr>`).join('')}
+      ${runs.map(r => { const s = runSummary(r); return `<tr>
+        <td style="white-space:nowrap">${esc(r.date)}</td>
+        <td style="white-space:nowrap">${esc(RUN_TYPE_ZH[s.type] || '')}</td>
+        <td>${s.title ? `<strong>${esc(s.title)}</strong><br>` : ''}${esc(r.summary)}</td>
+        <td>${esc(runChanges(s))}</td>
+      </tr>`; }).join('')}
     </tbody>
   </table></div>
 </section>
@@ -1277,11 +1277,11 @@ const EN_COUNTRY_HUBS = [
   { key: 'apac-global', slug: 'apac-global', zhSlug: 'other', name: 'Asia-Pacific & Global Fellowships', desc: 'International fellowships across Japan (JSPS), Hong Kong (HKPFS, RGC JRFS), Taiwan (Academia Sinica), and borderless global schemes (HFSP, Branco Weiss, Rufford).' },
 ];
 const EN_AUDIENCE_HUBS = [
+  { slug: 'master', name: "Master's Students", match: ['硕士生'], desc: "Fieldwork grants and international academic mobility programmes open to master's students." },
   { slug: 'phd', name: 'PhD Students & Graduating PhDs', match: ['博士生', '应届博士'], desc: 'Doctoral scholarships, international research attachments, and graduating-PhD transition fellowships.' },
   { slug: 'postdoc', name: 'Postdoctoral Researchers', match: ['博士后'], desc: 'International postdoctoral fellowships across the UK, Europe, Germany, Singapore, Japan, Hong Kong, Taiwan, and global funders.' },
   { slug: 'early-career', name: 'Early-Career Researchers', match: ['青年研究者'], desc: 'Independent starter grants, junior group leader awards, and early-career fellowships for newly independent researchers.' },
   { slug: 'faculty', name: 'Faculty & Principal Investigators', match: ['在职科研人员', '团队负责人'], desc: 'Major research grants, consolidator/advanced awards, visiting professorships, and international collaboration schemes.' },
-  { slug: 'master', name: "Master's Students", match: ['硕士生'], desc: "Fieldwork grants and international academic mobility programmes open to master's students." },
 ];
 const EN_CATEGORY_DESC = {
   fund: 'Major research project grants, starter grants, and collaborative funding across natural sciences, engineering, and humanities.',
@@ -1805,7 +1805,7 @@ const enInteractiveHtml = `<!doctype html>
 <details class="preparation preparation-compact" id="preparation"><summary><span>Application Prep Checklist<small>Eligibility, internal deadlines, host letters &amp; compliance</small></span><span class="preparation-toggle" aria-hidden="true">＋</span></summary><div class="preparation-body"><div class="checklist"><label><input type="checkbox" data-check="eligibility"><span><strong>Confirm eligibility &amp; career-stage cut-offs</strong><small>Check post-PhD year windows, mobility rules, citizenship, and concurrent grant limits.</small></span></label><label><input type="checkbox" data-check="internal"><span><strong>Check host-institution internal deadlines</strong><small>University research offices and fellowship nomination quotas often close weeks before the funder deadline.</small></span></label><label><input type="checkbox" data-check="materials"><span><strong>Line up host letters &amp; proposal documents early</strong><small>Prepare your research proposal, CV, reference letters, budget, and host support letter in advance.</small></span></label><label><input type="checkbox" data-check="compliance"><span><strong>Verify ethics, data &amp; compliance requirements</strong><small>Confirm institutional ethics approval, open-access mandates, and intellectual property terms early.</small></span></label></div><p class="field-hint">Checklist state is saved locally in your browser.</p></div></details>
 ${enDirectoryHtml}
 </main>
-<footer class="site-footer" aria-label="Site information and resources"><div class="footer-inner"><section class="footer-resources" aria-labelledby="footer-resources-title"><h2 id="footer-resources-title">Tools &amp; Maintainer</h2><div class="footer-resource-links"><a href="https://flowfocus.space/" target="_blank" rel="noopener noreferrer"><span class="footer-resource-label">Time planning</span><strong>flowfocus.space <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></strong><span>Plan research milestones and focus sessions</span></a><a href="https://kxqdesign.com/" target="_blank" rel="noopener noreferrer"><span class="footer-resource-label">Maintainer</span><strong>Academic Homepage <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></strong><span>Research projects and study notes</span></a><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer"><span class="footer-resource-label">Open data</span><strong>GitHub Repository <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></strong><span>Inspect weekly verification PRs or report updates</span></a></div></section><details class="update-log" id="update-log"><summary>Verification Log</summary><div id="update-log-content">Loading update log…</div></details><div class="footer-meta"><span>SciGrant Radar</span><span id="data-update-status">Loading verification status…</span></div><p class="footer-license">Curated data is licensed under <a rel="license noopener noreferrer" href="${LICENSE_URL_EN}" target="_blank">CC BY-NC 4.0</a>: share non-commercially with attribution to &ldquo;SciGrant Radar&rdquo; and a link to scigrantradar.com. Official funder notices always take precedence.</p></div></footer></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 19V9m-5 5 5-5 5 5"/></svg></button><div id="toast" class="toast" role="status" aria-live="polite"></div><noscript><div class="noscript">Enable JavaScript for interactive filtering, or browse the static hub links and official portals above.</div></noscript></body></html>`;
+<footer class="site-footer" aria-label="Site information and resources"><div class="footer-inner"><section class="footer-resources" aria-labelledby="footer-resources-title"><h2 id="footer-resources-title">Tools &amp; Maintainer</h2><div class="footer-resource-links"><a href="https://flowfocus.space/" target="_blank" rel="noopener noreferrer"><span class="footer-resource-label">Time planning</span><strong>flowfocus.space <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></strong><span>Plan research milestones and focus sessions</span></a><a href="https://kxqdesign.com/" target="_blank" rel="noopener noreferrer"><span class="footer-resource-label">Maintainer</span><strong>Academic Homepage <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></strong><span>Research projects and study notes</span></a><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer"><span class="footer-resource-label">Open data</span><strong>GitHub Repository <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></strong><span>Inspect weekly verification PRs or report updates</span></a></div></section><div class="update-log-wrap"><details class="update-log" id="update-log"><summary>Verification Log</summary><div id="update-log-content">Loading update log…</div></details><a class="update-log-link" href="/about/#updates" title="Full update log (Chinese)" aria-label="Full update log (Chinese)"><svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="footer-meta"><span>SciGrant Radar</span><span id="data-update-status">Loading verification status…</span></div><p class="footer-license">Curated data is licensed under <a rel="license noopener noreferrer" href="${LICENSE_URL_EN}" target="_blank">CC BY-NC 4.0</a>: share non-commercially with attribution to &ldquo;SciGrant Radar&rdquo; and a link to scigrantradar.com. Official funder notices always take precedence.</p></div></footer></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 19V9m-5 5 5-5 5 5"/></svg></button><div id="toast" class="toast" role="status" aria-live="polite"></div><noscript><div class="noscript">Enable JavaScript for interactive filtering, or browse the static hub links and official portals above.</div></noscript></body></html>`;
 
 writeOut('en/index.html', enInteractiveHtml);
 registerUrl('/en/', latestRunDate, '1.0', 'daily');
@@ -2111,7 +2111,9 @@ const preRenderedCards = openAndUpcoming.slice(0, 24).map(d =>
 ).join('');
 
 const relHref = p => p.replace(/^\//, '');
-const directoryHtml = `<section class="seo-directory" aria-labelledby="seo-directory-title"><div class="seo-directory-head"><div><span class="eyebrow">INDEX &amp; HUBS</span><h2 id="seo-directory-title">按专题、地区与职业阶段浏览</h2><p>共收录 ${records.length} 项经官方来源核验的机会（开放中 ${openRecords.length} · 待开放 ${upcomingRecords.length}），以下为可直接收藏或检索的专题目录页。</p></div></div><div class="seo-directory-groups"><div><h3>核心范围与日历</h3><ul>${hubLinks.scopes.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}<li><a href="deadlines/">月度截止日历<span>${hubLinks.deadlines.length}个月</span></a></li><li><a href="en/">English Radar<span>${enRecords.length}</span></a></li></ul></div><div><h3>按机会类型</h3><ul>${hubLinks.categories.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>按国内省市</h3><ul>${hubLinks.regions.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>按境外目的地与阶段</h3><ul>${hubLinks.countries.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}${hubLinks.audiences.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>开放数据与订阅</h3><ul><li><a href="sources/">全部官方来源<span>${sourcesList.length}</span></a></li><li><a href="about/">核验方法与更新记录</a></li><li><a href="feed.xml">Atom 订阅</a></li><li><a href="calendar.ics">日历订阅 (.ics)</a></li><li><a href="llms.txt">AI 摘要 (llms.txt)</a></li></ul></div></div></section>`;
+const dirItems = list => list.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('');
+const byCount = list => [...list].sort((a, b) => b[2] - a[2]);
+const directoryHtml = `<section class="seo-directory" aria-labelledby="seo-directory-title"><div class="seo-directory-head"><div><span class="eyebrow">INDEX &amp; HUBS</span><h2 id="seo-directory-title">按专题、地区与职业阶段浏览</h2><p>共收录 ${records.length} 项经官方来源核验的机会（开放中 ${openRecords.length} · 待开放 ${upcomingRecords.length}），以下为可直接收藏或检索的专题目录页。</p></div></div><div class="seo-directory-groups"><div><h3>核心范围与日历</h3><ul>${hubLinks.scopes.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}<li><a href="deadlines/">月度截止日历<span>${hubLinks.deadlines.length}个月</span></a></li><li><a href="en/">English Radar<span>${enRecords.length}</span></a></li></ul></div><div><h3>按机会类型</h3><ul>${hubLinks.categories.map(([l, h, n]) => `<li><a href="${relHref(h)}">${esc(l)}<span>${n}</span></a></li>`).join('')}</ul></div><div><h3>按职业阶段</h3><ul>${dirItems(hubLinks.audiences)}</ul></div><div><h3>按境外目的地</h3><ul>${dirItems(hubLinks.countries)}</ul></div><div><h3>开放数据与订阅</h3><ul><li><a href="sources/">全部官方来源<span>${sourcesList.length}</span></a></li><li><a href="about/">核验方法与更新记录</a></li><li><a href="feed.xml">Atom 订阅</a></li><li><a href="calendar.ics">日历订阅 (.ics)</a></li><li><a href="llms.txt">AI 摘要 (llms.txt)</a></li></ul></div><div class="seo-directory-wide"><h3>按国内省市 <small>按收录数排序</small></h3><ul class="seo-directory-compact">${dirItems(byCount(hubLinks.regions))}</ul></div></div></section>`;
 
 if (!SKIP_INDEX) {
   indexHtml = replaceBetween(indexHtml, '<!-- SEO:HEAD:START -->', '<!-- SEO:HEAD:END -->', headSnippet);

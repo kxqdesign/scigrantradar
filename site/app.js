@@ -511,9 +511,10 @@ recordsLoaded.then(()=>dataFile('data/update-summary.json').catch(()=>dataFile('
  $('#sidebar-last-update').textContent=_t('lastUpdatePrefix')+(sidebarDate||'2026-11-10');
  $('#sidebar-last-update').title=last?fmt(last)+tzLabel:'2026-11-10';
  $('#data-update-status').textContent=_t('updateStatusPrefix')+(last?_t('lastCheckedPrefix')+fmt(last)+(IS_EN?' UTC':''):_t('noRoutineCheck'));
- const title=run=>run.kind==='initialize'?_t('runInit'):run.kind==='correction'?_t('runCorrection'):run.outcome==='partial'?_t('runPartial'):_t('runDone');
- const counts=run=>IS_EN
-   ?(run.sourcesChecked+' official portals inspected')
-   :(run.kind==='correction'?_t('runCountsCorrection',Number(run.updated||0)):_t('runCountsResearch',Number(run.added||0),Number(run.updated||0),run.checkedCount));
- $('#update-log-content').innerHTML=runs.length?runs.map(run=>'<article><strong>'+esc(title(run))+'</strong><span>'+esc(fmt(run.at))+esc(tzLabel)+'</span>'+(IS_EN?'':'<p>'+esc(run.kind==='initialize'?_t('runInitSummary',data.length):run.summary)+'</p>')+'<p>'+esc(counts(run))+'</p>'+((run.issues||[]).length&&!IS_EN?'<ul>'+run.issues.map(x=>'<li>'+esc(x.label||x.url)+'：'+esc(x.message)+'</li>').join('')+'</ul>':'')+'</article>').join(''):_t('noUpdateLog');
+ // The footer lists only the latest runs, one line each; the full record is on the about page.
+ const typeLabel={initialize:'runInit',correction:'runCorrection',routine:'runRoutine',additions:'runAdditions'};
+ const day=run=>{const [y,m,d]=String(run.date).split('-').map(Number);const thisYear=y===new Date().getFullYear();return IS_EN?new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-GB',{day:'numeric',month:'short',...(thisYear?{}:{year:'numeric'}),timeZone:'UTC'}):(thisYear?'':y+'年')+m+'月'+d+'日'};
+ const headline=run=>run.type==='routine'&&!run.title?_t('runRoutineTitle',run.sourcesChecked,run.sourcesTried):run.type==='initialize'?_t('runInitTitle'):IS_EN?'':run.title||run.gist;
+ const counts=run=>[run.added?_t('runAdded',run.added):'',run.updated?_t('runUpdated',run.updated):''].filter(Boolean).join(' · ')||(run.type==='routine'?_t('runNoChange'):'');
+ $('#update-log-content').innerHTML=runs.length?'<ol class="update-log-list">'+runs.slice(0,8).map(run=>'<li><time datetime="'+esc(run.date)+'">'+esc(day(run))+'</time><span class="run-type">'+esc(_t(typeLabel[run.type]))+'</span><span class="run-title">'+esc(headline(run))+'</span><span class="run-count">'+esc(counts(run))+'</span></li>').join('')+'</ol>':_t('noUpdateLog');
 }).catch(()=>{$('#sidebar-last-update').textContent=_t('lastUpdatePrefix')+'2026-11-10';$('#data-update-status').textContent=_t('updateUnavailable');$('#update-log-content').textContent=_t('updateReadError');});

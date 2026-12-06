@@ -37,7 +37,14 @@ const NEW_PROGRAMME_URL=REPO_URL+'/issues/new?template=new-programme.yml';
 
 // What the page shows of one logged run, without the lists behind it: the build writes this next to the full log so a
 // visit does not download every checked source and record ID.
+// type: a research run that re-checked existing records is the routine check; one that only checked what it added is a
+// batch of additions. title is the entry's own short headline; gist (first clause of the summary) stands in without one.
 function runSummary(run){
-  const checked=(run.checkedSources||[]).filter(s=>s.result==='checked').length;
-  return {id:run.id,kind:run.kind,date:run.date,at:run.at,outcome:run.outcome,summary:run.summary,added:run.added,updated:run.updated,issues:run.issues||[],checkedCount:run.checkedCount??(run.checkedIds||[]).length,sourcesChecked:run.sourcesChecked??checked};
+  const sources=run.checkedSources||[];
+  const checkedCount=run.checkedCount??(run.checkedIds||[]).length;
+  const added=Number(run.added||0), updated=Number(run.updated||0);
+  const type=run.type||(run.kind==='research'?(checkedCount>added?'routine':'additions'):run.kind);
+  const gist=run.title?'':(run.gist??String(run.summary||'').split(/[：:，。；]/)[0].slice(0,30));
+  return {id:run.id,kind:run.kind,type,date:run.date,at:run.at,title:run.title||'',gist,added,updated,checkedCount,
+    sourcesChecked:run.sourcesChecked??sources.filter(s=>s.result==='checked').length,sourcesTried:run.sourcesTried??sources.length};
 }
