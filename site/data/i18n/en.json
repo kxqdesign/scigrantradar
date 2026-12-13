@@ -2696,5 +2696,22 @@
     "sourceLabels": [
       "UKRI · International Placement Scheme 2027"
     ]
+  },
+  "cas-nwo-joint-research-2027": {
+    "name": "CAS–NWO Joint Research Projects · 2027 (Soil Health Solutions for Resilient Food Systems)",
+    "org": "Chinese Academy of Sciences (CAS) / Dutch Research Council (NWO)",
+    "fields": "Soil health; resilient food systems",
+    "dateLabel": "Chinese side: report to the CAS ARP system by 10 March 2027",
+    "timeNote": "This is the CAS-side ARP deadline; NWO's own deadline for Dutch applicants was not read — check the NWO call. Projects start no earlier than 1 January 2028.",
+    "summary": "Under their memorandum of understanding, CAS and NWO jointly fund three research projects; the 2027 theme is soil health solutions for resilient food systems.",
+    "eligibility": "Chinese applicants must be CAS researchers and submit a feasibility report through the ARP international-cooperation module, with an English proposal identical to the version submitted to NWO; one-sided applications are invalid; GDPR applies.",
+    "support": "CAS: up to RMB 1.8 million direct costs per project; NWO: up to EUR 665,000 per project; four-year projects.",
+    "prep": "Recommended 2–3 months ahead",
+    "next": "Contact your institute's research office and Dutch partners to draft the joint plan, and read the NWO call.",
+    "geographyNote": "Chinese applicants must be CAS researchers applying via the ARP system with a Dutch team; the Dutch side is assessed and funded separately by NWO.",
+    "sourceNote": "Based on the CAS Xi'an Institute of Optics and Precision Mechanics' repost of the CAS notice; English attachments and the original NWO call were not read.",
+    "sourceLabels": [
+      "CAS Xi'an Institute of Optics and Precision Mechanics repost"
+    ]
   }
 }
