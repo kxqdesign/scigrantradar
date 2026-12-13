@@ -20090,5 +20090,328 @@
         "url": "https://www.ukri.org/opportunity/international-placement-scheme-2027/"
       }
     ]
+  },
+  {
+    "id": "most-keyrd-resource-recycling-2026",
+    "category": "科研基金",
+    "region": "国内",
+    "audience": [
+      "团队负责人",
+      "在职科研人员"
+    ],
+    "disciplines": [
+      "natural"
+    ],
+    "cycle": "irregular",
+    "scope": "national",
+    "jurisdiction": {},
+    "eligibleAreas": [],
+    "verified": "2026-12-13",
+    "prep": "建议提前 6–8 周",
+    "lead": "6-8 weeks",
+    "geographyNote": "全国性项目，须通过符合指南要求的依托或推荐单位申报。",
+    "name": "国家重点研发计划 · “资源循环利用”重点专项（公开竞争） 2026 年度",
+    "org": "中国资源循环集团有限公司（主责）",
+    "fields": "资源循环利用",
+    "status": "upcoming",
+    "opensOn": "2026-12-14",
+    "deadline": "2027-01-11",
+    "deadlineTime": "16:00",
+    "dateLabel": "12月14日 08:00 开放 · 2027年1月11日 16:00 截止",
+    "timeNote": "北京时间；国家科技管理信息系统网上填报。推荐单位须于2027-01-15 16:00前确认并上传推荐函，不能当作申请人延期。高校或地方可能另设更早的内部截止。同专项另发“揭榜挂帅”榜单任务通知，受理时间相同。",
+    "summary": "国家重点研发计划“资源循环利用”重点专项2026年度公开竞争项目申报，由单位组织申报。",
+    "eligibility": "牵头和参与单位须为中国大陆境内独立法人（注册时间须在2025年10月31日前），或名单内的港澳单位；项目（课题）负责人原则上60周岁以下（1966年1月1日及以后出生），具高级职称或博士学位，须经推荐单位推荐，并遵守限项规定；每项目下设课题不超过5个、参与单位不超过8家。仅限单位申报，个人不能直接申请。",
+    "support": "各方向经费以指南为准；指南附件须登录国科管系统查看，本次未逐条核实。",
+    "next": "由单位科研管理部门登录国科管系统查看指南附件，核查限项并联系推荐单位。",
+    "sources": [
+      {
+        "label": "国科管系统 · 公开竞争项目申报通知",
+        "url": "https://service.most.gov.cn/kjjh_tztg_all/20261208/5960.html"
+      },
+      {
+        "label": "国科管系统 · 揭榜挂帅榜单任务通知",
+        "url": "https://service.most.gov.cn/kjjh_tztg_all/20261208/5961.html"
+      },
+      {
+        "label": "湖北省科技厅转发通知",
+        "url": "https://kjt.hubei.gov.cn/kjdt/tzgg/202612/t20261211_6145059.shtml"
+      }
+    ],
+    "sourceNote": "依据国科管系统公开申报通知正文；指南附件未读取，揭榜挂帅榜单未单独收录。",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "most-keyrd-commercial-space-2026",
+    "category": "科研基金",
+    "region": "国内",
+    "audience": [
+      "团队负责人",
+      "在职科研人员"
+    ],
+    "disciplines": [
+      "natural"
+    ],
+    "cycle": "irregular",
+    "scope": "national",
+    "jurisdiction": {},
+    "eligibleAreas": [],
+    "verified": "2026-12-13",
+    "prep": "建议提前 6–8 周",
+    "lead": "6-8 weeks",
+    "geographyNote": "全国性项目，须通过符合指南要求的依托或推荐单位申报。",
+    "name": "国家重点研发计划 · “商业航天关键技术攻关与示范应用”重点专项（公开项目） 2026 年度",
+    "org": "北京市科学技术委员会、中关村科技园区管理委员会（主责）",
+    "fields": "商业航天",
+    "status": "upcoming",
+    "opensOn": "2026-12-14",
+    "deadline": "2027-01-07",
+    "deadlineTime": "16:00",
+    "dateLabel": "12月14日 08:00 开放 · 2027年1月7日 16:00 截止",
+    "timeNote": "北京时间；国家科技管理信息系统网上填报。推荐单位须于2027-01-14 16:00前确认并上传推荐函。江苏省要求需省厅推荐的项目于2027-01-07 12:00前由属地科技部门报送省科技厅高新处，其他地区另有内部时间，请向本单位确认。",
+    "summary": "国家重点研发计划“商业航天关键技术攻关与示范应用”重点专项2026年度公开项目申报，由单位组织申报。",
+    "eligibility": "须经推荐单位推荐并通过国科管系统申报，仅限单位申报，个人不能直接申请；单位资格、负责人年龄职称和限项规定见指南及形式审查条件（附件未读取）。",
+    "support": "各方向经费以指南为准；指南附件须登录国科管系统查看，本次未逐条核实。",
+    "next": "由单位科研管理部门登录国科管系统查看指南附件，核查限项并联系推荐单位。",
+    "sources": [
+      {
+        "label": "国科管系统申报通知",
+        "url": "https://service.most.gov.cn/kjjh_tztg_all/20261207/5959.html"
+      },
+      {
+        "label": "江苏省科技厅转发通知",
+        "url": "https://kxjst.jiangsu.gov.cn/art/2026/12/10/art_82540_11873126.html"
+      }
+    ],
+    "sourceNote": "依据国科管系统公开申报通知正文及江苏省科技厅转发通知；指南附件未读取。",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "most-keyrd-sports-tech-2026",
+    "category": "科研基金",
+    "region": "国内",
+    "audience": [
+      "团队负责人",
+      "在职科研人员"
+    ],
+    "disciplines": [
+      "natural"
+    ],
+    "cycle": "irregular",
+    "scope": "national",
+    "jurisdiction": {},
+    "eligibleAreas": [],
+    "verified": "2026-12-13",
+    "prep": "建议提前 6–8 周",
+    "lead": "6-8 weeks",
+    "geographyNote": "全国性项目，须通过符合指南要求的依托或推荐单位申报。",
+    "name": "国家重点研发计划 · “科技强体”重点专项（公开竞争） 2026 年度",
+    "org": "国家体育总局（主责）",
+    "fields": "体育科技",
+    "status": "upcoming",
+    "opensOn": "2026-12-17",
+    "deadline": "2027-01-06",
+    "deadlineTime": "16:00",
+    "dateLabel": "12月17日 08:00 开放 · 2027年1月6日 16:00 截止",
+    "timeNote": "北京时间；国家科技管理信息系统网上填报。推荐单位须于2027-01-12 16:00前确认并上传推荐函。同专项另发“定向委托”项目通知，不对外公开竞争，本站未收录。",
+    "summary": "国家重点研发计划“科技强体”重点专项2026年度公开竞争项目申报，由单位组织申报。",
+    "eligibility": "牵头和参与单位原则上为中国大陆境内独立法人（注册时间须在2025年11月30日前）；项目（课题）负责人须60周岁以下（1966年1月1日以后出生），因兴奋剂违规被禁赛的运动员和辅助人员在禁赛期内及期满后4年内不得担任负责人或参与者；须经推荐单位推荐。仅限单位申报，个人不能直接申请。",
+    "support": "各方向经费以指南为准；指南附件须登录国科管系统查看，本次未逐条核实。",
+    "next": "由单位科研管理部门登录国科管系统查看指南附件，核查限项并联系推荐单位。",
+    "sources": [
+      {
+        "label": "国科管系统 · 公开竞争项目申报通知",
+        "url": "https://service.most.gov.cn/kjjh_tztg_all/20261211/5962.html"
+      }
+    ],
+    "sourceNote": "依据国科管系统公开申报通知正文；指南附件未读取。",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "jiangsu-industry-academia-2026",
+    "name": "江苏省产学研合作项目 · 2026年度",
+    "org": "江苏省科学技术厅",
+    "category": "科研基金",
+    "region": "国内",
+    "cycle": "irregular",
+    "scope": "province",
+    "jurisdiction": {
+      "province": "江苏"
+    },
+    "eligibleAreas": [
+      {
+        "province": "江苏"
+      }
+    ],
+    "geographyNote": "面向全国高校院所与江苏企业的合作项目；项目负责人向合作企业所在地科技局申报。",
+    "audience": [
+      "团队负责人",
+      "在职科研人员"
+    ],
+    "fields": "产学研合作 · 技术转移",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "open",
+    "opensOn": null,
+    "date": "2027-01-31",
+    "deadline": "2027-01-31",
+    "deadlineTime": "20:00",
+    "dateLabel": "2027年1月31日 20:00 报送截止",
+    "timeNote": "北京时间；材料向合作企业所在地科技局报送，属地和高校可能另设更早的内部截止。合作企业须在2026年12月30日前累计投入高校院所合作经费30万元以上。",
+    "summary": "江苏省科技厅支持高校院所与江苏企业联合研发：“双高协同”、科技副总、产学研大会、技术交易活动促成的四类合作项目。",
+    "eligibility": "须已签订并在“江苏省技术合同认定登记系统”完成认定登记的五技合同，合同写明项目负责人；负责人须为四类项目中规定的高校院所方负责人；同一负责人和同一合作企业各限报一项；2023年以来已立项未结题的负责人、无实体产业或以中介服务为主的企业、合作经费含财政拨款的各方不得申报。",
+    "support": "通知正文未写明资助额度；资助方式和强度须查看通知附件或咨询属地科技局。",
+    "prep": "建议提前 4–6 周",
+    "lead": "4-6 weeks",
+    "next": "确认合作合同已认定登记并满足2026年12月30日前30万元投入要求，向合作企业所在地科技局报送申报书和科研诚信承诺书。",
+    "sources": [
+      {
+        "label": "江苏省科技厅通知公告页",
+        "url": "https://kxjst.jiangsu.gov.cn/art/2026/12/10/art_82540_11872821.html"
+      },
+      {
+        "label": "苏科区成发〔2026〕202号通知正文",
+        "url": "https://kxjst.jiangsu.gov.cn/module/download/downfile.jsp?classid=0&filename=90894e3ef25b4acdb20ac56829c18fe5.pdf"
+      }
+    ],
+    "sourceNote": "依据苏科区成发〔2026〕202号通知正文；资助额度未读取到。",
+    "verified": "2026-12-13"
+  },
+  {
+    "id": "yunnan-biomanufacturing-2026",
+    "name": "云南省科技支撑生物制造创新发展科技计划 · 2026—2027年",
+    "org": "云南省科学技术厅",
+    "category": "科研基金",
+    "region": "国内",
+    "cycle": "irregular",
+    "scope": "province",
+    "jurisdiction": {
+      "province": "云南"
+    },
+    "eligibleAreas": [
+      {
+        "province": "云南"
+      }
+    ],
+    "geographyNote": "前沿基础研究可由省外单位牵头（须与云南省内单位合作）；产业化关键技术攻关牵头单位须为云南省内单位。",
+    "audience": [
+      "团队负责人",
+      "在职科研人员"
+    ],
+    "fields": "生物制造 · 合成生物学 · 医药",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "open",
+    "opensOn": "2026-12-11",
+    "date": "2027-01-10",
+    "deadline": "2027-01-10",
+    "dateLabel": "12月11日起申报 · 2027年1月10日 24:00 截止",
+    "timeNote": "北京时间；推荐部门在线审核截止2027-01-15 24:00。云南省科技管理信息系统在线申报，不需提交纸质材料。",
+    "summary": "云南省科技厅发布的生物制造专项指南：前沿基础研究（重点特色产业基础研究重大项目）与产业化关键技术攻关两类，执行期不超过3年。",
+    "eligibility": "牵头单位为具独立法人资格的企事业单位或其他机构；项目负责人须全职在职、未达法定退休年龄，前沿基础项目负责人须具高级职称并有国家或省级重要项目主持经历；负责人在研云南省科技计划项目不得超过2项；产业化项目自筹与财政资金比例不低于3:1。",
+    "support": "前沿基础研究集成项目最高600万元、其他选题如天然药物关键酶项目最高150万元，其余以指南为准；执行期3年。",
+    "prep": "建议提前 4–6 周",
+    "lead": "4-6 weeks",
+    "next": "向单位科研管理部门确认选题方向和推荐渠道，在云南省科技管理信息系统填报。",
+    "sources": [
+      {
+        "label": "云南省科技厅申报指南通知",
+        "url": "https://kjt.yn.gov.cn/xwdt/tzgg/202612/t20261211_4398535.html"
+      }
+    ],
+    "sourceNote": "依据云南省科技厅通知正文；个别选题经费未逐条核实。",
+    "verified": "2026-12-13"
+  },
+  {
+    "id": "sichuan-ideological-youth-2026",
+    "name": "四川省思想政治教育研究课题（思想政治理论课青年教师专项） · 2026",
+    "org": "四川省教育厅",
+    "category": "青年人才",
+    "region": "国内",
+    "cycle": "recurring",
+    "scope": "province",
+    "jurisdiction": {
+      "province": "四川"
+    },
+    "eligibleAreas": [
+      {
+        "province": "四川"
+      }
+    ],
+    "geographyNote": "面向四川省内大中小学（含中职）思政课教师，高校经学校科研管理部门、中小学经市（州）教育主管部门审核盖章后报送。",
+    "audience": [
+      "青年研究者",
+      "在职科研人员"
+    ],
+    "fields": "思想政治教育 · 思政课教学",
+    "disciplines": [
+      "social"
+    ],
+    "status": "open",
+    "opensOn": null,
+    "date": "2026-12-18",
+    "deadline": "2026-12-18",
+    "dateLabel": "2026年12月18日前报送",
+    "timeNote": "12月18日是省教育厅通知要求的报送截止；高校内部截止更早（例如某校要求12月14日网上申报、12月16日交纸质稿），请以所在单位通知为准。",
+    "summary": "四川省教育厅面向思政课青年教师的课题专项，本年度拟立项200项。",
+    "eligibility": "课题负责人原则上为大中小学思政课教师，年龄不超过45岁，课题组成员不超过6人；2025年同专项立项课题负责人不得申报。",
+    "support": "通知节选未读取到资助额度；立项课题按省部级B类认定（据某高校转发通知）。",
+    "prep": "建议立即联系单位科研管理部门",
+    "next": "联系本校科研处确认校内截止，填写申报书和推荐汇总表。",
+    "sources": [
+      {
+        "label": "四川省教育厅通知（四川信息职业技术学院转载PDF）",
+        "url": "https://kjc.scitc.edu.cn/_img/kjc/2026/12/09/2026120910540471157.pdf"
+      },
+      {
+        "label": "四川信息职业技术学院科技处转发",
+        "url": "https://kjc.scitc.edu.cn/content-5927-72598.html"
+      }
+    ],
+    "sourceNote": "省教育厅原通知未直接打开，依据四川信息职业技术学院转载的通知PDF；资助额度未读取。",
+    "verified": "2026-12-13"
+  },
+  {
+    "id": "cas-nwo-joint-research-2027",
+    "name": "CAS–NWO Joint Research Projects · 2027 (Soil Health Solutions for Resilient Food Systems)",
+    "org": "中国科学院 / 荷兰研究理事会（NWO）",
+    "category": "国际资助",
+    "region": "国际",
+    "cycle": "irregular",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "荷兰"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "中方申请人须为中国科学院系统科研人员，通过院ARP系统申报，并与荷方团队共同编制研究计划；荷方经费由NWO另行评审支持。",
+    "audience": [
+      "团队负责人",
+      "在职科研人员"
+    ],
+    "fields": "土壤健康 · 韧性粮食系统",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "open",
+    "opensOn": null,
+    "date": "2027-03-10",
+    "deadline": "2027-03-10",
+    "dateLabel": "2027年3月10日前上报ARP系统（中方）",
+    "timeNote": "该日期为中科院ARP系统中方上报截止；荷方NWO的截止日期未读取到，须查阅NWO征集通知。项目最早2028年1月1日开始。",
+    "summary": "中科院与NWO依据合作备忘录共同择优支持3个联合研究项目，2027年度主题为面向韧性粮食系统的土壤健康解决方案。",
+    "eligibility": "中方申请人须通过中科院ARP国际合作模块“对外合作项目”填报可行性报告，提交与向NWO提交版本一致的英文申请书；单方提交无效；受GDPR约束。",
+    "support": "中科院每项目直接经费不超过180万元人民币，荷方每项目不超过66.5万欧元；执行期4年。",
+    "prep": "建议提前 2–3 个月",
+    "lead": "2-3 months",
+    "next": "联系本所科研管理部门和荷方合作者，共同编制研究计划并查阅NWO征集通知。",
+    "sources": [
+      {
+        "label": "中科院西安光机所转发通知",
+        "url": "https://opt.cas.cn/gb2019/xwzx/tzgg/202612/t20261211_8323982.html"
+      }
+    ],
+    "sourceNote": "依据中国科学院西安光学精密机械研究所转发的院基础科研通知；英文附件和NWO原通知未读取。",
+    "verified": "2026-12-13"
   }
 ]
