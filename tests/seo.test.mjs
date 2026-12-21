@@ -157,3 +157,45 @@ test('detail pages offer a calendar file, the other rounds on record and a pre-f
   assert.ok(page('nsfc-annual').includes('&amp;record=nsfc-annual&amp;page='));
   assert.ok(page('nsfc-annual').includes('issues/new?template=new-programme.yml'));
 });
+
+test('programme application guides render HTML, Markdown, structured data, and site entry points', () => {
+  const indexPage = fs.readFileSync('site/guides/index.html', 'utf8');
+  assert.ok(indexPage.includes('href="/guides/csc-self-financed/"'));
+  extractJsonLd(indexPage);
+
+  const guideHtml = fs.readFileSync('site/guides/csc-self-financed/index.html', 'utf8');
+  const guideMd = fs.readFileSync('site/guides/csc-self-financed/index.md', 'utf8');
+  assert.ok(guideHtml.includes(`<link rel="canonical" href="${ORIGIN}/guides/csc-self-financed/">`));
+  assert.ok(guideHtml.includes(`<link rel="alternate" type="text/markdown" href="${ORIGIN}/guides/csc-self-financed/index.md">`));
+  assert.ok(guideHtml.includes('href="/grant/csc-self-financed-2026-2027/"'));
+  assert.ok(guideMd.includes('# 国家优秀自费留学生奖学金'));
+  assert.ok(guideMd.includes('| 对比项目 |'));
+
+  const [ld] = extractJsonLd(guideHtml);
+  const types = ld['@graph'].map(n => n['@type']);
+  assert.ok(types.includes('Article'));
+  assert.ok(types.includes('BreadcrumbList'));
+  assert.ok(types.includes('FAQPage'));
+  const article = ld['@graph'].find(n => n['@type'] === 'Article');
+  assert.equal(article.about['@id'], `${ORIGIN}/grant/csc-self-financed-2026-2027/#grant`);
+
+  const grantPage = fs.readFileSync('site/grant/csc-self-financed-2026-2027/index.html', 'utf8');
+  assert.ok(grantPage.includes('class="guide-banner"'));
+  assert.ok(grantPage.includes('href="/guides/csc-self-financed/"'));
+  assert.ok(!grantPage.includes('。。'), 'should not emit duplicate Chinese periods');
+
+  for (const hub of ['national', 'category/talent', 'audience/phd', 'audience/postdoc']) {
+    const hubHtml = fs.readFileSync(path.join('site', hub, 'index.html'), 'utf8');
+    assert.ok(hubHtml.includes('href="/guides/csc-self-financed/"'), hub + ' should link to guide');
+  }
+
+  const guidesMap = JSON.parse(fs.readFileSync('site/data/guides-index.json', 'utf8'));
+  assert.equal(guidesMap['csc-self-financed'], 'guides/csc-self-financed/');
+
+  const sitemap = fs.readFileSync('site/sitemap.xml', 'utf8');
+  assert.ok(sitemap.includes(`<loc>${ORIGIN}/guides/</loc>`));
+  assert.ok(sitemap.includes(`<loc>${ORIGIN}/guides/csc-self-financed/</loc>`));
+
+  const llms = fs.readFileSync('site/llms.txt', 'utf8');
+  assert.ok(llms.includes(`${ORIGIN}/guides/csc-self-financed/`));
+});

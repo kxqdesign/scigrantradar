@@ -24,18 +24,43 @@ function walk(dir, out = []) {
 }
 
 test('every local file the page refers to exists', () => {
-  const refs = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m => m[1]);
+  const matchHtml = fs.readFileSync('site/match/index.html', 'utf8');
+  const refs = [
+    ...[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m => m[1]),
+    ...[...matchHtml.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m => m[1]),
+  ];
   for (const css of fs.readdirSync('site').filter(f => f.endsWith('.css'))) {
     refs.push(...[...fs.readFileSync(path.join('site', css), 'utf8').matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m => m[1]));
   }
   const local = refs.filter(ref => !/^(https?:|data:|mailto:)/.test(ref));
   assert.ok(local.length > 10);
-  for (const ref of local) assert.ok(fs.existsSync(path.join('site', ref)), 'missing: ' + ref);
+  for (const ref of local) {
+    const rel = ref.replace(/^\//, '');
+    const target = rel === '' ? 'site/index.html' : path.join('site', rel);
+    assert.ok(fs.existsSync(target), 'missing: ' + ref);
+  }
 });
 
 test('no file under site/ is left unreferenced by accident', () => {
-  const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
-  for (const file of fs.readdirSync('site').filter(f => f.endsWith('.js'))) assert.ok(scripts.includes(file), 'unused script: ' + file);
+  const matchHtml = fs.readFileSync('site/match/index.html', 'utf8');
+  const scripts = new Set([
+    ...[...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m => m[1].replace(/^\//, '')),
+    ...[...matchHtml.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m => m[1].replace(/^\//, '')),
+  ]);
+  const queue = [...scripts];
+  while (queue.length) {
+    const file = queue.pop();
+    const full = path.join('site', file);
+    if (!fs.existsSync(full)) continue;
+    const src = fs.readFileSync(full, 'utf8');
+    for (const [, imported] of src.matchAll(/\b(?:import|export)\b[^'"]*?\bfrom\s+['"]\.\/([^'"]+\.js)['"]/g)) {
+      if (!scripts.has(imported)) {
+        scripts.add(imported);
+        queue.push(imported);
+      }
+    }
+  }
+  for (const file of fs.readdirSync('site').filter(f => f.endsWith('.js'))) assert.ok(scripts.has(file), 'unused script: ' + file);
 });
 
 test('the page talks to static files only', () => {
@@ -139,7 +164,9 @@ test('search engines are invited in and pointed at the sitemap', () => {
   const sitemap = fs.readFileSync('site/sitemap.xml', 'utf8');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)[1];
-  // The homepage canonical address must be first, followed by generated hub and grant pages.
+  // The homepage canonical address must be first, followed by generated hub, matcher, and grant pages.
   assert.equal(locs[0], canonical);
+  assert.ok(locs.includes('https://scigrantradar.com/match/'), 'sitemap missing /match/');
+  assert.ok(locs.includes('https://scigrantradar.com/en/match/'), 'sitemap missing /en/match/');
   assert.ok(locs.length > 280, 'expected sitemap to list hub and grant pages, got ' + locs.length);
 });

@@ -11,6 +11,7 @@ import { pathToFileURL } from 'node:url';
 export const RECORDS_PATH = 'site/data/opportunities.json';
 export const LOG_PATH = 'site/data/update-log.json';
 export const EN_I18N_PATH = 'site/data/i18n/en.json';
+export const GUIDES_DIR = 'site/data/guides';
 export const MAX_RUNS = 104;
 
 const REQUIRED_TEXT = ['name', 'org', 'category', 'fields', 'dateLabel', 'summary', 'eligibility', 'support', 'prep', 'next'];
@@ -194,7 +195,45 @@ export function validateTranslations({ records, translations, lang = 'en' }) {
   return errors;
 }
 
-export function validate({ records, log, baseRecords = null, baseLog = null, enTranslations = null, today = todayInShanghai() }) {
+export function validateGuides({ guides, records, today = todayInShanghai() }) {
+  const errors = [];
+  if (!Array.isArray(guides)) return ['[guides:shape] 指南列表必须是数组'];
+  const seriesSet = new Set(
+    (Array.isArray(records) ? records : [])
+      .filter(isObject)
+      .map(d => d.series || String(d.id || '').replace(/-20\d\d(?:-20\d\d)?(?=-|$)/g, ''))
+  );
+  const seenSlugs = new Set();
+  for (const g of guides) {
+    if (!isObject(g)) { errors.push('[guide:shape] 指南必须是一个对象'); continue; }
+    const at = typeof g.slug === 'string' && g.slug ? g.slug : '(无 slug)';
+    const fail = (code, message) => errors.push(`[guide:${code}] ${at}：${message}`);
+    if (!isText(g.slug, 120) || !/^[a-z0-9][a-z0-9_-]*$/.test(g.slug)) fail('slug', 'slug 只能由小写字母、数字、连字符和下划线组成');
+    else if (seenSlugs.has(g.slug)) fail('duplicate-slug', 'slug 重复');
+    else seenSlugs.add(g.slug);
+    if (!isText(g.series, 120) || !seriesSet.has(g.series)) fail('series', `series "${g.series}" 在 opportunities.json 中未匹配到任何项目轮次`);
+    for (const key of ['title', 'seoTitle', 'metaDescription', 'summary', 'tldr', 'ruleBasis']) {
+      if (!isText(g[key])) fail('text', `缺少必填字段 ${key}`);
+    }
+    if (!isRealDate(g.verified)) fail('verified', `verified 不是合法日期：${g.verified}`);
+    else if (g.verified > today) fail('verified-future', `核验日期 ${g.verified} 晚于今天（北京时间 ${today}）`);
+    if (g.applicationUrl != null && !isSafeUrl(g.applicationUrl)) fail('url', `applicationUrl 无效：${g.applicationUrl}`);
+    if (g.hubs != null && (!Array.isArray(g.hubs) || g.hubs.some(h => typeof h !== 'string' || !/^\/.+\/$/.test(h)))) fail('hubs', 'hubs 必须是以 / 开头和结尾的路径数组');
+    if (Array.isArray(g.sources)) {
+      for (const s of g.sources) {
+        if (!isObject(s) || !isText(s.label, 500) || !isSafeUrl(s.url)) fail('source', 'sources 每项须包含有效 label 与 url');
+      }
+    }
+    if (Array.isArray(g.faqs)) {
+      for (const item of g.faqs) {
+        if (!isObject(item) || !isText(item.q, 500) || !isText(item.a, 4000)) fail('faq', 'faqs 每项须包含非空 q 与 a');
+      }
+    }
+  }
+  return errors;
+}
+
+export function validate({ records, log, baseRecords = null, baseLog = null, enTranslations = null, guides = null, today = todayInShanghai() }) {
   const errors = [];
   if (!Array.isArray(records)) return ['[records:shape] 机会数据必须是一个数组'];
   if (!isObject(log) || !Array.isArray(log.runs)) return ['[log:shape] 更新记录必须是 {"runs": [...]} 的形式'];
@@ -231,6 +270,7 @@ export function validate({ records, log, baseRecords = null, baseLog = null, enT
 
   if (Array.isArray(baseRecords)) errors.push(...compareWithBase({ records, runs, baseRecords, baseRuns: Array.isArray(baseLog?.runs) ? baseLog.runs : [] }));
   if (enTranslations !== null) errors.push(...validateTranslations({ records, translations: enTranslations, lang: 'en' }));
+  if (guides !== null) errors.push(...validateGuides({ guides, records, today }));
   return errors;
 }
 
@@ -293,15 +333,19 @@ function main(argv) {
   const base = baseIndex === -1 ? null : argv[baseIndex + 1];
   if (baseIndex !== -1 && !base) { console.error('用法：node scripts/validate.mjs [--base <git 引用>]'); return 2; }
 
-  let records, log, enTranslations = null;
+  let records, log, enTranslations = null, guides = null;
   try {
+    const guideFiles = fs.existsSync(GUIDES_DIR)
+      ? fs.readdirSync(GUIDES_DIR).filter(f => f.endsWith('.json')).sort().map(f => `${GUIDES_DIR}/${f}`)
+      : [];
     // Mixed line endings make a one-line edit look like a rewrite of the whole file.
-    for (const file of [RECORDS_PATH, LOG_PATH, EN_I18N_PATH, 'site/data/sources.json']) {
+    for (const file of [RECORDS_PATH, LOG_PATH, EN_I18N_PATH, 'site/data/sources.json', ...guideFiles]) {
       if (fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes('\r')) { console.error(`[files:line-endings] ${file} 含有 Windows 换行符（CRLF）；数据文件统一使用 LF`); return 1; }
     }
     records = readJson(RECORDS_PATH);
     log = readJson(LOG_PATH);
     if (fs.existsSync(EN_I18N_PATH)) enTranslations = readJson(EN_I18N_PATH);
+    if (guideFiles.length) guides = guideFiles.map(readJson);
   }
   catch (error) { console.error(`[files:unreadable] 数据文件无法读取或不是合法的 JSON：${error.message}`); return 1; }
 
@@ -313,14 +357,15 @@ function main(argv) {
     baseLog = readJsonAt(base, LOG_PATH);
   }
 
-  const errors = validate({ records, log, baseRecords, baseLog, enTranslations });
+  const errors = validate({ records, log, baseRecords, baseLog, enTranslations, guides });
   if (errors.length) {
     for (const error of errors) console.error(error);
     console.error(`\n校验未通过：${errors.length} 个问题。`);
     return 1;
   }
   const enNote = enTranslations ? `，${Object.keys(enTranslations).length} 条英文翻译` : '';
-  console.log(`校验通过：${records.length} 条记录，${log.runs.length} 条运行记录${enNote}` + (baseRecords ? `，已与 ${base} 比较。` : '。'));
+  const guideNote = guides ? `，${guides.length} 篇申请指南` : '';
+  console.log(`校验通过：${records.length} 条记录，${log.runs.length} 条运行记录${enNote}${guideNote}` + (baseRecords ? `，已与 ${base} 比较。` : '。'));
   return 0;
 }
 

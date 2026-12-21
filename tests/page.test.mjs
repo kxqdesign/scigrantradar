@@ -46,7 +46,11 @@ function loadPage({ hash = '' } = {}) {
     createElement: () => element(),
     addEventListener() {},
   };
-  const files = { 'data/opportunities.json': 'site/data/opportunities.json', 'data/update-log.json': 'site/data/update-log.json' };
+  const files = {
+    'data/opportunities.json': 'site/data/opportunities.json',
+    'data/update-log.json': 'site/data/update-log.json',
+    ...(fs.existsSync('site/data/guides-index.json') ? { 'data/guides-index.json': 'site/data/guides-index.json' } : {}),
+  };
   const sandbox = {
     document, console, URL, Intl, Date, JSON, Promise, Map, Set, Math,
     location: { hostname: 'scigrantradar.com', origin: 'https://scigrantradar.com', pathname: '/', search: '', hash, replace() {} },
@@ -128,4 +132,60 @@ test('a shared link opens its record', async () => {
   await run('recordsLoaded');
   assert.equal(run('view'), 'overseas');
   assert.ok(lookup('#cards').innerHTML.includes('data-opportunity="' + shared.id + '"'));
+});
+
+test('both homepages stay clean and link to the standalone matcher pages', () => {
+  // Homepage must NOT embed inline matcher UI or load matcher assets directly.
+  assert.doesNotMatch(html, /id="profile-matcher"/);
+  assert.doesNotMatch(html, /matcher\.css/);
+  assert.doesNotMatch(html, /matcher\.js/);
+  assert.match(html, /<a class="nav-link" href="match\/">/);
+
+  if (fs.existsSync('site/en/index.html')) {
+    const enHtml = fs.readFileSync('site/en/index.html', 'utf8');
+    assert.doesNotMatch(enHtml, /id="profile-matcher"/);
+    assert.doesNotMatch(enHtml, /matcher\.css/);
+    assert.doesNotMatch(enHtml, /matcher\.js/);
+    assert.match(enHtml, /<a class="nav-link" href="\/en\/match\/">/);
+  }
+});
+
+test('standalone /match/ and /en/match/ pages mount the Top 10 matcher cleanly', () => {
+  const zhMatch = fs.readFileSync('site/match/index.html', 'utf8');
+  assert.match(zhMatch, /<html lang="zh-CN">/);
+  assert.match(zhMatch, /<link rel="canonical" href="https:\/\/scigrantradar\.com\/match\/">/);
+  assert.match(zhMatch, /hreflang="en" href="https:\/\/scigrantradar\.com\/en\/match\/"/);
+  assert.match(zhMatch, /<link rel="stylesheet" href="\/matcher\.css">/);
+  assert.match(zhMatch, /<script type="module" src="\/matcher\.js"><\/script>/);
+  assert.match(zhMatch, /id="profile-matcher"[^>]*data-stage="entry"/);
+  assert.match(zhMatch, /id="matcher-input"/);
+  assert.match(zhMatch, /<title>智能匹配 · 科研基金雷达 SciGrant Radar<\/title>/);
+  assert.match(zhMatch, /<h1 id="matcher-title" class="match-title">粘贴学术主页，找到与你最相关的基金机会<\/h1>/);
+  assert.doesNotMatch(zhMatch, /class="match-eyebrow"/);
+  assert.doesNotMatch(zhMatch, /class="match-how"/);
+  assert.doesNotMatch(zhMatch, /class="matcher-presets"/);
+  assert.doesNotMatch(zhMatch, /data-matcher-preset=/);
+  assert.match(zhMatch, /class="matcher-privacy"/);
+  assert.match(zhMatch, /href="\/"/);
+
+  if (fs.existsSync('site/en/match/index.html')) {
+    const enMatch = fs.readFileSync('site/en/match/index.html', 'utf8');
+    assert.match(enMatch, /<html lang="en">/);
+    assert.match(enMatch, /<link rel="canonical" href="https:\/\/scigrantradar\.com\/en\/match\/">/);
+    assert.match(enMatch, /hreflang="zh-CN" href="https:\/\/scigrantradar\.com\/match\/"/);
+    assert.match(enMatch, /<link rel="stylesheet" href="\/matcher\.css">/);
+    assert.match(enMatch, /<script type="module" src="\/matcher\.js"><\/script>/);
+    assert.match(enMatch, /id="profile-matcher"[^>]*data-stage="entry"/);
+    assert.match(enMatch, /id="matcher-input"/);
+    assert.match(enMatch, /<title>Match Me · SciGrant Radar<\/title>/);
+    assert.match(enMatch, /<h1 id="matcher-title" class="match-title">Paste your researcher profile to find relevant fellowships &amp; grants<\/h1>/);
+    assert.doesNotMatch(enMatch, /class="match-eyebrow"/);
+    assert.doesNotMatch(enMatch, /class="match-how"/);
+    assert.doesNotMatch(enMatch, /class="matcher-presets"/);
+    assert.doesNotMatch(enMatch, /data-matcher-preset=/);
+    assert.match(enMatch, /class="matcher-privacy"/);
+    assert.match(enMatch, /href="\/en\/"/);
+    const cjkTokens = [...enMatch.matchAll(/[\u4e00-\u9fff]+/g)].map(m => m[0]);
+    assert.deepEqual([...new Set(cjkTokens)], ['简体中文'], 'unexpected Chinese text in /en/match/index.html');
+  }
 });

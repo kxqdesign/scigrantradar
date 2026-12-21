@@ -1,6 +1,81 @@
 {
   "runs": [
     {
+      "id": "phd-fellowships-2026-12-20",
+      "kind": "research",
+      "date": "2026-12-20",
+      "title": "补充博士生奖学金",
+      "at": "2026-12-20T12:48:00.000Z",
+      "outcome": "success",
+      "summary": "核验并补充 12 项跨校博士生奖学金（均已核对官方项目页并同步英文译文），覆盖计算机与人工智能（Google、Apple、NVIDIA、Microsoft Research、Bloomberg、Jane Street）、计算科学与应用理工（DOE CSGF、Hertz Fellowship）、基础生物医学（Boehringer Ingelheim Fonds）以及全学科与人文社科（Paul & Daisy Soros、Mellon/ACLS、Fulbright U.S. Student Program）；其中 DOE CSGF 正在开放（2027-01-07 截止），BIF 博士奖学金下一轮将于 2027-02-01 截止。同步核查了 IBM PhD Fellowship（2026–2027 轮次暂停调整）与 Meta PhD Fellowship（官网未确认有效开放轮次），本次暂未收录。",
+      "added": 12,
+      "updated": 0,
+      "checkedIds": [],
+      "checkedSources": [
+        {
+          "url": "https://research.google/programs-and-events/phd-fellowship/",
+          "label": "Google Research · PhD Fellowship",
+          "result": "checked"
+        },
+        {
+          "url": "https://machinelearning.apple.com/",
+          "label": "Apple Machine Learning Research · 官网",
+          "result": "checked"
+        },
+        {
+          "url": "https://research.nvidia.com/graduate-fellowships",
+          "label": "NVIDIA Research · Graduate Fellowships",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/",
+          "label": "Microsoft Research · Fellowship",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.techatbloomberg.com/bloomberg-data-science-ph-d-fellowship/",
+          "label": "Tech at Bloomberg · Data Science Ph.D. Fellowship",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.janestreet.com/join-jane-street/programs-and-events/graduate-research-fellowship/",
+          "label": "Jane Street · Graduate Research Fellowship",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.krellinst.org/csgf/how-to-apply",
+          "label": "Krell Institute · DOE CSGF 申请指南",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.hertzfoundation.org/the-fellowship/apply/",
+          "label": "Hertz Foundation · Fellowship Apply",
+          "result": "checked"
+        },
+        {
+          "url": "https://bifonds.de/fellowships-grants/phd-fellowships.html",
+          "label": "Boehringer Ingelheim Fonds · PhD Fellowships",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.pdsoros.org/",
+          "label": "Paul & Daisy Soros Fellowships · Official Site",
+          "result": "checked"
+        },
+        {
+          "url": "https://www.acls.org/competitions/mellon-acls-dissertation-innovation-fellowship/",
+          "label": "ACLS · Mellon/ACLS Dissertation Innovation Fellowships",
+          "result": "checked"
+        },
+        {
+          "url": "https://us.fulbrightonline.org/",
+          "label": "Fulbright U.S. Student Program · Official Site",
+          "result": "checked"
+        }
+      ],
+      "issues": []
+    },
+    {
       "id": "research-2026-12-06",
       "kind": "research",
       "date": "2026-12-06",

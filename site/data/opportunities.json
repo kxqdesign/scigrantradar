@@ -20090,5 +20090,500 @@
         "url": "https://www.ukri.org/opportunity/international-placement-scheme-2027/"
       }
     ]
+  },
+  {
+    "id": "google-phd-fellowship-2026",
+    "name": "Google PhD Fellowship · 2026",
+    "org": "Google Research",
+    "category": "青年人才",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "多国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "面向非洲、澳大利亚、加拿大、东亚、欧洲、印度、拉美、中东、新西兰、东南亚及美国高校全日制博士生；不限国籍，但须由所在高校院系通过校内遴选统一提名，个人不能直接申请。",
+    "audience": [
+      "博士生"
+    ],
+    "fields": "计算机科学、人工智能、机器学习及相关交叉领域",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "closed",
+    "date": "2026-04-30",
+    "opensOn": "2026-03-05",
+    "deadline": "2026-04-30",
+    "dateLabel": "2026 轮次已于 2026 年 4 月 30 日截止（通常每年 3–4 月开放提名）",
+    "timeNote": "2026 轮次于 2026 年 3 月 5 日开放、4 月 30 日截止（高校向 Google 提交），8 月 31 日通知结果；2027 轮次具体日期尚未公布，不沿用上一轮日期。各高校校内提名截止通常比官方截止早数周。",
+    "summary": "Google Research 面向全球计算机科学及相关前沿方向在读博士生的旗舰奖学金，提供多年期科研资助并配对 Google 研究导师。",
+    "eligibility": "支持地区高校全日制在读博士生，须经所在高校院系正式提名；美加地区通常要求已完成核心课程或进入博士候选阶段，印度、非洲与东南亚等地区含早期博士轨道；不可同时持有同类企业全额奖学金，Google 员工及直系亲属不可申请。",
+    "support": "资助标准按就读地区区分：美加最长 2 年、每年 85,000 美元（覆盖学费、生活费与差旅设备）；欧洲与中东最长 2 年按国别提供奖学金；印度早期轨道最长 4 年共 50,000 美元、后期轨道 1 年 10,000 美元；东南亚最长 3 年每年 10,000 美元；东亚 1 年 10,000 美元；澳新 1 年 20,000 澳元；均配对 Google 研究导师。",
+    "prep": "建议提前 2–3 个月联系院系或研究生院确认本校提名名额与校内初选截止日",
+    "lead": "2-3 months",
+    "next": "向所在院系查询往年校内提名流程，尽早准备研究计划、简历与导师推荐材料。",
+    "sources": [
+      {
+        "label": "Google Research · PhD Fellowship",
+        "url": "https://research.google/programs-and-events/phd-fellowship/"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "apple-scholars-aiml-phd",
+    "name": "Apple Scholars in AI/ML PhD Fellowship",
+    "org": "Apple Machine Learning Research",
+    "category": "青年人才",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "多国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "不限国籍，但仅限 Apple 邀请的全球合作高校院系提名（涵盖北美、欧洲及亚太等地区多所研究型大学），不设公开个人网申入口。",
+    "audience": [
+      "博士生"
+    ],
+    "fields": "人工智能、机器学习、计算机视觉、自然语言处理与隐私保护学习",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "verify",
+    "date": null,
+    "opensOn": null,
+    "deadline": null,
+    "dateLabel": "高校受邀提名制，下一轮具体截止日待各受邀高校确认（通常 7–9 月）",
+    "timeNote": "Apple 每年定向邀请合作高校并限定每校提名名额（通常不超过 3 人）；受邀高校校内遴选通常在 7–8 月，向 Apple 提交正式提名通常在 9 月，具体时间以各校通知为准。",
+    "summary": "Apple 面向人工智能与机器学习领域杰出在读博士生的多年期奖学金，提供两年学费与生活津贴支持、学术差旅经费、Apple 研究员一对一指导及专属实习机会。",
+    "eligibility": "须为受邀合作高校全日制在读博士生，通常处于博士中后期（预计剩余 2–3 年完成学位）且具备扎实发表记录；资助期间不得同时持有其他企业全额奖学金；仅接受高校提名。",
+    "support": "通常覆盖两学年全额学费与学杂费、每年约 40,000–45,000 美元生活津贴、每年约 5,000 美元学术会议差旅经费，以及 Apple 研究员多年期导师配对与 AI/ML 团队实习机会。",
+    "prep": "建议提前 2–3 个月向所在院系或研究生院确认本校是否受邀及校内遴选时间",
+    "lead": "2-3 months",
+    "next": "与导师及院系研究生事务办公室确认校内提名通道，提前整理代表性论文与研究计划。",
+    "sources": [
+      {
+        "label": "Apple Machine Learning Research · 官网",
+        "url": "https://machinelearning.apple.com/"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "nvidia-graduate-fellowship-2027",
+    "name": "NVIDIA Graduate Fellowship · 2027–2028",
+    "org": "NVIDIA Research",
+    "category": "青年人才",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "多国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "面向全球高校全日制在读博士生、不限国籍，但入选者须在资助学年前的暑期前往 NVIDIA 指定研究办公室（美国、加拿大、欧洲、以色列、台湾或新加坡等）完成线下实习。",
+    "audience": [
+      "博士生"
+    ],
+    "fields": "计算机科学、计算机工程、系统架构、人工智能、机器人与加速计算",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "closed",
+    "date": "2026-10-30",
+    "opensOn": "2026-09-30",
+    "deadline": "2026-10-30",
+    "dateLabel": "2027–2028 学年轮次已于 2026 年 10 月 30 日截止",
+    "timeNote": "2027–2028 学年轮次于 2026 年 9 月 30 日开放、10 月 30 日截止（含推荐信），预计 2027 年 1 月 15 日通知结果；下一轮日期尚未公布，不沿用上一轮日期。",
+    "summary": "NVIDIA Research 面向加速计算、人工智能、系统架构与图形学等方向高年级博士生的年度奖学金，个人可直接在线申请。",
+    "eligibility": "申请时须已完成至少一年博士阶段学习、保持全日制在读状态并在 2027–2028 资助学年（9 个月）结束前不毕业；专业为计算机科学、计算机工程、系统架构、电子工程或相关领域，须正在开展博士论文研究，并能参加资助前暑期线下实习。",
+    "support": "每名入选者最高 60,000 美元（通过所在高校拨付，用于生活津贴、学费及必缴杂费），并包含资助学年前在 NVIDIA 研究办公室的带薪暑期线下实习。",
+    "prep": "建议提前 6–8 周准备研究计划书、发表清单并确认推荐人按时提交推荐信",
+    "lead": "6-8 weeks",
+    "next": "关注 NVIDIA Research 官网每年秋季开放通知，结合加速计算相关研究进展提前联系推荐人。",
+    "sources": [
+      {
+        "label": "NVIDIA Research · Graduate Fellowships",
+        "url": "https://research.nvidia.com/graduate-fellowships"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "microsoft-research-fellowship-2026",
+    "name": "Microsoft Research Fellowship · 2026",
+    "org": "Microsoft Research",
+    "category": "青年人才",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "多国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "面向北美（美加）、欧洲、亚太及南亚（印度、中国香港、日本、韩国、新加坡、中国台湾、澳新）、拉美及非洲获认可高校在读博士生，个人可通过官网直接申报。",
+    "audience": [
+      "博士生"
+    ],
+    "fields": "计算机科学、人工智能、计算系统与微软研究院开放研究挑战议题",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "closed",
+    "date": "2025-12-16",
+    "opensOn": "2025-11-04",
+    "deadline": "2025-12-16",
+    "deadlineTime": "23:59 ET",
+    "dateLabel": "2026 轮次已于 2025 年 12 月 16 日截止（下一轮待官网公布）",
+    "timeNote": "2026 轮次于 2025 年 11 月 4 日开放、12 月 16 日 23:59（美东时间）截止，2026 年 2 月 27 日通知结果；截至 2026 年 12 月 20 日官网尚未发布 2027 轮次开放时间，不沿用上一轮日期。",
+    "summary": "Microsoft Research 围绕年度开放研究挑战设立的博士生资助计划，以无限制科研捐赠形式拨付给获奖者所在高校，并鼓励与微软研究院实验室开展面对面合作。",
+    "eligibility": "须为支持地区获认可高校全日制在读博士生；个人直接在线提交研究摘要、兴趣陈述、个人简历及两封使用机构抬头的推荐信。",
+    "support": "一次性无限制科研资助（直接拨付高校，含与微软研究院实验室合作差旅经费），按高校所在地区分档：美国与加拿大 47,000 美元；欧洲 27,000 美元；非洲、印度、拉美、亚太及澳新 17,000 美元。",
+    "prep": "建议提前 4–6 周对照年度开放研究挑战撰写研究摘要与兴趣陈述，并备妥两封推荐信",
+    "lead": "4-6 weeks",
+    "next": "定期查看 Microsoft Research Fellowship 官网，等待下一轮开放研究挑战与截止日期公布。",
+    "sources": [
+      {
+        "label": "Microsoft Research · Fellowship",
+        "url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "bloomberg-data-science-phd-fellowship-2027",
+    "name": "Bloomberg Data Science Ph.D. Fellowship · 2027–2028",
+    "org": "Bloomberg",
+    "category": "青年人才",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "多国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "面向美国及国际高校在读博士生、不限国籍，但每年须完成为期 14 周的 Bloomberg 暑期带薪研究实习（纽约、伦敦或多伦多办公室）。",
+    "audience": [
+      "博士生"
+    ],
+    "fields": "数据科学、人工智能、大模型与智能体、信息检索、多模态与金融时间序列",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "closed",
+    "date": "2026-09-25",
+    "opensOn": null,
+    "deadline": "2026-09-25",
+    "deadlineTime": "23:59 AoE",
+    "dateLabel": "2027–2028 学年轮次已于 2026 年 9 月 25 日截止",
+    "timeNote": "2027–2028 学年轮次已于 2026 年 9 月 25 日 23:59（AoE）截止，评审结果于 2026 年 12 月 18 日前公布；下一轮尚未公布，不沿用上一轮日期。",
+    "summary": "Bloomberg 面向数据科学、机器学习与人工智能前沿方向在读博士生的全额奖学金，可续期最长三年并配备专属科研导师与年度暑期研究实习。",
+    "eligibility": "2027–2028 学年全日制在读博士生，预计不晚于 2030 年底毕业；研究方向与智能体 AI、LLM、信息检索/RAG、多模态模型、可信 AI 或金融时序建模契合；须每年参加 14 周带薪暑期研究实习，不可同时持有其他企业资助奖学金。",
+    "support": "覆盖 100% 学费，另提供每年 45,000 美元生活与科研/会议津贴，可按年度续期最长三年；配对 Bloomberg 研究导师并包含每年 14 周纽约、伦敦或多伦多带薪暑期实习。",
+    "prep": "建议提前 6–8 周准备研究计划、简历与推荐信，并规划每年暑期 14 周实习安排",
+    "lead": "6-8 weeks",
+    "next": "关注 Tech at Bloomberg 奖学金主页的下一年度征集公告，提前对接研究方向与导师推荐信。",
+    "sources": [
+      {
+        "label": "Tech at Bloomberg · Data Science Ph.D. Fellowship",
+        "url": "https://www.techatbloomberg.com/bloomberg-data-science-ph-d-fellowship/"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "jane-street-graduate-research-fellowship-2027",
+    "name": "Jane Street Graduate Research Fellowship · 2027",
+    "org": "Jane Street",
+    "category": "青年人才",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "多国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "不限国籍，面向美国、加拿大、英国、欧洲、澳大利亚、新西兰及新加坡获认可研究型大学的全日制在读或即将入学博士生。",
+    "audience": [
+      "博士生"
+    ],
+    "fields": "电子工程与计算机科学、数学、物理学、统计学",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "closed",
+    "date": "2026-11-13",
+    "opensOn": null,
+    "deadline": "2026-11-13",
+    "deadlineTime": "23:59 AoE",
+    "dateLabel": "2027 轮次已于 2026 年 11 月 13 日截止",
+    "timeNote": "2027 轮次学生申请已于 2026 年 11 月 13 日 23:59（AoE）截止，推荐信截止时间为 2026 年 12 月 1 日，预计 2027 年 2 月通知结果；下一轮日期尚未公布，不沿用上一轮日期。",
+    "summary": "Jane Street 面向 EECS、数学、物理与统计学博士生的年度研究奖学金，不要求研究课题与金融或交易相关，支持自由探索基础与前沿学术问题。",
+    "eligibility": "须在美、加、英、欧、澳、新或新加坡获认可研究型大学全日制攻读（且至少剩余一年学业）或已确定于下一秋季入读电子工程与计算机科学、数学、物理、统计学及相关交叉方向博士项目；国际学生完全符合资格。",
+    "support": "覆盖下一学年全额学费与杂费，另提供 50,000 美元（或等值当地货币）生活津贴，并受邀全额资助赴 Jane Street 办公室作可选学术报告；入围终选但未获主奖者获 5,000 美元奖励。",
+    "prep": "建议提前 4–6 周撰写研究陈述并联系导师安排推荐信",
+    "lead": "4-6 weeks",
+    "next": "关注 Jane Street 官网每年秋季开放通知，提前整理科研成果与研究规划。",
+    "sources": [
+      {
+        "label": "Jane Street · Graduate Research Fellowship",
+        "url": "https://www.janestreet.com/join-jane-street/programs-and-events/graduate-research-fellowship/"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "doe-csgf-2027",
+    "name": "DOE Computational Science Graduate Fellowship (CSGF) · 2027–2028",
+    "org": "美国能源部（DOE）/ Krell Institute",
+    "category": "青年人才",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "美国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "仅限美国公民或合法永久居民（绿卡持有者），且须在美国获认可大学全日制攻读博士学位。",
+    "audience": [
+      "硕士生",
+      "博士生"
+    ],
+    "fields": "计算科学、高性能计算、应用数学、计算机科学与工程",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "open",
+    "date": "2027-01-07",
+    "opensOn": null,
+    "deadline": "2027-01-07",
+    "deadlineTime": "17:00 US CST",
+    "dateLabel": "2027 年 1 月 7 日 17:00（美国中部时间）截止",
+    "timeNote": "2027–2028 学年（第 37 届）正在开放申报，截止时间为 2027 年 1 月 7 日 17:00（美国中部时间 CST）；须在截止前通过 Krell Institute 门户提交完整申请、官方成绩单与三封推荐信。",
+    "summary": "美国能源部设立、Krell Institute 管理的计算科学旗舰博士奖学金，分设科学与工程、数学与计算机科学两条轨道，资助最多四年并包含能源部国家实验室 12 周科研实践。",
+    "eligibility": "美国公民或合法永久居民；申请时须为本科应届生、拟跨校攻读博士的在读硕士生、博士一年级学生（已完成博士课程不超过一年）或拟入读博士的在职人员；博士二年级及以上学生及双专业博士（如 MD/PhD、JD/PhD）不可申请。",
+    "support": "每年 45,000 美元生活津贴、全额学费与必缴杂费、年度学术发展津贴，最长可续期 4 年；另包含在 DOE 国家实验室完成的 12 周带薪科研实践（Practicum）。",
+    "prep": "建议提前 2–3 个月与导师共同制定跨学科课程计划（Program of Study）并备齐官方成绩单与三封推荐信",
+    "lead": "2-3 months",
+    "next": "尽快确认所选轨道（科学与工程 / 数学与计算机科学），联系推荐人并在 2027 年 1 月 7 日前完成网申提交。",
+    "sources": [
+      {
+        "label": "Krell Institute · DOE CSGF 申请指南",
+        "url": "https://www.krellinst.org/csgf/how-to-apply"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "hertz-fellowship-2027",
+    "name": "Hertz Fellowship · 2027",
+    "org": "Fannie and John Hertz Foundation",
+    "category": "青年人才",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "美国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "仅限美国公民或永久居民，且须在美国高校全日制线下攻读博士学位。",
+    "audience": [
+      "硕士生",
+      "博士生"
+    ],
+    "fields": "应用物理科学、应用生物科学、数学与工程",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "closed",
+    "date": "2026-10-30",
+    "opensOn": "2026-08-31",
+    "deadline": "2026-10-30",
+    "dateLabel": "2027 轮次已于 2026 年 10 月 30 日截止",
+    "timeNote": "2027 轮次于 2026 年 8 月 31 日开放、10 月 30 日截止（推荐信 11 月 2 日截止），2026 年 12 月至 2027 年 2 月进行两轮技术面试，2027 年 4 月通知入选结果；下一轮日期尚未公布，不沿用上一轮日期。",
+    "summary": "美国极具声望的理工与生物科学博士奖学金，资助高潜力早期博士生及拟入学博士生最长五年，提供高达 250,000 美元支持与终身 Hertz 学者网络。",
+    "eligibility": "美国公民或永久居民；面向本科应届生、入学前间隔年申请者，以及美国高校全日制线下博士项目一年级或二年级在读学生（通常不接受博士三年级及以上学生）；专业限应用物理与生物科学、数学或工程；入选者须作出非约束性国家应急服务道义承诺。",
+    "support": "最长 5 年博士资助，总价值最高 250,000 美元（含个人生活津贴与全额学费等值资助），并享有终身 Hertz 学者社区、导师指导与跨界交流网络。",
+    "prep": "建议提前 2–3 个月打磨研究陈述、联系推荐人，并预留两轮深度技术面试准备时间",
+    "lead": "2-3 months",
+    "next": "关注 Hertz Foundation 官网每年夏末开放公告，在博士前两年内把握申请窗口。",
+    "sources": [
+      {
+        "label": "Hertz Foundation · Fellowship Apply",
+        "url": "https://www.hertzfoundation.org/the-fellowship/apply/"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "bif-phd-fellowships-2027-02",
+    "name": "Boehringer Ingelheim Fonds (BIF) PhD Fellowships · February 2027 deadline",
+    "org": "Boehringer Ingelheim Fonds（勃林格殷格翰基金会）",
+    "category": "青年人才",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "欧洲"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "非欧洲公民须在欧洲开展博士研究；欧洲公民可在欧洲或全球任意国家开展博士研究。",
+    "audience": [
+      "硕士生",
+      "博士生"
+    ],
+    "fields": "基础生物医学研究（实验生物学与生命科学）",
+    "disciplines": [
+      "natural"
+    ],
+    "status": "upcoming",
+    "date": null,
+    "opensOn": null,
+    "deadline": "2027-02-01",
+    "deadlineTime": "23:59 CET",
+    "dateLabel": "2027 年 2 月 1 日 23:59 CET 截止（每年 2/6/10 月 1 日三轮固定截止）",
+    "timeNote": "BIF 每年固定设 2 月 1 日、6 月 1 日、10 月 1 日三轮截止（欧洲中部时间午夜），在线申请系统通常在每轮截止前约 1 个月开放；下一轮 2 月 1 日截止的网申预计于 2027 年 1 月初开放。",
+    "summary": "德国勃林格殷格翰基金会面向全球优秀青年生命科学家的基础生物医学实验博士奖学金，资助初入博士阶段的研究人员在国际一流实验室开展前沿探索。",
+    "eligibility": "课题须为阐明人类生命基本生物学现象的实验性基础生物医学研究（纯临床或纯计算无实验验证课题一般不予资助）；申请时须即将开始或刚启动博士项目（启动超过 6 个月则不再符合资格）；获得大学入学资格（高中毕业证等）距截止日不得超过 8 年（96 个月）。",
+    "support": "首期资助 2–3 年，可延期最长 1.5 年（总计不超过 3.5 年）；提供按东道国生活成本调整的月度生活津贴，另含课题与会议差旅补助及配偶/子女津贴（视情况）。",
+    "prep": "建议提前 6–8 周与博士导师确定实验研究计划并准备推荐信及学位证明",
+    "lead": "6-8 weeks",
+    "next": "核对博士启动时间（须未满 6 个月）与大学入学资格年限，待 2027 年 1 月初网申系统开放后提交。",
+    "sources": [
+      {
+        "label": "Boehringer Ingelheim Fonds · PhD Fellowships",
+        "url": "https://bifonds.de/fellowships-grants/phd-fellowships.html"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "pd-soros-fellowships-2027",
+    "name": "Paul & Daisy Soros Fellowships for New Americans · 2027",
+    "org": "The Paul & Daisy Soros Fellowships for New Americans",
+    "category": "青年人才",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "美国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "仅限在美国获认可高校攻读全日制研究生/博士学位的“新美国人”（移民本人须为归化美国公民、绿卡持有者、难民/庇护者或在美国完成高中与大学学业者，或父母均出生于美国境外的移民子女）。",
+    "audience": [
+      "硕士生",
+      "博士生"
+    ],
+    "fields": "全学科（人文、社科、理工、医学、法学与艺术等）",
+    "disciplines": [
+      "natural",
+      "social"
+    ],
+    "status": "closed",
+    "date": "2026-10-29",
+    "opensOn": null,
+    "deadline": "2026-10-29",
+    "deadlineTime": "14:00 ET",
+    "dateLabel": "2027 轮次已于 2026 年 10 月 29 日截止",
+    "timeNote": "2027 轮次（资助 2027–2028 学年起）已于 2026 年 10 月 29 日 14:00（美东时间）截止；下一轮通常于春季开放、秋季截止，具体日期尚未公布，不沿用上一轮日期。",
+    "summary": "全学科跨校研究生与博士生奖学金，专为移民及移民子女（New Americans）设立，支持在美国高校攻读博士、硕士或专业学位，最高资助 90,000 美元。",
+    "eligibility": "符合 New American 身份定义（移民或双亲均生于海外非美籍的移民子女）；截至申请截止日年龄不超过 30 周岁；拟于资助学年入读或正处于美国获认可大学全日制学位项目早期阶段（不超过第三学年开始）；不限学科领域。",
+    "support": "两年累计最高 90,000 美元，包括半额学费补助（每学期最高 10,000 美元）、每年最高 25,000 美元生活津贴，以及全额资助参加纽约年度秋季会议。",
+    "prep": "建议提前 2–3 个月撰写个人陈述与申请文书，并联系三至五位推荐人",
+    "lead": "2-3 months",
+    "next": "核对年龄（30 岁及以下）、年级上限与身份资格，关注官网春季开放通知。",
+    "sources": [
+      {
+        "label": "Paul & Daisy Soros Fellowships · Official Site",
+        "url": "https://www.pdsoros.org/"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "mellon-acls-dissertation-innovation-2027",
+    "name": "Mellon/ACLS Dissertation Innovation Fellowships · 2027",
+    "org": "美国学术团体理事会（ACLS）/ Mellon Foundation",
+    "category": "科研基金",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "美国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "仅限在美国获认可高校人文学科或阐释性社会科学博士项目就读的博士生；不限公民身份或永久居留资格。",
+    "audience": [
+      "博士生"
+    ],
+    "fields": "人文学科与阐释性社会科学",
+    "disciplines": [
+      "social"
+    ],
+    "status": "closed",
+    "date": "2026-10-28",
+    "opensOn": null,
+    "deadline": "2026-10-28",
+    "deadlineTime": "17:00 ET",
+    "dateLabel": "2027 轮次已于 2026 年 10 月 28 日截止",
+    "timeNote": "2027 轮次（资助期自 2027 年 7 月 1 日至 9 月 1 日之间开始，为期 9–12 个月）已于 2026 年 10 月 28 日 17:00（美东时间）截止；下一轮日期尚未公布，不沿用上一轮日期。",
+    "summary": "ACLS 与 Mellon 基金会联合设立的人文社科博士论文创新奖学金，重点在博士论文构思与早期研究阶段支持探索新方法、创新论文形态及跨界/社区合作研究。",
+    "eligibility": "美国高校人文或阐释性社会科学在读博士生（不含 EdD、MFA、商科、临床心理、公共政策或 STEM）；不限国籍；至资助开始时已完成至少两年学习及全部必修课程，但不得在评审年度 1 月 1 日前已进入 ABD 候选状态；须能脱产一年免除教学与助教任务；同一申请人累计申报不超过两次。",
+    "support": "总资助最高 52,000 美元（9–12 个月）：42,000 美元基础生活津贴、最高 8,000 美元科研/培训/差旅与项目经费，以及 2,000 美元校外导师指导津贴。",
+    "prep": "建议提前 2–3 个月构思方法创新与校外合作方案，并确认院系同意脱产研究安排",
+    "lead": "2-3 months",
+    "next": "核对自身进入博士候选人（ABD）的时间节点，关注 ACLS 官网秋季征集公告。",
+    "sources": [
+      {
+        "label": "ACLS · Mellon/ACLS Dissertation Innovation Fellowships",
+        "url": "https://www.acls.org/competitions/mellon-acls-dissertation-innovation-fellowship/"
+      }
+    ],
+    "verified": "2026-12-20"
+  },
+  {
+    "id": "fulbright-us-student-program-2027",
+    "name": "Fulbright U.S. Student Program (Study/Research Awards) · 2027–2028",
+    "org": "美国国务院教育与文化事务局 / Institute of International Education (IIE)",
+    "category": "交流合作",
+    "region": "国际",
+    "cycle": "recurring",
+    "scope": "overseas",
+    "jurisdiction": {
+      "country": "多国"
+    },
+    "eligibleAreas": [],
+    "geographyNote": "仅限美国公民或国民申请，可赴全球 140 余个合作国家开展为期一学年的独立研究、学位学习或博士论文田野调查。",
+    "audience": [
+      "硕士生",
+      "博士生"
+    ],
+    "fields": "全学科（人文、社科、理工、艺术及博士论文海外田野研究）",
+    "disciplines": [
+      "natural",
+      "social"
+    ],
+    "status": "closed",
+    "date": "2026-10-06",
+    "opensOn": null,
+    "deadline": "2026-10-06",
+    "deadlineTime": "17:00 ET",
+    "dateLabel": "2027–2028 轮次已于 2026 年 10 月 6 日截止",
+    "timeNote": "2027–2028 学年全国统一截止时间为 2026 年 10 月 6 日 17:00（美东时间）；2028–2029 轮次预计于 2027 年春季开放、秋季截止，具体日期以官网正式发布为准。在校博士生须留意所在高校校内预审截止日（通常早于全国截止日 1–2 个月）。",
+    "summary": "美国政府旗舰国际学术交流项目，其中的 Study/Research 类别广泛用于资助在读博士生赴海外合作高校或研究机构开展博士论文田野与档案研究。",
+    "eligibility": "申请时须为美国公民或国民，且在资助开始前已获本科学位（在读硕士生及博士生均可申请 Study/Research 类别开展论文研究）；须满足目的国语言要求并通常需联系海外接收机构出具邀请/附属函。",
+    "support": "通常包含按目的国标准核定的月度生活津贴、安家费、往返国际机票、ASPE 医疗保障，以及视目的国政策提供的科研或学费补助。",
+    "prep": "建议提前 4–6 个月联系海外接收机构获取邀请函，并配合所在高校 Fulbright 校内顾问完成校内预审",
+    "lead": "4-6 months",
+    "next": "在官网查询各目的国研究项目要求，2027 年春季开放前尽早对接海外接收导师与校内 Fulbright 顾问。",
+    "sources": [
+      {
+        "label": "Fulbright U.S. Student Program · Official Site",
+        "url": "https://us.fulbrightonline.org/"
+      }
+    ],
+    "verified": "2026-12-20"
   }
 ]

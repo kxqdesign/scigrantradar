@@ -2696,5 +2696,197 @@
     "sourceLabels": [
       "UKRI · International Placement Scheme 2027"
     ]
+  },
+  "google-phd-fellowship-2026": {
+    "name": "Google PhD Fellowship · 2026",
+    "org": "Google Research",
+    "fields": "Computer Science, Artificial Intelligence, Machine Learning & Related Fields",
+    "dateLabel": "2026 cycle closed on April 30, 2026 (typically opens March–April annually)",
+    "timeNote": "The 2026 cycle opened March 5, 2026 and closed April 30, 2026 for university submissions, with decisions announced August 31, 2026. Exact 2027 dates have not yet been announced; prior-round dates are not carried over. Internal university nomination deadlines typically fall several weeks earlier.",
+    "summary": "Google Research's flagship multi-year fellowship supporting full-time PhD students worldwide in computer science and related areas, paired with a Google Research Mentor.",
+    "eligibility": "Full-time PhD students at eligible universities in supported regions, nominated by their university department or graduate school (no direct self-applications). US/Canada candidates are generally past core coursework, while India, Africa, and Southeast Asia include early-stage tracks. Students holding comparable industry fellowships and Google employees or their immediate family members are ineligible.",
+    "support": "Funding varies by region: US & Canada up to 2 years at $85,000/year (tuition, fees, stipend, travel, and equipment); Europe & Middle East up to 2 years with country-specific bursary; India up to 4 years ($50,000 total) for early-stage or 1 year ($10,000) for late-stage; Southeast Asia up to 3 years ($10,000/year); East Asia 1 year ($10,000); Australia & New Zealand 1 year (AUD 20,000). All fellows are matched with a Google Research Mentor.",
+    "prep": "Start 2–3 months ahead to check your department's nomination quota and internal deadline",
+    "next": "Contact your department or graduate division early in the year to confirm the internal selection process and prepare your research proposal, CV, and references.",
+    "geographyNote": "Open to full-time PhD students at eligible universities across Africa, Australia, Canada, East Asia, Europe, India, Latin America, the Middle East, New Zealand, Southeast Asia, and the United States regardless of citizenship; candidates must be nominated by their university.",
+    "sourceLabels": [
+      "Google Research · PhD Fellowship"
+    ]
+  },
+  "apple-scholars-aiml-phd": {
+    "name": "Apple Scholars in AI/ML PhD Fellowship",
+    "org": "Apple Machine Learning Research",
+    "fields": "Artificial Intelligence, Machine Learning, Computer Vision, NLP & Privacy-Preserving ML",
+    "dateLabel": "Invitation-only university nomination; next cycle dates depend on invited institutions (typically Jul–Sep)",
+    "timeNote": "There is no public direct application portal. Apple invites select global universities each year to nominate a limited number of PhD candidates (typically up to three per institution). Internal university deadlines usually fall in July–August, with final university nominations submitted in September.",
+    "summary": "Multi-year PhD fellowship recognizing emerging doctoral leaders in artificial intelligence and machine learning with two years of funding, Apple researcher mentorship, and internship opportunities.",
+    "eligibility": "Full-time PhD students at an Apple-invited global university, typically entering their final 2–3 years of doctoral study with a strong research and publication record. Nominees may not concurrently hold another industry-sponsored full fellowship; nomination by the home institution is required.",
+    "support": "Typically covers full tuition and enrollment fees for two academic years, an annual stipend of approximately $40,000–$45,000, an annual academic travel grant of approximately $5,000, multi-year mentorship with an Apple researcher, and exclusive internship opportunities with Apple AI/ML teams.",
+    "prep": "Check 2–3 months ahead with your department or graduate school on whether your university is invited and when internal nominations close",
+    "next": "Consult your advisor and graduate studies office regarding institutional eligibility and internal nomination materials.",
+    "geographyNote": "Open to any nationality, but restricted to full-time PhD students nominated by Apple-invited universities across North America, Europe, Asia-Pacific, and other regions; direct individual applications are not accepted.",
+    "sourceLabels": [
+      "Apple Machine Learning Research · Official Site"
+    ]
+  },
+  "nvidia-graduate-fellowship-2027": {
+    "name": "NVIDIA Graduate Fellowship · 2027–2028",
+    "org": "NVIDIA Research",
+    "fields": "Computer Science, Computer Engineering, System Architecture, AI, Robotics & Accelerated Computing",
+    "dateLabel": "2027–2028 academic year cycle closed on October 30, 2026",
+    "timeNote": "The 2027–2028 cycle opened September 30, 2026 and closed October 30, 2026 (including recommendation letters), with award notifications scheduled for January 15, 2027. Next-cycle dates have not yet been announced; prior-round dates are not carried over.",
+    "summary": "Annual direct-application fellowship from NVIDIA Research supporting PhD students conducting thesis research in accelerated computing, AI, systems architecture, robotics, and graphics.",
+    "eligibility": "Full-time PhD students who have completed at least their first year of doctoral study, are actively conducting thesis research in CS, CE, system architecture, EE, or related fields, will remain enrolled full-time throughout the 9-month award year without graduating early, and are available for a mandatory in-person summer internship prior to the fellowship year.",
+    "support": "Up to $60,000 per fellow (administered through the recipient's university for stipend, tuition, and mandatory fees), plus a mandatory paid in-person summer internship at an eligible NVIDIA Research office (US, Canada, Europe, Israel, Taiwan, or Singapore).",
+    "prep": "Start 6–8 weeks ahead to prepare your research summary, publication list, and recommendation letters",
+    "next": "Watch the NVIDIA Research Graduate Fellowships portal for next autumn's call and line up faculty recommenders early.",
+    "geographyNote": "Open globally to full-time PhD students of any nationality, provided recipients can complete a mandatory in-person summer internship at an eligible NVIDIA Research office prior to the fellowship year.",
+    "sourceLabels": [
+      "NVIDIA Research · Graduate Fellowships"
+    ]
+  },
+  "microsoft-research-fellowship-2026": {
+    "name": "Microsoft Research Fellowship · 2026",
+    "org": "Microsoft Research",
+    "fields": "Computer Science, Artificial Intelligence, Computing Systems & Open Research Challenges",
+    "dateLabel": "2026 cycle closed on December 16, 2025 (next cycle TBA)",
+    "timeNote": "The 2026 cycle opened November 4, 2025 and closed December 16, 2025 at 23:59 ET, with notifications sent February 27, 2026. As of December 20, 2026, no 2027 call dates have been published on the official portal; prior-round dates are not carried over.",
+    "summary": "Direct-application PhD fellowship from Microsoft Research supporting doctoral proposals aligned with open research challenges, awarded as an unrestricted institutional gift with collaboration travel.",
+    "eligibility": "Students actively pursuing a PhD at an accredited degree-granting institution in an eligible region. Applicants self-apply via the Microsoft Research portal with a research summary, statement of interest, CV, and two letters of recommendation on institutional letterhead.",
+    "support": "One-time unrestricted gift paid to the fellow's university (inclusive of travel to collaborate with Microsoft Research labs), tiered by region: $47,000 (US & Canada), $27,000 (Europe), and $17,000 (Africa, India, Latin America, Asia-Pacific, Australia & New Zealand).",
+    "prep": "Start 4–6 weeks ahead to align your proposal with open research challenges and gather two institutional letters of recommendation",
+    "next": "Monitor the Microsoft Research Fellowship portal for the next cycle's open research challenges and official dates.",
+    "geographyNote": "Open to PhD students enrolled at accredited universities in the US, Canada, Europe, India, Hong Kong, Japan, South Korea, Singapore, Taiwan, Australia, New Zealand, Latin America, and Africa.",
+    "sourceLabels": [
+      "Microsoft Research · Fellowship"
+    ]
+  },
+  "bloomberg-data-science-phd-fellowship-2027": {
+    "name": "Bloomberg Data Science Ph.D. Fellowship · 2027–2028",
+    "org": "Bloomberg",
+    "fields": "Data Science, AI, Machine Learning, LLMs, Information Retrieval & Financial Time-Series",
+    "dateLabel": "2027–2028 academic year cycle closed on September 25, 2026",
+    "timeNote": "The 2027–2028 cycle closed September 25, 2026 at 23:59 AoE, with notifications by December 18, 2026. Next-cycle dates have not yet been announced; prior-round dates are not carried over.",
+    "summary": "Full-tuition PhD fellowship from Bloomberg supporting doctoral researchers in data science, AI, and machine learning, renewable for up to three years with mentorship and annual summer internships.",
+    "eligibility": "Full-time PhD students during the 2027–2028 academic year expecting to graduate in or before 2030, conducting research in areas such as agentic AI, LLMs, information retrieval/RAG, multimodal models, trustworthy AI, or time-series modeling for finance. Requires an annual 14-week paid summer research internship; recipients cannot concurrently hold another industry-funded fellowship.",
+    "support": "100% tuition coverage plus a $45,000 annual stipend for living expenses, research hardware, and conferences, renewable annually for up to three years, paired with Bloomberg research mentors and a 14-week paid summer internship in New York, London, or Toronto.",
+    "prep": "Start 6–8 weeks ahead to prepare your research proposal, CV, and references and plan for the 14-week summer internship",
+    "next": "Watch the Tech at Bloomberg fellowship page for next autumn's solicitation and prepare application materials with your advisor.",
+    "geographyNote": "Open to both US and international full-time PhD students of any nationality, with a mandatory 14-week paid summer research internship each year in New York, London, or Toronto.",
+    "sourceLabels": [
+      "Tech at Bloomberg · Data Science Ph.D. Fellowship"
+    ]
+  },
+  "jane-street-graduate-research-fellowship-2027": {
+    "name": "Jane Street Graduate Research Fellowship · 2027",
+    "org": "Jane Street",
+    "fields": "Electrical Engineering & Computer Science, Mathematics, Physics & Statistics",
+    "dateLabel": "2027 cycle closed on November 13, 2026",
+    "timeNote": "Student applications for the 2027 cycle closed November 13, 2026 at 23:59 AoE, with recommendation letters due December 1, 2026 and notifications expected in February 2027. Next-cycle dates have not yet been announced; prior-round dates are not carried over.",
+    "summary": "Annual fellowship from Jane Street supporting doctoral students in EECS, mathematics, physics, and statistics; research does not need to relate to finance or trading.",
+    "eligibility": "Current full-time PhD students with at least one year remaining, or incoming PhD students committed to starting at an eligible university, in electrical engineering and computer science, mathematics, physics, statistics, or closely related fields. International students are fully eligible.",
+    "support": "Full tuition and fees for the upcoming academic year, a $50,000 stipend (or local currency equivalent), and an optional all-expenses-paid invitation to give a research talk at a Jane Street office. Non-winning finalists receive a $5,000 award.",
+    "prep": "Start 4–6 weeks ahead to write your research statement and arrange faculty letters of recommendation",
+    "next": "Monitor the Jane Street Graduate Research Fellowship page each autumn and prepare your research statement and references.",
+    "geographyNote": "Open to students of any nationality enrolled (or enrolling) full-time at accredited research universities in the United States, Canada, the United Kingdom, Europe, Australia, New Zealand, or Singapore.",
+    "sourceLabels": [
+      "Jane Street · Graduate Research Fellowship"
+    ]
+  },
+  "doe-csgf-2027": {
+    "name": "DOE Computational Science Graduate Fellowship (CSGF) · 2027–2028",
+    "org": "U.S. Department of Energy (DOE) / Krell Institute",
+    "fields": "Computational Science, High-Performance Computing, Applied Mathematics, CS & Engineering",
+    "dateLabel": "Closes January 7, 2027 at 17:00 US CST",
+    "timeNote": "The 2027–2028 cycle (37th cohort) is currently open and closes Thursday, January 7, 2027 at 17:00 US Central Standard Time (CST), including official transcripts and three references via the Krell Institute portal.",
+    "summary": "Flagship U.S. Department of Energy doctoral fellowship administered by the Krell Institute, offering up to four years of funding and a 12-week DOE national laboratory practicum across Science & Engineering and Mathematics & Computer Science tracks.",
+    "eligibility": "U.S. citizens or lawful permanent residents who are undergraduate seniors, master's students planning to enter a PhD at a different institution, first-year PhD students (having completed no more than one year of doctoral coursework), or employed individuals matriculating into a full-time PhD at an accredited U.S. university. Second-year and beyond PhD students and concurrent professional doctorate students (MD/PhD, JD/PhD) are ineligible.",
+    "support": "$45,000 annual stipend, full payment of university tuition and required fees, an annual academic allowance, renewable for up to four years, plus a mandatory 12-week research practicum at a DOE national laboratory.",
+    "prep": "Start 2–3 months ahead to develop your multidisciplinary Program of Study with an advisor and gather official transcripts and three references",
+    "next": "Select your track (Science & Engineering or Mathematics & Computer Science), finalize your Program of Study, and submit before January 7, 2027.",
+    "geographyNote": "Restricted to U.S. citizens and lawful permanent residents pursuing full-time PhD study at accredited U.S. universities.",
+    "sourceLabels": [
+      "Krell Institute · DOE CSGF How to Apply"
+    ]
+  },
+  "hertz-fellowship-2027": {
+    "name": "Hertz Fellowship · 2027",
+    "org": "Fannie and John Hertz Foundation",
+    "fields": "Applied Physical & Biological Sciences, Mathematics & Engineering",
+    "dateLabel": "2027 cycle closed on October 30, 2026",
+    "timeNote": "The 2027 cycle opened August 31, 2026 and closed October 30, 2026 (references due November 2, 2026), with technical interviews in December 2026–February 2027 and notifications in April 2027. Next-cycle dates have not yet been announced; prior-round dates are not carried over.",
+    "summary": "Highly selective five-year U.S. doctoral fellowship in the applied physical and biological sciences, mathematics, and engineering, offering up to $250,000 and lifetime membership in the Hertz community.",
+    "eligibility": "U.S. citizens or permanent residents who are college seniors, gap-year applicants, or first- or second-year students in a full-time, in-person PhD program at a U.S. institution in applied physical/biological sciences, mathematics, or engineering. Students beyond their second year of graduate school are generally ineligible. Fellows make a non-binding moral commitment to assist the U.S. in times of national emergency.",
+    "support": "Up to 5 years of doctoral funding valued at up to $250,000 total (covering a personal stipend and full tuition-equivalent support), plus lifetime access to the Hertz Fellows network and mentorship.",
+    "prep": "Start 2–3 months ahead to refine essays, secure four references, and prepare for two rounds of technical interviews",
+    "next": "Check the Hertz Foundation website in late summer for the next cycle's opening date if you are an incoming or first-/second-year PhD student.",
+    "geographyNote": "Restricted to U.S. citizens and permanent residents pursuing a full-time, in-person PhD at a U.S. university.",
+    "sourceLabels": [
+      "Hertz Foundation · Fellowship Apply"
+    ]
+  },
+  "bif-phd-fellowships-2027-02": {
+    "name": "Boehringer Ingelheim Fonds (BIF) PhD Fellowships · February 2027 deadline",
+    "org": "Boehringer Ingelheim Fonds (BIF)",
+    "fields": "Basic Biomedical Research (Experimental Biology & Life Sciences)",
+    "dateLabel": "Closes February 1, 2027 at 23:59 CET (three fixed annual deadlines: Feb 1, Jun 1, Oct 1)",
+    "timeNote": "BIF operates three fixed annual deadlines on 1 February, 1 June, and 1 October at midnight CET/CEST; the online application portal typically opens one month prior to each deadline (around early January 2027 for the February 1 round).",
+    "summary": "Prestigious European fellowship supporting junior scientists starting ambitious experimental PhD projects in basic biomedical research worldwide (for Europeans) or across Europe (for non-Europeans).",
+    "eligibility": "Experimental projects in basic biomedical research investigating fundamental biological phenomena of human life (clinical studies or purely computational projects without experimental grounding are generally excluded). Applicants must be about to start or within 6 months of starting their PhD project, and their secondary-school university entrance qualification must be no more than 8 years (96 months) old by the deadline.",
+    "support": "Initially granted for 2–3 years and extendable by up to 1.5 years (3.5 years maximum); includes a competitive monthly stipend adjusted to the host country's cost of living, project and conference travel allowances, and optional family/child allowances.",
+    "prep": "Start 6–8 weeks ahead to finalize your experimental project proposal with your PhD supervisor and gather references and degree certificates",
+    "next": "Verify the 6-month project-start limit and 8-year entrance-qualification window, then submit once the online portal opens in early January 2027.",
+    "geographyNote": "Non-European citizens must pursue their PhD project in Europe; European citizens may conduct their PhD research in Europe or overseas.",
+    "sourceLabels": [
+      "Boehringer Ingelheim Fonds · PhD Fellowships"
+    ]
+  },
+  "pd-soros-fellowships-2027": {
+    "name": "Paul & Daisy Soros Fellowships for New Americans · 2027",
+    "org": "The Paul & Daisy Soros Fellowships for New Americans",
+    "fields": "All Disciplines (Humanities, Social Sciences, STEM, Medicine, Law & Arts)",
+    "dateLabel": "2027 cycle closed on October 29, 2026",
+    "timeNote": "The 2027 cycle (funding the 2027–2028 academic year onward) closed October 29, 2026 at 14:00 ET. Future cycles typically open in spring for a fall deadline; exact dates for the next cycle are not yet published and prior-round dates are not carried over.",
+    "summary": "Cross-disciplinary graduate and doctoral fellowship supporting immigrants and children of immigrants (\"New Americans\") pursuing full-time graduate degrees across any field at U.S. universities.",
+    "eligibility": "Must qualify as a New American (immigrant holding naturalized U.S. citizenship, green card, refugee/asylee status, or both U.S. high school and college degrees; or child of two birth parents born outside the U.S. as non-citizens), be 30 years old or younger as of the application deadline, and be entering or no later than the beginning of the 3rd year of a full-time graduate degree program at an accredited U.S. university.",
+    "support": "Up to $90,000 over two years: half of tuition and fees (up to $10,000 per semester), a maintenance stipend of up to $25,000 per year, and full funding to attend the annual Fall Conference in New York City.",
+    "prep": "Start 2–3 months ahead to draft essays and secure three to five letters of recommendation",
+    "next": "Verify New American eligibility, age (30 or under), and graduate-year limits, and check pdsoros.org when the next cycle opens in spring.",
+    "geographyNote": "Restricted to New Americans (eligible immigrants or children of immigrants) pursuing full-time graduate or doctoral study at accredited U.S. institutions.",
+    "sourceLabels": [
+      "Paul & Daisy Soros Fellowships · Official Site"
+    ]
+  },
+  "mellon-acls-dissertation-innovation-2027": {
+    "name": "Mellon/ACLS Dissertation Innovation Fellowships · 2027",
+    "org": "American Council of Learned Societies (ACLS) / Mellon Foundation",
+    "fields": "Humanities & Interpretive Social Sciences",
+    "dateLabel": "2027 cycle closed on October 28, 2026",
+    "timeNote": "The 2027 cohort (9–12 month tenure starting between July 1 and September 1, 2027) closed October 28, 2026 at 17:00 ET. Next-cycle dates have not yet been announced; prior-round dates are not carried over.",
+    "summary": "Doctoral fellowship from ACLS and the Mellon Foundation supporting humanities and interpretive social science PhD students at a formative dissertation stage to pursue innovative methodologies, formats, and public or community-engaged partnerships.",
+    "eligibility": "PhD students enrolled in a humanities or interpretive social science department at a U.S. degree-granting institution (no citizenship or residency restriction; professional doctorates and STEM fields are ineligible). Must have completed at least two years and all required coursework by fellowship start, must not have advanced to PhD candidacy (ABD) prior to January 1 of the competition year, must be released from teaching/assistantships for the fellowship year, and may apply no more than twice.",
+    "support": "Up to $52,000 total for 9–12 months: a $42,000 base stipend, up to $8,000 for project-related research, training, development, and travel expenses, and a $2,000 stipend for an external mentor.",
+    "prep": "Start 2–3 months ahead to develop your methodological innovation plan and external mentorship arrangement and confirm teaching release with your department",
+    "next": "Check your ABD candidacy timing against the program cutoff and watch the ACLS competition page for the next autumn call.",
+    "geographyNote": "Only for PhD students enrolled at U.S. degree-granting institutions in the humanities or interpretive social sciences; no citizenship or residency restriction.",
+    "sourceLabels": [
+      "ACLS · Mellon/ACLS Dissertation Innovation Fellowships"
+    ]
+  },
+  "fulbright-us-student-program-2027": {
+    "name": "Fulbright U.S. Student Program (Study/Research Awards) · 2027–2028",
+    "org": "U.S. Department of State (ECA) / Institute of International Education (IIE)",
+    "fields": "All Disciplines (Humanities, Social Sciences, STEM, Arts & Doctoral Dissertation Fieldwork Abroad)",
+    "dateLabel": "2027–2028 cycle closed on October 6, 2026",
+    "timeNote": "The 2027–2028 national competition closed October 6, 2026 at 17:00 ET. The 2028–2029 cycle is expected to launch in Spring 2027 with an October 2027 national deadline; exact dates are not yet confirmed. Enrolled PhD students applying through their university must meet internal campus deadlines typically 1–2 months earlier.",
+    "summary": "Flagship U.S. international academic exchange program whose Study/Research Awards fund individually designed overseas research projects, widely used by PhD students for doctoral dissertation fieldwork abroad.",
+    "eligibility": "U.S. citizens or nationals holding a conferred bachelor's degree before the grant start date (graduate and doctoral students are eligible to propose dissertation research). Applicants must meet host-country language requirements and typically secure an affiliation letter from a host institution abroad.",
+    "support": "Typically includes a monthly living stipend tailored to the host country, settling-in allowance, round-trip international travel, ASPE health benefits, and host-country-dependent research or tuition allowances.",
+    "prep": "Start 4–6 months ahead to secure a host-country affiliation letter and meet your university's internal Fulbright campus deadline",
+    "next": "Review host-country award descriptions on us.fulbrightonline.org and connect with your university's Fulbright Program Adviser ahead of the Spring 2027 launch.",
+    "geographyNote": "Restricted to U.S. citizens and nationals; supports one academic year of study or doctoral dissertation research in 140+ partner countries worldwide.",
+    "sourceLabels": [
+      "Fulbright U.S. Student Program · Official Site"
+    ]
   }
 }
